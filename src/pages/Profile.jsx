@@ -12,6 +12,7 @@ import { showAppToast } from '../components/GlobalToast';
 import { formatProductDisplayName, formatCurrency, formatProductPackSize } from '../utils/productFormatters';
 import { capitalizeFirstLetter, digitsOnly } from '../utils/inputHelpers';
 import './Profile.css';
+import { isValidIndianMobile } from '../utils/inputHelpers';
 
 const INDIAN_STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar",
@@ -395,10 +396,10 @@ export default function Profile() {
   // ── Mobile number change: Step 1 – Send OTP ──
   const handleSendMobileOtp = async () => {
     const digits = newMobile.replace(/\D/g, '');
-    if (digits.length !== 10) {
-      setMobileOtpError('Please enter a valid 10-digit mobile number.');
-      return;
-    }
+      if (!isValidIndianMobile(digits)) {
+        setMobileOtpError('Enter a valid 10-digit mobile number.');
+        return;
+      }
     const actualUser = userData?.user || userData;
     const currentMobile = (actualUser?.mobile || actualUser?.phone_number || '').replace(/\D/g, '');
     if (digits === currentMobile) {
@@ -1381,41 +1382,48 @@ export default function Profile() {
                       }
                     }
 
-                    return (
-                      <div key={idx} className="order-card">
-                        <div className="order-card-header">
-                          <div className="order-card-title-group">
-                            <div className="order-card-image">
-                              {firstImageUrl ? (
-                                <img src={firstImageUrl} alt={itemName} />
-                              ) : (
-                                <div className="placeholder-img"><ImageIcon size={20} /></div>
-                              )}
-                            </div>
-                            <div>
-                              <h3>Order</h3>
-                              <p className="order-date">
-                                {order.created_at ? new Date(order.created_at).toLocaleDateString() : ''}
-                              </p>
-                            </div>
+                                        return (
+                      <div key={idx} className="order-card order-card--aligned">
+                        {/* Top strip: Order label + Date left, Status badge right */}
+                        <div className="order-card-topbar">
+                          <div className="order-card-meta">
+                            <span className="order-card-label">
+                              {order.order_id ? `Order #${order.order_id}` : 'Order'}
+                            </span>
+                            {order.created_at && (
+                              <span className="order-date">
+                                • {new Date(order.created_at).toLocaleDateString()}
+                              </span>
+                            )}
                           </div>
                           <span className={`order-status ${String(order.status || 'pending').toLowerCase()}`}>
                             {order.status || 'Pending'}
                           </span>
                         </div>
 
-                        {order.items && order.items.length > 0 && (
-                          <div className="order-items-summary">
-                            <span className="primary-item-name">{itemName}</span>
-                            {itemSummary && <span className="extra-items-count">{itemSummary}</span>}
+                        {/* Cart-style main row: Square Image + Product Info + Total + Actions */}
+                        <div className="order-card-main">
+                          <div className="order-card-image">
+                            {firstImageUrl ? (
+                              <img src={firstImageUrl} alt={itemName} />
+                            ) : (
+                              <div className="placeholder-img"><ImageIcon size={20} /></div>
+                            )}
                           </div>
-                        )}
 
-                        <div className="order-card-footer">
-                          <div className="order-total">
-                            Total: <strong>{formatCurrency(order.total_amount, { showDecimals: true })}</strong>
+                          <div className="order-card-info">
+                            <h3 className="primary-item-name">{itemName}</h3>
+                            <div className="order-card-subrow">
+                              {itemSummary && (
+                                <span className="extra-items-count">{itemSummary}</span>
+                              )}
+                              <span className="order-total">
+                                Total: <strong>{formatCurrency(order.total_amount, { showDecimals: true })}</strong>
+                              </span>
+                            </div>
                           </div>
-                          <div style={{ display: 'flex', gap: '10px' }}>
+
+                          <div className="order-card-actions">
                             {order.status && order.status.toLowerCase() !== 'cancelled' && order.status.toLowerCase() !== 'returned' && (
                               <button
                                 className="btn-cancel-order"

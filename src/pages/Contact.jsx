@@ -1,17 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Headphones as HeadphonesIcon, MessageCircle, ShieldCheck, User } from 'lucide-react';
 import Footer from '../components/Footer';
 import SeoHead from '../components/SeoHead';
 import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_FACTS } from '../data/companyFacts';
 import './Contact.css';
-import { capitalizeFirstLetter } from '../utils/inputHelpers';
+import { capitalizeFirstLetter, digitsOnly } from '../utils/inputHelpers';
+import { isValidIndianMobile } from '../utils/inputHelpers';
 
 export default function Contact() {
   const { t, language } = useLanguage();
   const contactPhoneDisplay = COMPANY_FACTS.contact.primaryPhone;
   const contactPhoneDial = COMPANY_FACTS.contact.primaryPhoneRaw;
   const whatsappNumber = COMPANY_FACTS.contact.whatsappNumber;
+  const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const phoneInputRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,18 +24,29 @@ export default function Contact() {
   const handleContactSubmit = (e) => {
     e.preventDefault();
 
+    const cleanPhone = digitsOnly(phone, 10);
+    if (!isValidIndianMobile(cleanPhone)) {
+      setPhoneError('Enter a valid 10-digit mobile number.');
+      phoneInputRef.current?.focus();
+      return;
+    }
+    setPhoneError('');
+
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const subjectSelect = form.elements.subject;
-    const selectedSubject = subjectSelect.options[subjectSelect.selectedIndex]?.text || formData.get('subject');
+    const enquirySelect = form.elements.enquiryType;
+    const selectedEnquiry = enquirySelect?.value
+      ? enquirySelect.options[enquirySelect.selectedIndex]?.text
+      : '';
 
     const message = [
       'New enquiry from Dharani Herbbals website',
       '',
       `Name: ${formData.get('fullName')}`,
-      `Phone: ${formData.get('phone')}`,
+      `Phone: ${cleanPhone}`,
       `Email: ${formData.get('email')}`,
-      `Subject: ${selectedSubject}`,
+      `Subject: ${formData.get('subject')}`,
+      ...(selectedEnquiry ? [`Enquiry Type: ${selectedEnquiry}`] : []),
       '',
       `Message: ${formData.get('message')}`
     ].join('\n');
@@ -105,7 +120,7 @@ export default function Contact() {
               <MapPin size={24} color="#dc2626" />
             </div>
             <h3>{t('contactAddress')}</h3>
-            <p style={{ lineHeight: '1.6', fontSize: '0.95rem', color: '#4b5563' }}>
+            <p style={{ lineHeight: '1.6', fontSize: '0.95rem', color: '#4b5563', textAlign: 'left', width: '100%' }}>
               {t('contactAddressLine1')} {t('contactAddressLine2')}<br/>
               {t('contactAddressLine3')} {t('contactAddressLine4')}<br/>
               {t('contactAddressLine5')}
@@ -117,7 +132,9 @@ export default function Contact() {
               <Clock size={24} color="#9333ea" />
             </div>
             <h3>{t('contactHours')}</h3>
-            <p>{COMPANY_FACTS.contact.supportHours[language === 'ta' ? 'ta' : 'en']}</p>
+            <p style={{ whiteSpace: 'pre-line', textAlign: 'left', width: 'fit-content', maxWidth: '100%', margin: '0 auto' }}>
+              {COMPANY_FACTS.contact.supportHours[language === 'ta' ? 'ta' : 'en']}
+            </p>
           </div>
 
         </div>
@@ -132,45 +149,122 @@ export default function Contact() {
             <div className="contact-form-header">
               <h2><Send size={24} className="header-icon" /> {t('contactFormTitle')}</h2>
             </div>
-            
+
             <div className="contact-form-body">
               <form className="contact-form" onSubmit={handleContactSubmit}>
+                {/* Row 1: Full Name & Phone Number */}
                 <div className="form-row">
                   <div className="form-group">
                     <label>{t('contactFullName')}</label>
-                    <input type="text" name="fullName" placeholder={t('contactFullName')} autoComplete="name" required onChange={(e) => { const v = capitalizeFirstLetter(e.target.value); if (v !== e.target.value) e.target.value = v; }} />
+                    <input
+                      type="text"
+                      name="fullName"
+                      placeholder={t('contactFullNamePlaceholder')}
+                      autoComplete="name"
+                      required
+                      onChange={(e) => {
+                        const v = capitalizeFirstLetter(e.target.value);
+                        if (v !== e.target.value) e.target.value = v;
+                      }}
+                    />
                   </div>
+
                   <div className="form-group">
                     <label>{t('contactPhoneLabel')}</label>
-                    <input type="tel" name="phone" placeholder={t('contactPhoneLabel')} autoComplete="tel" required />
+                    <input
+                      ref={phoneInputRef}
+                      type="tel"
+                      name="phone"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={phone}
+                      onChange={(e) => {
+                        const cleaned = digitsOnly(e.target.value, 10);
+                        setPhone(cleaned);
+                        if (phoneError && cleaned.length === 10) {
+                          setPhoneError('');
+                        }
+                      }}
+                      placeholder={t('contactPhonePlaceholder')}
+                      autoComplete="tel-national"
+                      aria-invalid={Boolean(phoneError)}
+                      required
+                    />
+                    {phoneError && (
+                      <span className="contact-field-error" role="alert">
+                        {phoneError}
+                      </span>
+                    )}
+
+                    <div className="phone-validation-note">
+                      <span className="phone-validation-note-title">
+                        {language === 'ta' ? 'குறிப்பு: தொலைபேசி எண் விதிகள்' : 'NOTE: Phone number validation'}
+                      </span>
+                      <ul>
+                        <li>{language === 'ta' ? 'சரியாக 10 இலக்கங்கள் மட்டுமே உள்ளிடவும்.' : 'Accept exactly 10 digits.'}</li>
+                        <li>{language === 'ta' ? 'எழுத்துக்கள், இடைவெளி அல்லது சிறப்பு குறியீடுகள் அனுமதிக்கப்படாது.' : 'Do not accept alphabets, special characters or spaces.'}</li>
+                        <li>{language === 'ta' ? 'அதிகபட்சம் 10 இலக்கங்கள் மட்டுமே.' : 'Maximum length: 10 digits.'}</li>
+                        <li>{language === 'ta' ? '10 இலக்கங்களுக்குக் குறைவாக இருந்தால் படிவம் சமர்ப்பிக்கப்படாது.' : 'Prevent submission if fewer than 10 digits are entered.'}</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
-                
+
+                {/* Row 2: Email Address */}
                 <div className="form-group">
                   <label>{t('contactEmailLabel')}</label>
-                  <input type="email" name="email" placeholder={t('contactEmailLabel')} autoComplete="email" required />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder={t('contactEmailPlaceholder')}
+                    autoComplete="email"
+                    required
+                  />
                 </div>
-                
-                <div className="form-group">
-                  <label>{t('contactSubject')}</label>
-                  <div className="select-wrapper">
-                    <select name="subject" required defaultValue="">
-                      <option value="" disabled>{t('contactSelectSubject')}</option>
-                      <option value="general">{t('contactGeneralInquiry')}</option>
-                      <option value="order">{t('contactOrderStatus')}</option>
-                      <option value="product">{t('contactProductInfo')}</option>
-                      <option value="other">{t('contactOther')}</option>
-                    </select>
+
+                {/* Row 3: Subject (text input) & Enquiry Type (dropdown) */}
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>{t('contactSubject')}</label>
+                    <input
+                      type="text"
+                      name="subject"
+                      placeholder={t('contactSubjectPlaceholder')}
+                      required
+                      onChange={(e) => {
+                        const v = capitalizeFirstLetter(e.target.value);
+                        if (v !== e.target.value) e.target.value = v;
+                      }}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label>{t('contactEnquiryType')}</label>
+                    <div className="select-wrapper">
+                      <select name="enquiryType" defaultValue="">
+                        <option value="">{t('contactSelectSubject')}</option>
+                        <option value="general">{t('contactGeneralInquiry')}</option>
+                        <option value="order">{t('contactOrderStatus')}</option>
+                        <option value="product">{t('contactProductInfo')}</option>
+                        <option value="other">{t('contactOther')}</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
-                
+
+                {/* Row 4: Message */}
                 <div className="form-group">
                   <label>{t('contactMessageLabel')}</label>
-                  <textarea name="message" placeholder={t('contactMessagePlaceholder')} rows="5" required></textarea>
+                  <textarea
+                    name="message"
+                    placeholder={t('contactMessagePlaceholder')}
+                    rows="5"
+                    required
+                  ></textarea>
                 </div>
                 
                 <button type="submit" className="btn-submit-contact">
-                  <MessageCircle size={18} /> {t('contactSendBtn')}
+                 {t('contactSendBtn')}
                 </button>
               </form>
             </div>

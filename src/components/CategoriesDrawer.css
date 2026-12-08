@@ -191,10 +191,29 @@
     display: block !important;
   }
 
-  .explore-all-card .categories-card-sub {
-    font-size: 0.72rem !important;
-    color: rgba(255, 255, 255, 0.8) !important;
+  .explore-all-card .categories-card-sub,
+  .explore-all-card.is-active .categories-card-sub {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    color: #000000 !important;
+    margin-top: 2px !important;
     display: block !important;
+  }
+
+  /* Category page kulla irukum podhu .explore-all-card dark green ah irundhalum black text theriya soft mint card fill */
+  .explore-all-card {
+    background: #f0fdf4 !important;
+    border: 1.5px solid #16a34a !important;
+  }
+
+  .explore-all-card .categories-card-name {
+    color: #15803d !important;
+  }
+
+  .explore-all-card .explore-all-icon,
+  .explore-all-card .categories-card-arrow {
+    color: #15803d !important;
   }
 
   .explore-all-card .categories-card-arrow {

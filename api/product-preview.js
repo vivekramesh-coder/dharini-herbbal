@@ -31,8 +31,7 @@ export default async function handler(req, res) {
   const siteName = 'Dharani Herbals';
   let title = `${siteName} | Authentic Siddha & Herbal Products`;
   let ogTitle = title;
-  let description = 'Discover 100% authentic South Indian herbal products, botanical hair care, natural skincare, and traditional wellness formulations from Dharani Herbals.';
-  let mainImage = defaultLogo;
+  let description = 'Dharani Herbbals: authentic South Indian herbal hair care and skincare, made with natural ingredients and traditional recipes.';  let mainImage = defaultLogo;
   let numericPrice = '0.00';
   let formattedPrice = '';
   let pageUrl = cleanId ? `${siteUrl}/product/${cleanId}` : siteUrl;

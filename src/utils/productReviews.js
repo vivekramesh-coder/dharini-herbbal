@@ -57,7 +57,7 @@ const VERIFIED_PRODUCT_REVIEWS_MAP = {
     },
     reviews: [
       { id: 'm1', name: 'VARSHA C', date: '3/31/2026', rating: 5.0, text: 'I recently started using Multani Mitti, and even from the very beginning, I could see why it’s considered one of the best natural skincare ingredients. It leaves my skin feeling fresh, clean, and noticeably smoother after every use. I especially love how it absorbs excess oil without making my skin feel too dry.', initial: 'V', color: '#10b981' },
-      { id: 'm2', name: 'haris raj', date: '3/31/2026', rating: 5.0, text: 'I recently tried the 100 gm Mahil Multani Mitti and overall it’s a good budget-friendly skincare product', initial: 'H', color: '#3b82f6' }
+      { id: 'm2', name: 'haris raj', date: '3/31/2026', rating: 5.0, text: 'I recently tried the 100 gm Makil Multani Mitti and overall it’s a good budget-friendly skincare product', initial: 'H', color: '#3b82f6' }
     ]
   },
   'wild turmeric': {

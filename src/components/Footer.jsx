@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 import BrandLogoVideo from './BrandLogoVideo';
-
+import { COMPANY_FACTS } from '../data/companyFacts';
 function InstaIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -21,10 +21,10 @@ function FbIcon() {
   );
 }
 
-function TwitterIcon() {
+function XIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
 }
@@ -100,12 +100,50 @@ export default function Footer() {
           <a href="tel:+919788122001">+91 97881 22001 | +91 99655 32001</a>
         </div>
 
-        {/* Social Icons */}
+                {/* Social Icons */}
         <div className="footer-social-row footer-animate">
-          <a href="https://www.instagram.com/dharani_mart?igsh=NG9sbTFidTdodzN2" target="_blank" rel="noopener noreferrer" className="social-icon-link" title="Instagram"><InstaIcon /></a>
-          <a href="https://www.facebook.com/profile.php?id=61574767123085" target="_blank" rel="noopener noreferrer" className="social-icon-link" title="Facebook"><FbIcon /></a>
-          <a href="#" className="social-icon-link" title="Twitter"><TwitterIcon /></a>
-          <a href="https://youtube.com/@dharanimartppy?si=MUDYw9IQF3rEdxt9" target="_blank" rel="noopener noreferrer" className="social-icon-link" title="Youtube"><YoutubeIcon /></a>
+          <a
+            href={'https://www.instagram.com/dharani_herbbals?igsh=NG9sbTFidTdodzN2'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon-link"
+            title="Instagram"
+            aria-label="Follow us on Instagram"
+          >
+            <InstaIcon />
+          </a>
+          <a
+            href={'https://www.facebook.com/profile.php?id=61574767123085'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon-link"
+            title="Facebook"
+            aria-label="Follow us on Facebook"
+          >
+            <FbIcon />
+          </a>
+          {COMPANY_FACTS.socials.x?.url && (
+            <a
+              href={'https://x.com/herbbalsdharani?s=11'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon-link"
+              title="X"
+              aria-label="Follow us on X"
+            >
+              <XIcon />
+            </a>
+          )}
+          <a
+            href={'https://youtube.com/@dharaniherbbalsppy?si=Ja0OqohcfBTEBJJf'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon-link"
+            title="YouTube"
+            aria-label="Subscribe on YouTube"
+          >
+            <YoutubeIcon />
+          </a>
         </div>
 
       </div>

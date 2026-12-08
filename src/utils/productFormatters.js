@@ -251,6 +251,8 @@ export function cleanProductDescription(text) {
     .replace(/\u00A0/g, ' ')
     // Collapse multiple spaces
     .replace(/[ \t]+/g, ' ')
+
+    .replace(/\bMahil\b/gi, 'Makil')
     .trim();
 }
 

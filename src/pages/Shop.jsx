@@ -22,8 +22,8 @@ import imgHealth from '../assets/sathu_maavu_transparent.webp';
 import imgBaby from '../assets/nalangu_powder_transparent_v2.webp';
 import imgPoojas from '../assets/pooja_oil_transparent_v2.webp';
 import imgBeverages from '../assets/beverage_transparent.webp';
-import imgAll from '../assets/show-all.webp';
-import imgAllMobile from '../assets/show-all-mobile.jpg';
+import imgAll from '../assets/explore-all-hero.jpeg';
+import imgAllMobile from '../assets/explore-all-hero.jpeg';
 import './Shop.css';
 
 const getCategoryBullets = (catKey, language) => {

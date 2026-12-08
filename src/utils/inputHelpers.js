@@ -11,3 +11,10 @@ export const digitsOnly = (value, maxLength) => {
   const digits = String(value ?? '').replace(/\D/g, '');
   return typeof maxLength === 'number' ? digits.slice(0, maxLength) : digits;
 };
+
+// Indian mobile number must be 10 digits starting with 6, 7, 8, or 9
+export const isValidIndianMobile = (value) => {
+  const clean = digitsOnly(value);
+  const last10 = clean.length >= 10 ? clean.slice(-10) : clean;
+  return /^[6-9]\d{9}$/.test(last10);
+};

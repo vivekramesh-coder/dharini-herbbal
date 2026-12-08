@@ -10,7 +10,7 @@ import { useCart } from '../context/CartContext';
 import { useProducts } from '../context/ProductsContext';
 import { useLanguage, getCategoryDisplayName, getBrandDisplayName } from '../context/LanguageContext';
 import { API_BASE_URL, resolveMediaUrl } from '../services/api';
-import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
+import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency, cleanProductDescription } from '../utils/productFormatters';
 import { getDefaultVariation } from '../data/productVariationsData';
 import { getProductDescription, getProductIngredients, getProductDirections } from '../data/productCatalogData';
 import SeoHead from '../components/SeoHead';
@@ -351,7 +351,7 @@ export default function ProductDetails() {
   // Translation states
   const [translatedName, setTranslatedName] = useState(product ? formatProductDisplayName(product.name) : '');
   const [translatedSubtitle, setTranslatedSubtitle] = useState(product ? product.subtitle : '');
-  const [translatedDesc, setTranslatedDesc] = useState(product ? (getProductDescription(product) || product.description || defaultDesc) : '');
+  const [translatedDesc, setTranslatedDesc] = useState(product ? cleanProductDescription(getProductDescription(product) || product.description || defaultDesc) : '');
 
   // If product is not in global context (e.g. newly created on backend), fetch directly by ID
   useEffect(() => {
@@ -387,7 +387,7 @@ export default function ProductDetails() {
                   image: resolvedImg,
                   extra_images: Array.isArray(p.extra_images) ? p.extra_images.map(img => resolveMediaUrl(img)).filter(Boolean) : [],
                   category_name: p.category_name || (p.category === 7 ? 'Wellness' : 'Herbal Care'),
-                  description: p.description || '',
+                  description: cleanProductDescription(p.description || ''),
                   pack_size: formatProductPackSize(p) || '50g',
                   rating: 5.0,
                   reviews: 1,
@@ -396,7 +396,7 @@ export default function ProductDetails() {
                 setFetchedProduct(formattedP);
                 setTranslatedName(formatProductDisplayName(formattedP.name));
                 setTranslatedSubtitle(formattedP.subtitle || '100% Authentic Botanical Care');
-                setTranslatedDesc(getProductDescription(formattedP) || formattedP.description || defaultDesc);
+                setTranslatedDesc(cleanProductDescription(getProductDescription(formattedP) || formattedP.description || defaultDesc));
                 setIsFetchingDirect(false);
                 return;
               }
@@ -600,7 +600,7 @@ export default function ProductDetails() {
 
     setTranslatedName(formatProductDisplayName(language === 'ta' && product.tamil_name ? product.tamil_name : product.name));
     setTranslatedSubtitle(product.subtitle);
-    const activeBaseDesc = product.description || getProductDescription(product) || defaultDesc;
+    const activeBaseDesc = cleanProductDescription(product.description || getProductDescription(product) || defaultDesc);
     setTranslatedDesc(activeBaseDesc);
 
     if (language === 'ta') {

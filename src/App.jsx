@@ -303,12 +303,10 @@ try {
     <div style={{ width: '100%' }}>
       <SeoHead
         title="Dharani Herbbals | Authentic Siddha & Herbal Products"
-        description="Discover 100% authentic South Indian herbal products, botanical hair care, natural skincare, and traditional wellness formulations from Dharani Herbbals."
-        canonicalUrl="https://www.dharaniherbbals.in/"
+        description="Dharani Herbbals: authentic South Indian herbal hair care and skincare, made with natural ingredients and traditional recipes."        canonicalUrl="https://www.dharaniherbbals.in/"
         openGraph={{
           title: "Dharani Herbbals | Authentic Siddha & Herbal Products",
-          description: "Discover 100% authentic South Indian herbal products, botanical hair care, natural skincare, and traditional wellness formulations from Dharani Herbbals.",
-          url: "https://www.dharaniherbbals.in/",
+          description: "Dharani Herbbals: authentic South Indian herbal hair care and skincare, made with natural ingredients and traditional recipes.",          url: "https://www.dharaniherbbals.in/",
           image: "https://www.dharaniherbbals.in/logo.png",
           type: "website"
         }}
@@ -361,11 +359,12 @@ try {
           ))}
         </div>
 
-        <div className="reveal" style={{ textAlign: 'center', marginTop: '40px' }}>
-          <Link to="/shop" className="btn-view-more">
-            {t('viewAll')} &gt;
-          </Link>
-        </div>
+            <div className="reveal" style={{ textAlign: 'center', marginTop: '40px' }}>
+              <Link to="/shop" className="btn-view-more">
+                <span>{t('viewAll')}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
 
         <Suspense fallback={<div style={{ height: '50vh' }}></div>}>
           {/* Curated Combo & Value Packs Section */}

@@ -52,14 +52,12 @@
   width: 100%;
   max-width: 1000px;
   min-height: 550px;
-  background: #ffffff;
+  background: #0f3c19;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15), 
-              0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
   position: relative;
   animation: slideInSide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transform-style: preserve-3d;
 }
 
 @keyframes slideInSide {
@@ -78,7 +76,7 @@
   flex: 1;
   position: relative;
   overflow: hidden;
-  background: #f8fafc;
+  background:  #0f3c19;
 }
 
 .desktop-hero-img {
@@ -281,7 +279,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 
 .otp-boxes-container {
@@ -320,6 +318,46 @@
 .otp-box-input.filled {
   border-color: #15803d;
   background: #ffffff;
+}
+
+.otp-box-input.otp-error,
+.otp-box-input.otp-error.filled {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.otp-feedback-slot {
+  min-height: 44px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.otp-feedback-slot .error-message {
+  margin-bottom: 0;
+}
+
+.otp-success-banner {
+  color: #065f46;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 10px 12px;
+  background: #d1fae5;
+  border-radius: 8px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.otp-success-banner.is-visible {
+  opacity: 1;
+}
+
+.otp-success-banner.is-fading {
+  opacity: 0;
 }
 
 /* Submit Button */
@@ -408,7 +446,7 @@
 
 .terms-footer a {
   color: #15803d;
-  text-decoration: none;
+  text-decoration: underline;
   font-weight: 600;
   transition: color 0.2s;
 }

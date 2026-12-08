@@ -45,8 +45,8 @@ export const COMPANY_FACTS = {
     primaryEmail: 'info@dharaniherbbals.in',
     secondaryEmail: 'info@dharanimart.in',
     supportHours: {
-      en: 'Monday – Saturday: 9:00 AM – 7:00 PM IST',
-      ta: 'திங்கள் – சனி: காலை 9:00 – இரவு 7:00'
+      en: 'Monday – Saturday\n9:00 AM – 7:00 PM IST',
+      ta: 'திங்கள் – சனி\nகாலை 9:00 – இரவு 7:00'
     }
   },
 
@@ -63,8 +63,11 @@ export const COMPANY_FACTS = {
     youtube: {
       url: 'https://youtube.com/@dharaniherbbalsppy?si=Ja0OqohcfBTEBJJf',
       handle: '@dharaniherbbalsppy'
+    },
+    x: {
+      url: 'https://x.com/herbbalsdharani?s=11',
+      handle: '@dharani_herbbals'
     }
-    // Twitter/X: Not currently active / no verified profile. Removed broken '#' link.
   },
 
   // Shipping & Delivery Policy Constants

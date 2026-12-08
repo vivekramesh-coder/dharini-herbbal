@@ -35,6 +35,57 @@ export function getTimelineByZone(firstDigit) {
   }
 }
 
+export const DELIVERY_ZONE_RULES = {
+  tamil_nadu: {
+    zoneName: 'Tamil Nadu & Puducherry',
+    shippingCharge: 50,
+    freeShippingAbove: 750,
+    minOrder: 110,
+    deliveryDays: '2–3 business days',
+    codAvailable: true
+  },
+  neighboring: {
+    zoneName: 'Neighboring States (Kerala, Karnataka, Andhra Pradesh, Telangana)',
+    shippingCharge: 150,
+    freeShippingAbove: 1000,
+    minOrder: 400,
+    deliveryDays: '3–4 business days',
+    codAvailable: true
+  },
+  rest_of_india: {
+    zoneName: 'Rest of India',
+    shippingCharge: '₹200–₹250',
+    freeShippingAbove: 1000,
+    minOrder: 500,
+    deliveryDays: '5–7 business days',
+    codAvailable: true
+  }
+};
+
+export function getZonePolicyByLocation(state = '', pin = '') {
+  const s = String(state || '').toLowerCase();
+  const cleanPin = String(pin || '');
+  const first = cleanPin.charAt(0);
+
+  if (s.includes('tamil nadu') || s.includes('puducherry') || s.includes('pondicherry')) {
+    return DELIVERY_ZONE_RULES.tamil_nadu;
+  }
+  if (!s && first === '6') {
+    // 67xxxx - 69xxxx Kerala; 60xxxx - 66xxxx Tamil Nadu / Puducherry
+    return /^6[7-9]/.test(cleanPin) ? DELIVERY_ZONE_RULES.neighboring : DELIVERY_ZONE_RULES.tamil_nadu;
+  }
+  if (
+    s.includes('kerala') ||
+    s.includes('karnataka') ||
+    s.includes('andhra') ||
+    s.includes('telangana') ||
+    first === '5'
+  ) {
+    return DELIVERY_ZONE_RULES.neighboring;
+  }
+  return DELIVERY_ZONE_RULES.rest_of_india;
+}
+
 /**
  * Check delivery availability for a 6-digit Indian PIN code
  */
@@ -83,6 +134,8 @@ export async function checkDeliveryPincode(pinCode) {
         success: true,
         deliverable: true,
         pin,
+        district,
+        state,
         location,
         timeline: fallbackTimeline,
         message: `Deliverable to ${location || pin} within ${fallbackTimeline}. Standard shipping with live tracking.`

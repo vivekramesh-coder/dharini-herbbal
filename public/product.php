@@ -14,8 +14,7 @@ $siteDomain = 'https://www.dharaniherbbals.in';
 $siteName = 'Dharani Herbals';
 $defaultImage = $siteDomain . '/logo.png';
 $defaultTitle = 'Dharani Herbals | Authentic Siddha & Herbal Products';
-$defaultDesc = 'Discover 100% authentic South Indian herbal products, botanical hair care, natural skincare, and traditional wellness formulations from Dharani Herbals.';
-
+$defaultDesc = 'Dharani Herbbals: authentic South Indian herbal hair care and skincare, made with natural ingredients and traditional recipes.';
 $product = null;
 
 if (!empty($productId)) {

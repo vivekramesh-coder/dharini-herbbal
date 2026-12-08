@@ -402,11 +402,14 @@
 }
 
 .btn-view-more {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 30px;
-  background: transparent;
-  color: #a2b86c;
-  border: 2px solid #a2b86c;
+  background: #303032;
+  color: #66695e;
+  border: 2px solid #5b6155;
   border-radius: 50px;
   font-size: 1rem;
   font-weight: 700;
@@ -415,10 +418,11 @@
 }
 
 .btn-view-more:hover {
-  background: #a2b86c;
-  color: white;
+  background: #3b3c3f;
+  color: #8b917f;
+  border-color: #7d8574;
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(162, 184, 108, 0.2);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 /* Mixed Ad Banner in Shop */
@@ -4208,5 +4212,133 @@
     width: 100px !important;
     
     height: 100px !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .shx-card .shx-bg-picture {
+    left: auto;
+    right: 0;
+    width: 58%;
+  }
+  .shx-card .shx-bg {
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+  }
+  .shx-card .shx-overlay {
+    background: linear-gradient(90deg, #072214 0%, #072214 40%, rgba(7, 34, 20, 0.72) 52%, rgba(7, 34, 20, 0) 68%);
+  }
+  .shx-card .shx-content {
+    width: 46%;
+    max-width: 560px;
+    padding-right: 24px;
+  }
+}
+
+/* ==========================================================================
+   CATEGORY BANNER: Full-Square Image Box + Black Text with Gold Border
+   (Keeps existing dark green category banner unchanged)
+   ========================================================================== */
+
+/* 1. Make the image fill the entire rounded-square box without inner padding */
+.shop-category-img-pedestal {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #c3e1bd !important; /* Matches the image's inner backdrop so corners blend seamlessly */
+  border: 2px solid rgba(197, 161, 90, 0.75) !important;
+}
+
+.shop-category-featured-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: scale(1.12);
+  filter: none !important;
+}
+
+.shop-category-img-pedestal:hover .shop-category-featured-img {
+  transform: scale(1.18);
+}
+
+/* 2. Change golden texts to black text with gold border
+      (Light pill fill ensures black text stays readable on the dark green banner) */
+.shop-cat-banner-tag {
+  background: #ffffff !important;
+  border: 1.5px solid #c5a15a !important;
+  color: #000000 !important;
+  padding: 5px 14px !important;
+}
+
+.shop-category-banner .crumb-current {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000 !important;
+  border: 1.5px solid #c5a15a;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   EXPLORE ALL HERO IMAGE FIT (Full Basket & Bottles Visible - Desktop & Mobile)
+   ========================================================================== */
+@media (min-width: 992px) {
+  .shx-card {
+    min-height: 520px !important;
+  }
+
+  .shx-card .shx-bg-picture {
+    width: 50% !important;
+    background: #072214;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 18px 12px 0;
+    box-sizing: border-box;
+  }
+
+  .shx-card .shx-bg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 18px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 100%) !important;
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 100%) !important;
+  }
+
+  .shx-card .shx-overlay {
+    background: linear-gradient(
+      90deg,
+      #072214 0%,
+      #072214 44%,
+      rgba(7, 34, 20, 0.72) 52%,
+      rgba(7, 34, 20, 0) 62%
+    ) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .shx-bg {
+    aspect-ratio: 4 / 5 !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #072214 !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%) !important;
+  }
+
+  /* Text mela image-ah overlap panni bottles/bar maraiyama iruka */
+  .shx-content {
+    margin-top: 8px !important;
+    padding: 12px 18px 24px !important;
   }
 }

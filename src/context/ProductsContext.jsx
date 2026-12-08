@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { API_BASE_URL, NGROK_DOMAIN, resolveMediaUrl } from '../services/api';
-import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency, consolidateProducts } from '../utils/productFormatters';
+import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency, consolidateProducts, cleanProductDescription } from '../utils/productFormatters';
 import { getProductVariations, getDefaultVariation } from '../data/productVariationsData';
 import { getProductDescription } from '../data/productCatalogData';
 
@@ -54,7 +54,7 @@ export function ProductsProvider({ children }) {
       price: formatCurrency(p.price),
       originalPrice: (p.mrp && parseFloat(p.mrp) > parseFloat(String(p.price || 0).replace(/[^0-9.]/g, ''))) ? formatCurrency(p.mrp) : (p.originalPrice ? formatCurrency(p.originalPrice) : ''),
       discount: (p.mrp && parseFloat(p.mrp) > parseFloat(String(p.price || 0).replace(/[^0-9.]/g, ''))) ? (Math.round(((parseFloat(p.mrp) - parseFloat(String(p.price).replace(/[^0-9.]/g, ''))) / parseFloat(p.mrp)) * 100) + '% OFF') : (p.discount ? p.discount + '% OFF' : ''),
-      description: enhancedDescription || p.description,
+      description: cleanProductDescription(enhancedDescription || p.description),
       pack_size: normalizedPackSize,
       variations: variations,
       default_variation: defaultVar,
@@ -294,7 +294,7 @@ export function ProductsProvider({ children }) {
             tamil_name: displayTamilName,
             raw_tamil_name: p.tamil_name || p.name,
             subtitle: (p.description || enhancedDescription)
-              ? (p.description || enhancedDescription).substring(0, 60) + '...'
+              ? cleanProductDescription(p.description || enhancedDescription).substring(0, 60) + '...'
               : 'Nourishing & Natural',
             price: formatCurrency(activePrice),
             originalPrice: originalPrice > activePrice ? formatCurrency(originalPrice) : '',
@@ -386,7 +386,7 @@ export function ProductsProvider({ children }) {
             })(), p),
             extra_images: Array.isArray(p.extra_images) ? p.extra_images.map(img => resolveMediaUrl(img)).filter(Boolean) : [],
             category_name: p.category_name,
-            description: p.description || enhancedDescription || '',
+            description: cleanProductDescription(p.description || enhancedDescription || ''),
             pack_size: normalizedPackSize,
             weight_volume: displayWeight,
             unit: displayUnit,

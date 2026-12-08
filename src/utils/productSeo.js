@@ -233,8 +233,7 @@ export function generateProductSeo(product, options = {}) {
   if (!product) {
     return {
       title: `${SITE_NAME} | Authentic Herbal Products`,
-      description: 'Discover 100% natural and authentic herbal products, traditional hair care, skincare, and wellness from Dharani Herbbals.',
-      canonicalUrl: SITE_DOMAIN,
+      description: 'Dharani Herbbals: authentic South Indian herbal hair care and skincare, made with natural ingredients and traditional recipes.',      canonicalUrl: SITE_DOMAIN,
       keywords: ['herbal products', 'ayurvedic care', 'dharani herbals'],
       openGraph: {},
       twitter: {},

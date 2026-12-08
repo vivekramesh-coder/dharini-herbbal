@@ -1,25 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, SkipForward } from 'lucide-react';
 import './JourneyReels.css';
+import { useLanguage } from '../context/LanguageContext';
 
-// Hosted videos. Played in this order: REEL6 -> REEL1 -> REEL6 ...
-const REELS = [
-  'https://vedanmart.com/videos/REEL6.mp4',
-  'https://vedanmart.com/videos/REEL1.mp4',
+const DEFAULT_REELS = [
+  'https://vedanmart.com/videos/new1.mp4',
+  'https://vedanmart.com//videos/new4..mp4',
 ];
 
-export default function JourneyReels() {
+const DEFAULT_PARAGRAPHS = [
+  "He never lets today's limits define tomorrow's possibilities. With a curious mind, a clear vision and an unwavering drive, he turns ideas into progress. For him, every milestone is a stepping stone to something greater. His journey reflects a simple belief: the best is always yet to come.",
+];
+
+export default function JourneyReels({
+  reels = DEFAULT_REELS,
+  eyebrow,
+  titleLines = ['The First Employee.', 'The Driving Force.'],
+  paragraphs = DEFAULT_PARAGRAPHS,
+  closingLines = ['FROM SOIL, THROUGH FARMERS, TO CONSUMERS.'],
+  autoplayOnMount = true,
+}) {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
-  // Browsers only allow autoplay when muted, so we start muted and let the visitor turn sound ON.
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const frameRef = useRef(null);
   const videoRefs = useRef([]);
-  const mutedRef = useRef(true);        // latest mute value, readable inside effects/handlers
-  const userPausedRef = useRef(false);  // true when the visitor paused on purpose
-  const inViewRef = useRef(true);       // true while the reel is visible on screen
+  const mutedRef = useRef(true);
+  const userPausedRef = useRef(false);
+  const inViewRef = useRef(autoplayOnMount);
+  const isSeekingRef = useRef(false);
+  const lastValidTimeRef = useRef(0);
+  const retryCountRef = useRef(0);
 
   const getActive = useCallback(() => videoRefs.current[activeIndex], [activeIndex]);
 
@@ -28,8 +42,6 @@ export default function JourneyReels() {
     const p = video.play();
     if (p && typeof p.catch === 'function') {
       p.catch((err) => {
-        // Only fall back to muted if the browser blocked sound.
-        // (A slow network or a quick pause must not turn the sound off.)
         if (err && err.name === 'NotAllowedError' && !video.muted) {
           video.muted = true;
           mutedRef.current = true;
@@ -40,8 +52,11 @@ export default function JourneyReels() {
     }
   }, []);
 
-  // Whenever the active reel changes: only that reel plays, from the start, with the current sound setting
+  // Active reel maarumbodhu from 0 play aagum
   useEffect(() => {
+    lastValidTimeRef.current = 0;
+    retryCountRef.current = 0;
+
     videoRefs.current.forEach((video, i) => {
       if (!video) return;
       if (i === activeIndex) {
@@ -58,7 +73,7 @@ export default function JourneyReels() {
     });
   }, [activeIndex, safePlay]);
 
-  // Pause when the reel scrolls out of view (so sound never plays from off-screen), resume when back
+  // Screen la theriyumbodhu play, scroll aana pause
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || typeof IntersectionObserver === 'undefined') return;
@@ -86,7 +101,6 @@ export default function JourneyReels() {
     mutedRef.current = next;
     setIsMuted(next);
     if (video) {
-      // Set directly inside the click so the browser accepts "unmute" as a user gesture
       video.muted = next;
       video.volume = 1;
       if (!next && video.paused && !userPausedRef.current) safePlay(video);
@@ -105,69 +119,157 @@ export default function JourneyReels() {
     }
   };
 
-  const nextReel = () => setActiveIndex((prev) => (prev + 1) % REELS.length);
+  const restartActiveReel = useCallback(() => {
+    const video = getActive();
+    if (!video) return;
+    lastValidTimeRef.current = 0;
+    retryCountRef.current = 0;
+    video.currentTime = 0;
+    video.muted = mutedRef.current;
+    setProgress(0);
+    if (!userPausedRef.current && inViewRef.current) safePlay(video);
+  }, [getActive, safePlay]);
+
+  const nextReel = useCallback(() => {
+    if (reels.length <= 1) {
+      // Single reel (like new2.mp4): Skip button skips +10s (or restarts if near end)
+      const video = getActive();
+      if (!video || !video.duration) {
+        restartActiveReel();
+        return;
+      }
+      if (video.currentTime + 10 >= video.duration - 0.5) {
+        restartActiveReel();
+      } else {
+        video.currentTime = video.currentTime + 10;
+        setProgress((video.currentTime / video.duration) * 100);
+        if (!userPausedRef.current && inViewRef.current) safePlay(video);
+      }
+      return;
+    }
+    setActiveIndex((prev) => (prev + 1) % reels.length);
+  }, [reels.length, getActive, restartActiveReel, safePlay]);
+
+  const handleSeekStart = () => {
+    isSeekingRef.current = true;
+  };
+
+  const handleSeekEnd = () => {
+    isSeekingRef.current = false;
+    const video = getActive();
+    if (video && !userPausedRef.current && inViewRef.current && video.paused) {
+      safePlay(video);
+    }
+  };
 
   const handleSeek = (e) => {
     const video = getActive();
     if (!video || !video.duration) return;
     const pct = Number(e.target.value);
-    video.currentTime = (pct / 100) * video.duration;
+    const targetTime = Math.min((pct / 100) * video.duration, Math.max(0, video.duration - 0.15));
+    lastValidTimeRef.current = targetTime;
+    video.currentTime = targetTime;
     setProgress(pct);
+    if (!userPausedRef.current && inViewRef.current && video.paused) {
+      safePlay(video);
+    }
   };
 
-  // ---- Video events (only the active reel updates the UI) ----
+  // ---- Video events ----
   const handleTimeUpdate = (index) => (e) => {
-    if (index !== activeIndex) return;
+    if (index !== activeIndex || isSeekingRef.current) return;
     const v = e.currentTarget;
+    lastValidTimeRef.current = v.currentTime;
     if (v.duration) setProgress((v.currentTime / v.duration) * 100);
   };
-  const handlePlay = (index) => () => { if (index === activeIndex) setIsPlaying(true); };
-  const handlePause = (index) => () => { if (index === activeIndex) setIsPlaying(false); };
 
-  // When a reel finishes, move to the other reel (only one reel plays at a time)
-  const handleEnded = (index) => () => { if (index === activeIndex) nextReel(); };
+  const handlePlay = (index) => () => {
+    if (index === activeIndex) {
+      retryCountRef.current = 0;
+      setIsPlaying(true);
+    }
+  };
 
-  // Load only the playing reel first; start loading the next one after the halfway point
-  const getPreload = (index) => {
-    if (index === activeIndex) return 'auto';
-    const isNext = index === (activeIndex + 1) % REELS.length;
-    return isNext && progress > 50 ? 'auto' : 'metadata';
+  const handlePause = (index) => () => {
+    if (index === activeIndex && !isSeekingRef.current) setIsPlaying(false);
+  };
+
+  // Seek pannadhuku apram stuck aagama auto-resume panna
+  const handleSeekedOrCanPlay = (index) => (e) => {
+    if (index !== activeIndex) return;
+    const video = e.currentTarget;
+    if (!userPausedRef.current && inViewRef.current && video.paused) {
+      safePlay(video);
+    }
+  };
+
+  // Video full-ah mudinja mattume next reel / loop pogum; 30s la stream drop aana recover pannum
+  const handleEnded = (index) => (e) => {
+    if (index !== activeIndex) return;
+    const video = e.currentTarget;
+
+    if (video.duration && video.currentTime < video.duration - 1.5 && retryCountRef.current < 2) {
+      retryCountRef.current += 1;
+      const resumeAt = lastValidTimeRef.current || video.currentTime;
+      const onLoaded = () => {
+        video.removeEventListener('loadedmetadata', onLoaded);
+        video.currentTime = resumeAt;
+        if (!userPausedRef.current && inViewRef.current) safePlay(video);
+      };
+      video.addEventListener('loadedmetadata', onLoaded);
+      video.load();
+      return;
+    }
+
+    if (reels.length <= 1) {
+      restartActiveReel();
+    } else {
+      setActiveIndex((prev) => (prev + 1) % reels.length);
+    }
   };
 
   return (
     <section className="journey-reels">
-      {/* Left Column: Founder Story Text */}
+      {/* Left Column: Story Text */}
       <div className="journey-reels-text">
+        <p className="journey-reels-eyebrow">{eyebrow || t('journeySub')}</p>
         <h3 className="journey-reels-title">
-          The First Employee. The Driving Force.
+          {titleLines.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </h3>
-        <p className="journey-reels-body">
-          He never lets today&apos;s limits define tomorrow&apos;s possibilities. With a
-          curious mind, a clear vision and an unwavering drive, he turns ideas into
-          progress. For him, every milestone is a stepping stone to something greater.
-          His journey reflects a simple belief: the best is always yet to come.
-        </p>
+        <div className="journey-reels-body">
+          {paragraphs.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
         <p className="journey-reels-closing">
-          FROM SOIL, THROUGH FARMERS, TO CONSUMERS.
+          {closingLines.map((line, i) => (
+            <span key={i} className="journey-reels-closing-line">
+              {line}
+            </span>
+          ))}
         </p>
       </div>
 
-      {/* Right Column: Compact Founder Video Reel with controls */}
+      {/* Right Column: Video Reel with Mute, Play/Pause, Seek & Skip */}
       <div className="journey-reels-frame" ref={frameRef}>
-        {REELS.map((src, index) => (
+        {reels.map((src, index) => (
           <video
             key={src}
             ref={(el) => (videoRefs.current[index] = el)}
             src={src}
             className={`journey-reel ${index === activeIndex ? 'is-active' : ''}`}
             muted
-            autoPlay={index === 0}
+            autoPlay={autoplayOnMount && index === 0}
             playsInline
-            preload={getPreload(index)}
+            preload="auto"
             onClick={index === activeIndex ? togglePlay : undefined}
             onTimeUpdate={handleTimeUpdate(index)}
             onPlay={handlePlay(index)}
             onPause={handlePause(index)}
+            onSeeked={handleSeekedOrCanPlay(index)}
+            onCanPlay={handleSeekedOrCanPlay(index)}
             onEnded={handleEnded(index)}
             aria-label={`Dharani Herbbals journey reel ${index + 1}`}
           />
@@ -203,6 +305,10 @@ export default function JourneyReels() {
             max="100"
             step="0.1"
             value={progress}
+            onMouseDown={handleSeekStart}
+            onTouchStart={handleSeekStart}
+            onMouseUp={handleSeekEnd}
+            onTouchEnd={handleSeekEnd}
             onChange={handleSeek}
             aria-label="Seek video"
             style={{ '--seek-progress': `${progress}%` }}
@@ -212,7 +318,7 @@ export default function JourneyReels() {
             type="button"
             className="journey-reel-btn"
             onClick={nextReel}
-            aria-label="Next video"
+            aria-label={reels.length > 1 ? 'Next video' : 'Skip forward 10 seconds'}
           >
             <SkipForward size={18} />
           </button>

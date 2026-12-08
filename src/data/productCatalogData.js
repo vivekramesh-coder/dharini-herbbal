@@ -316,7 +316,7 @@ It provides clean, sustained energy, aids healthy digestion, and is ideal for to
 
   1136: {
     // Siruthaniya Health Mix(500 GM)
-    description: `Mahil Siruthaniya Health Mix is an authentic millet-based nutritional supplement powder suitable for all age groups. It brings together traditional millets, pulses, and dry fruits to provide a balanced source of complex carbohydrates, dietary fiber, and essential micronutrients for sustained energy throughout the day.`,
+    description: `Makil Siruthaniya Health Mix is an authentic millet-based nutritional supplement powder suitable for all age groups. It brings together traditional millets, pulses, and dry fruits to provide a balanced source of complex carbohydrates, dietary fiber, and essential micronutrients for sustained energy throughout the day.`,
     ingredients: [
       "Ragi (Finger Millet)",
       "Kambu (Pearl Millet)",
@@ -334,7 +334,7 @@ It provides clean, sustained energy, aids healthy digestion, and is ideal for to
 
   1138: {
     // Siruthaniya Health Mix(250 GM)
-    description: `Mahil Siruthaniya Health Mix (250 g) is an authentic millet-based nutritional supplement powder suitable for all age groups. It brings together traditional millets, pulses, and dry fruits to provide a balanced source of complex carbohydrates, dietary fiber, and essential micronutrients for sustained energy throughout the day.`,
+    description: `Makil Siruthaniya Health Mix (250 g) is an authentic millet-based nutritional supplement powder suitable for all age groups. It brings together traditional millets, pulses, and dry fruits to provide a balanced source of complex carbohydrates, dietary fiber, and essential micronutrients for sustained energy throughout the day.`,
     ingredients: [
       "Ragi (Finger Millet)",
       "Kambu (Pearl Millet)",
@@ -352,7 +352,7 @@ It provides clean, sustained energy, aids healthy digestion, and is ideal for to
 
   1099: {
     // Siruthaniya Health Mix(BOX)
-    description: `Mahil Siruthaniya Health Mix Box is an authentic multi-millet traditional dietary blend crafted for complete family nutrition. Prepared from whole roasted millets, pulses, and nuts, it supports healthy digestion, metabolic energy, and overall daily vitality.`,
+    description: `Makil Siruthaniya Health Mix Box is an authentic multi-millet traditional dietary blend crafted for complete family nutrition. Prepared from whole roasted millets, pulses, and nuts, it supports healthy digestion, metabolic energy, and overall daily vitality.`,
     ingredients: [
       "Ragi, Kambu, Cholam, Thinai, Samai, Varagu, Green Gram, Roasted Gram, Badam, Cardamom"
     ],
@@ -542,7 +542,7 @@ It provides clean, sustained energy, aids healthy digestion, and is ideal for to
 
   1022: {
     // Herbal Tea Powder
-    description: `Mahil Herbal Tea Powder is an authentic immune-supporting botanical infusion crafted with traditional herbs including tulsi, ginger, coriander, and licorice. It offers a soothing, caffeine-free beverage that refreshes the senses, supports respiratory comfort, and promotes everyday wellness.`,
+    description: `Makil Herbal Tea Powder is an authentic immune-supporting botanical infusion crafted with traditional herbs including tulsi, ginger, coriander, and licorice. It offers a soothing, caffeine-free beverage that refreshes the senses, supports respiratory comfort, and promotes everyday wellness.`,
     ingredients: [
       "Tulsi (Holy Basil) Leaves",
       "Dry Ginger",
@@ -865,7 +865,7 @@ Renowned for its natural cooling and soothing properties, it replenishes epiderm
 
   1090: {
     // Kodo - Moringa Millet Pongal Mix 250G
-    description: `Mahil Kodo - Moringa Millet Pongal Mix is an authentic South Indian comfort meal mix combining nutrient-dense Kodo Millet (Varagu) with nutrient-rich Moringa (Drumstick) leaves, moong dal, and classic pongal spices.
+    description: `Makil Kodo - Moringa Millet Pongal Mix is an authentic South Indian comfort meal mix combining nutrient-dense Kodo Millet (Varagu) with nutrient-rich Moringa (Drumstick) leaves, moong dal, and classic pongal spices.
 
 Rich in dietary fiber, plant proteins, and iron, it cooks into a wholesome, flavorful traditional pongal that supports balanced metabolism, sustained energy, and light digestion.`,
     ingredients: [
@@ -883,7 +883,7 @@ Rich in dietary fiber, plant proteins, and iron, it cooks into a wholesome, flav
 
   1092: {
     // Little Millet - Indian Pennywort (Vallarai Pongal) Mix 250G
-    description: `Mahil Little Millet - Vallarai Pongal Mix blends heritage Little Millet (Samai) with authentic Brahmi / Indian Pennywort (Centella Asiatica / Vallarai) leaves, split yellow moong dal, and aromatic whole spices.
+    description: `Makil Little Millet - Vallarai Pongal Mix blends heritage Little Millet (Samai) with authentic Brahmi / Indian Pennywort (Centella Asiatica / Vallarai) leaves, split yellow moong dal, and aromatic whole spices.
 
 Highly valued in traditional Siddha cuisine for cognitive wellness and digestion, this ready-to-cook breakfast mix delivers a savory, nourishing meal for the entire family.`,
     ingredients: [
@@ -1024,8 +1024,8 @@ It helps combat oxidative environmental damage, refines skin texture, and enhanc
   },
 
   1247: {
-    // Mahil Rose Gel
-    description: `Mahil Rose Gel is an ultra-light, oil-free hydration gel crafted with pure steam-distilled rose extract and aloe vera.
+    // Makil Rose Gel
+    description: `Makil Rose Gel is an ultra-light, oil-free hydration gel crafted with pure steam-distilled rose extract and aloe vera.
 
 Ideal for oily, sensitive, or blemish-prone skin, it provides immediate soothing hydration, calms surface redness, tightens enlarged pores, and helps prevent blackheads without clogging pores.`,
     ingredients: [

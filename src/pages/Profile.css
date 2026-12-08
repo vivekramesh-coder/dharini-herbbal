@@ -1802,3 +1802,172 @@
   transform: none;
   box-shadow: none;
 }
+
+/* ==========================================================================
+   MY ORDERS — Cart-Style Clean Card Alignment (Desktop & Mobile)
+   ========================================================================== */
+.orders-list {
+  gap: 14px;
+}
+
+.order-card.order-card--aligned {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.order-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.order-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.order-card-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.order-card--aligned .order-date {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.order-card--aligned .order-status {
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.order-card-main {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.order-card--aligned .order-card-image {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 4px;
+}
+
+.order-card-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.order-card--aligned .primary-item-name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.order-card-subrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order-card--aligned .order-total {
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.order-card--aligned .order-total strong {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.order-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.order-card--aligned .btn-cancel-order,
+.order-card--aligned .btn-track-order,
+.order-card--aligned .btn-review-order {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-card--aligned .btn-review-order {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #b45309;
+  cursor: pointer;
+}
+
+/* Mobile: Cart card madhiri 2-column thumbnail + info & full-width aligned action row */
+@media (max-width: 640px) {
+  .order-card.order-card--aligned {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .order-card-main {
+    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .order-card--aligned .order-card-image {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    width: 68px;
+    height: 68px;
+  }
+
+  .order-card-info {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .order-card-actions {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .order-card--aligned .btn-cancel-order,
+  .order-card--aligned .btn-track-order,
+  .order-card--aligned .btn-review-order {
+    flex: 1 1 0;
+    width: auto !important;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
+}

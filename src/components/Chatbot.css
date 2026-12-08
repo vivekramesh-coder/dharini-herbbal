@@ -643,3 +643,23 @@
   transform: scale(0.95);
   user-select: none;
 }
+
+.chat-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #86efac;
+  transition: background-color 0.2s ease;
+}
+
+.chat-whatsapp-btn:hover {
+  background: #bbf7d0;
+}

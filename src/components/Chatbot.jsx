@@ -7,6 +7,8 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { API_BASE_URL } from '../services/api';
 import { formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
+import { checkDeliveryPincode, isValidIndianPin, getZonePolicyByLocation } from '../utils/deliveryChecker';
+import { COMPANY_FACTS } from '../data/companyFacts';
 import './Chatbot.css';
 
 const PREDEFINED_RESPONSES = [
@@ -80,13 +82,79 @@ const PREDEFINED_RESPONSES = [
   }
 ];
 
+// Whole-word regex check: 'cod' will NEVER match inside 'pincode', 'deliver' will match properly
+const hasWordOrPhrase = (text, patterns) =>
+  patterns.some((p) => {
+    const escaped = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  });
+
+const CITY_TO_STATE = {
+  chennai: 'Tamil Nadu', coimbatore: 'Tamil Nadu', erode: 'Tamil Nadu', madurai: 'Tamil Nadu',
+  salem: 'Tamil Nadu', trichy: 'Tamil Nadu', tiruppur: 'Tamil Nadu', sathyamangalam: 'Tamil Nadu',
+  mysore: 'Karnataka', mysuru: 'Karnataka', bengaluru: 'Karnataka', bangalore: 'Karnataka', mangalore: 'Karnataka',
+  kochi: 'Kerala', trivandrum: 'Kerala', thrissur: 'Kerala', kozhikode: 'Kerala',
+  hyderabad: 'Telangana', vijayawada: 'Andhra Pradesh', visakhapatnam: 'Andhra Pradesh',
+  mumbai: 'Maharashtra', pune: 'Maharashtra', delhi: 'Delhi', kolkata: 'West Bengal'
+};
+
+const detectChatIntent = (text) => {
+  const lower = text.toLowerCase().trim();
+
+  // 1. Pregnancy / Medical Safety FIRST (before any product search!)
+  if (hasWordOrPhrase(lower, [
+    'pregnant', 'pregnancy', 'breastfeeding', 'allergy', 'allergic',
+    'diabetes', 'medicine', 'medication', 'cure', 'treat', 'disease',
+    'safe during', 'safe for baby', 'side effect'
+  ])) {
+    return 'health_safety';
+  }
+
+  // 2. Order Tracking (separate intent)
+  if (hasWordOrPhrase(lower, ['track', 'tracking', 'where is my order', 'order status', 'awb'])) {
+    return 'order_tracking';
+  }
+
+  // 3. COD Availability (separate from payment methods; \b prevents matching 'pincode')
+  if (hasWordOrPhrase(lower, ['cod', 'cash on delivery'])) {
+    return 'cod_availability';
+  }
+
+  // 4. Delivery Time (separate from delivery charge)
+  if (hasWordOrPhrase(lower, [
+    'when will it reach', 'how many days', 'how long', 'when can you deliver',
+    'delivery time', 'delivery days', 'reach', 'eta'
+  ])) {
+    return 'delivery_time';
+  }
+
+  // 5. Delivery Charge (separate from delivery time)
+  if (hasWordOrPhrase(lower, [
+    'delivery charge', 'shipping charge', 'shipping fee', 'shipping cost',
+    'free shipping', 'delivery fee', 'delivery for', 'delivery to', 'deliver to', 'shipping to',
+    'shipping', 'delivery'
+  ])) {
+    return 'delivery_charge';
+  }
+
+  // 6. Payment Methods (separate from delivery)
+  if (hasWordOrPhrase(lower, [
+    'payment', 'payment method', 'payment methods', 'upi', 'gpay',
+    'phonepe', 'credit card', 'debit card', 'net banking', 'pay'
+  ])) {
+    return 'payment_methods';
+  }
+
+  return null;
+};
+
 export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlledSetIsOpen, hideTriggerButton = false }) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const isControlled = controlledIsOpen !== undefined;
   const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
   const setIsOpen = isControlled ? controlledSetIsOpen : setInternalIsOpen;
   const [messages, setMessages] = useState([
-    { id: 1, text: "Hi there! 👋 I'm the Dharani Herbbals Assistant. You can type or use the microphone to tell me what you're looking for!", isUser: false }
+    { id: 1, text: "Hi! 👋 I'm Dharani Assistant. What are you looking for today?", isUser: false }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -117,7 +185,7 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
 
   const navigate = useNavigate();
   const { products } = useProducts();
-  const { addToCart } = useCart();
+  const { addToCart, stateShippingRates } = useCart();
   const { wishlist } = useWishlist();
 
   const handleViewProduct = (productId) => {
@@ -169,37 +237,170 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
       return "We ship all over India! Shipping within TN is ₹50. Neighboring states like Kerala/Karnataka/AP are ₹150. Other states are ₹200-₹250. Free shipping is available for orders above ₹750 (TN) or ₹1000 (Others).";
     }
 
-    // Find matching predefined response
+ // Find matching predefined response using whole-word matching (no substring collisions)
     const match = PREDEFINED_RESPONSES.find(item =>
-      item.keywords.some(keyword => inputLower.includes(keyword))
+      hasWordOrPhrase(inputLower, item.keywords)
     );
-
     if (match) {
-      return match.response;
+      return { text: match.response, showHumanSupport: false };
     }
-
-    return "I'm sorry, I didn't quite catch that. Try asking for a specific product like 'Hibiscus Shampoo price' or ask about 'shipping'.";
+    return {
+      text: "I'm not sure about that. Please contact our team on WhatsApp for the exact delivery time.",
+      showHumanSupport: true
+    };
   };
 
   const processMessage = async (text) => {
     if (!text.trim()) return;
 
-    const newUserMessage = { id: Date.now(), text: text, isUser: true };
+    const trimmed = text.trim();
+    const newUserMessage = { id: Date.now(), text: trimmed, isUser: true };
     setMessages(prev => [...prev, newUserMessage]);
     setInputValue('');
     setIsTyping(true);
 
-    const inputLower = text.toLowerCase();
-    const isAskingPrice = inputLower.includes('price') || inputLower.includes('cost') || inputLower.includes('how much') || inputLower.includes('rate') || inputLower.includes('mrp');
+    const inputLower = trimmed.toLowerCase();
+    const pinMatch = trimmed.match(/\b(\d{6})\b/);
+    const intent = detectChatIntent(trimmed);
 
-    // Filter out common question words so we can find the product name
+    // ─── 1. PINCODE DETECTION (e.g. "delivery to 638459", "is COD available for 638459") ───
+    if (pinMatch) {
+      const pin = pinMatch[1];
+      if (!isValidIndianPin(pin)) {
+        setMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          text: `PIN code ${pin} is not a valid 6-digit Indian PIN code. Please enter a valid 6-digit PIN code (starting with 1–9).`,
+          isUser: false,
+          showHumanSupport: true
+        }]);
+        setIsTyping(false);
+        return;
+      }
+
+      const pinRes = await checkDeliveryPincode(pin);
+      if (!pinRes.deliverable) {
+        setMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          text: "I'm not sure about that. Please contact our team on WhatsApp for the exact delivery time.",
+          isUser: false,
+          showHumanSupport: true
+        }]);
+        setIsTyping(false);
+        return;
+      }
+
+      const policy = getZonePolicyByLocation(pinRes.state || '', pin);
+      const liveRate = stateShippingRates?.find(
+        (r) => pinRes.state && r.state_name?.trim().toLowerCase() === pinRes.state.toLowerCase()
+      );
+      const chargeText = liveRate
+        ? `₹${parseFloat(liveRate.shipping_amount) || policy.shippingCharge}`
+        : (typeof policy.shippingCharge === 'number' ? `₹${policy.shippingCharge}` : policy.shippingCharge);
+      const freeAboveText = liveRate && parseFloat(liveRate.free_above) > 0
+        ? `₹${parseFloat(liveRate.free_above)}`
+        : `₹${policy.freeShippingAbove}`;
+
+      const placeLabel = pinRes.location ? `${pinRes.location} (${pin})` : `PIN ${pin}`;
+      const reply = [
+        `Delivery details for ${placeLabel}:`,
+        `• Shipping charge: ${chargeText} (Free shipping above ${freeAboveText})`,
+        `• Estimated delivery time: ${policy.deliveryDays} after dispatch (dispatched within 1–2 business days)`,
+        `• Cash on Delivery (COD): ${policy.codAvailable ? 'Available for eligible orders at checkout' : 'Currently unavailable'}`
+      ].join('\n');
+
+      setMessages(prev => [...prev, { id: Date.now() + 1, text: reply, isUser: false }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 2. PREGNANCY / MEDICAL SAFETY GUARDRAIL (before product search!) ───
+    if (intent === 'health_safety') {
+      setMessages(prev => [...prev, {
+        id: Date.now() + 1,
+        text: "Our herbal products are made with traditional botanical ingredients and are not medical treatments. If you are pregnant, breastfeeding, have allergies, or take medications, please consult your doctor before use and check the full ingredient list on the product page.",
+        isUser: false,
+        showHumanSupport: true
+      }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 3. ORDER TRACKING INTENT ───
+    if (intent === 'order_tracking') {
+      setMessages(prev => [...prev, {
+        id: Date.now() + 1,
+        text: "You can track your order using the 'Track Order' option at the top of the page or inside your Profile → Orders. Need help with an order? Chat with our team on WhatsApp!",
+        isUser: false,
+        showHumanSupport: true
+      }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 4. CITY / STATE DELIVERY CHARGE OR TIME (e.g. "delivery charge for Mysore", "when will it reach", "how many days") ───
+    const matchedCity = Object.keys(CITY_TO_STATE).find((c) => new RegExp(`\\b${c}\\b`, 'i').test(inputLower));
+    if (intent === 'delivery_time' || intent === 'delivery_charge' || matchedCity) {
+      if (matchedCity || hasWordOrPhrase(inputLower, ['tamil nadu', 'kerala', 'karnataka', 'andhra', 'telangana', 'delhi', 'mumbai'])) {
+        const resolvedState = matchedCity ? CITY_TO_STATE[matchedCity] : inputLower;
+        const policy = getZonePolicyByLocation(resolvedState, '');
+        const label = matchedCity ? `${matchedCity.charAt(0).toUpperCase() + matchedCity.slice(1)} (${policy.zoneName})` : policy.zoneName;
+        const chargeStr = typeof policy.shippingCharge === 'number' ? `₹${policy.shippingCharge}` : policy.shippingCharge;
+        setMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          text: `For ${label}:\n• Shipping charge: ${chargeStr} (Free shipping above ₹${policy.freeShippingAbove})\n• Estimated delivery time: ${policy.deliveryDays} after dispatch\n• Cash on Delivery (COD): Available for eligible orders at checkout.\n\nShare your 6-digit pincode for an exact check!`,
+          isUser: false
+        }]);
+        setIsTyping(false);
+        return;
+      }
+
+      if (intent === 'delivery_time') {
+        setMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          text: "Estimated delivery times after dispatch (1–2 business days):\n• Tamil Nadu & Puducherry: 2–3 business days\n• Kerala, Karnataka, AP & Telangana: 3–4 business days\n• Rest of India: 5–7 business days\n\nPlease share your 6-digit pincode for exact delivery details for your location!",
+          isUser: false
+        }]);
+        setIsTyping(false);
+        return;
+      }
+
+      // Generic delivery charge question without city/pincode
+      const res = generateResponse(trimmed);
+      setMessages(prev => [...prev, { id: Date.now() + 1, text: res.text, isUser: false, showHumanSupport: res.showHumanSupport }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 5. COD AVAILABILITY (without pincode) ───
+    if (intent === 'cod_availability') {
+      setMessages(prev => [...prev, {
+        id: Date.now() + 1,
+        text: "Cash on Delivery (COD) is available for most serviceable Indian pin codes on eligible orders at checkout. Share your 6-digit pincode to check your area!",
+        isUser: false
+      }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 6. PAYMENT METHODS ───
+    if (intent === 'payment_methods') {
+      setMessages(prev => [...prev, {
+        id: Date.now() + 1,
+        text: "We accept all major Credit/Debit cards, UPI (GPay, PhonePe), Net Banking, and Cash on Delivery (COD) for eligible orders and serviceable pin codes.",
+        isUser: false
+      }]);
+      setIsTyping(false);
+      return;
+    }
+
+    // ─── 7. EXISTING PRODUCT / CATEGORY / WISHLIST SEARCH ───
+    const isAskingPrice = inputLower.includes('price') || inputLower.includes('cost') || inputLower.includes('how much') || inputLower.includes('rate') || inputLower.includes('mrp');
     const ignoreWords = ['show', 'want', 'need', 'navigate', 'take', 'find', 'search', 'price', 'cost', 'what', 'charge', 'how', 'much', 'is', 'the', 'of', 'for', 'tell', 'me', 'details', 'about'];
     const searchTerms = inputLower.split(' ').filter(w => w.length > 2 && !ignoreWords.includes(w));
 
     const isMostLovedRequest = inputLower.includes('most love') || inputLower.includes('best seller') || inputLower.includes('top pick') || inputLower.includes('love pic');
-    
     let isCategoryRequest = inputLower.includes('section') || inputLower.includes('category') || inputLower.includes('all') || inputLower.includes('products') || inputLower.includes('list') || inputLower.includes('variety') || inputLower.includes('varieties') || inputLower.includes('types');
-    
+
     const allCategoryWords = new Set(['skin', 'hair', 'face', 'health', 'body', 'combo', 'powder', 'shampoo', 'soap', 'oil', 'jar', 'rice', 'food']);
     if (products && products.length > 0) {
       products.forEach(p => {
@@ -211,7 +412,7 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
         }
       });
     }
-    
+
     if (!isCategoryRequest && searchTerms.length === 1) {
       const term = searchTerms[0].replace(/s$/, '');
       if (allCategoryWords.has(term) || allCategoryWords.has(searchTerms[0])) {
@@ -231,7 +432,7 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
         setTimeout(() => {
           setMessages(prev => [...prev, { id: Date.now() + 1, text: "Your wishlist is currently empty. Start liking products to see them here!", isUser: false }]);
           setIsTyping(false);
-        }, 1000);
+        }, 600);
         return;
       }
     } else if (isMostLovedRequest) {
@@ -250,7 +451,6 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
       }
     } else if (isCategoryRequest) {
       const arrCats = Array.from(allCategoryWords);
-      // Sort by length descending to match longer specific words first
       arrCats.sort((a, b) => b.length - a.length);
       matchedCategory = arrCats.find(cat => inputLower.includes(cat));
 
@@ -264,7 +464,6 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
     }
 
     let matchedProduct = null;
-    // Only search for single product if not a category request, or if category request failed to find products
     if (searchTerms.length > 0 && matchedProductsList.length === 0) {
       let bestMatch = null;
       let maxScore = 0;
@@ -289,45 +488,38 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
       matchedProduct = maxScore > 0 ? bestMatch : null;
     }
 
-    // Simulate network delay for bot response
     setTimeout(() => {
-      const isGeneralQuestion = inputLower.includes('karnataka') || inputLower.includes('shipping') || inputLower.includes('delivery') || inputLower.includes('contact') || inputLower.includes('return');
-
-      if (matchedProductsList.length > 0 && !isGeneralQuestion) {
-        const botResponse = {
+      if (matchedProductsList.length > 0) {
+        setMessages(prev => [...prev, {
           id: Date.now() + 1,
           text: `Here are the products I found in the ${matchedCategory} section:`,
           isUser: false,
           productsList: matchedProductsList
-        };
-        setMessages(prev => [...prev, botResponse]);
+        }]);
         setIsTyping(false);
-      } else if (matchedProduct && !isGeneralQuestion) {
-        let responseText = "";
-        if (isAskingPrice) {
-          responseText = `The price of ${formatProductDisplayName(matchedProduct.name)} is ${formatCurrency(matchedProduct.price)}.`;
-        } else {
-          responseText = `I found ${formatProductDisplayName(matchedProduct.name)} for you!`;
-        }
+      } else if (matchedProduct) {
+        const responseText = isAskingPrice
+          ? `The price of ${formatProductDisplayName(matchedProduct.name)} is ${formatCurrency(matchedProduct.price)}.`
+          : `I found ${formatProductDisplayName(matchedProduct.name)} for you!`;
 
-        const botResponse = {
+        setMessages(prev => [...prev, {
           id: Date.now() + 1,
           text: responseText,
           isUser: false,
           product: matchedProduct
-        };
-        setMessages(prev => [...prev, botResponse]);
+        }]);
         setIsTyping(false);
       } else {
-        const botResponse = {
+        const res = generateResponse(trimmed);
+        setMessages(prev => [...prev, {
           id: Date.now() + 1,
-          text: generateResponse(text),
-          isUser: false
-        };
-        setMessages(prev => [...prev, botResponse]);
+          text: res.text,
+          isUser: false,
+          showHumanSupport: res.showHumanSupport
+        }]);
         setIsTyping(false);
       }
-    }, 1000);
+    }, 600);
   };
 
   const handleSendMessage = (e) => {
@@ -403,6 +595,16 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
                 <div className="chat-bubble">
                   {msg.text}
                 </div>
+                {!msg.isUser && msg.showHumanSupport && (
+                  <a
+                    href={COMPANY_FACTS.contact.whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chat-whatsapp-btn"
+                  >
+                    Chat with our team on WhatsApp
+                  </a>
+                )}
                 {msg.product && (
                   <>
                     <div className="chat-product-card">
