@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { API_BASE_URL } from '../services/api';
 import BrandLogoVideo from '../components/BrandLogoVideo';
 import { isValidIndianMobile } from '../utils/inputHelpers';
-import heartImg from '../assets/heart.webp';
+import heartImg from '../assets/heart.png';
 import './Login.css';
 
 const isMobileDeviceOrView = () => {

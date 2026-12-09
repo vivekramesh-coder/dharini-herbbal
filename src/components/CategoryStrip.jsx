@@ -15,7 +15,7 @@ import imgBaby from '../assets/nalangu_powder_transparent_v2.webp';
 import imgPoojas from '../assets/pooja_oil_transparent_v2.webp';
 import imgBeverages from '../assets/beverage_transparent.webp';
 
-const LOCAL_CATEGORY_IMAGES = {
+export const LOCAL_CATEGORY_IMAGES = {
   "Hair": imgHair,
   "Body": imgBody,
   "Food": imgFood,

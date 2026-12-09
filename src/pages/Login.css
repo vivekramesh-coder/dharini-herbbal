@@ -703,3 +703,52 @@
 .mobile-login-logo-header {
   display: none;
 }
+
+/* Dharani word color black */
+.login-form-container .mobile-login-brand-text .mobile-brand-line1 {
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   MOBILE LOGIN MODAL COMPACT & FULL-BLEED IMAGE FIX (Removes all 4 gaps)
+   ========================================================================== */
+@media (max-width: 800px) {
+  /* 1. Bottom white gap fix: desktop min-height: 550px & flex centering remove */
+  .login-modal-container {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .login-modal-right {
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+  }
+
+  /* 3. Center space (Hero image -> Welcome heading) remove */
+  .login-form-container {
+    padding: 12px 18px 12px !important;
+    border-radius: 18px 18px 0 0 !important;
+    margin-top: -12px !important;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Extra Dharani Herbbals logo strip center la space create panradhaala hide pannidalam
+     (Hero image + Welcome heading la already brand name iruku).
+     Venumna hide panna vendam nu ninaicha indha block-ah remove pannitu padding adjust pannikonga. */
+
+  .welcome-text {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* 4. Bottom line ("By continuing / By logging in...") ku keela empty space remove */
+  .terms-footer {
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .terms-footer p {
+    margin: 0 !important;
+  }
+}

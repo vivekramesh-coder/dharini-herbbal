@@ -4342,3 +4342,13 @@
     padding: 12px 18px 24px !important;
   }
 }
+/* Category banner: keep bottle cap visible and crop bottom green plate */
+.shop-category-img-pedestal {
+  overflow: hidden;
+}
+
+.shop-category-banner .shop-category-featured-img {
+     /* hides bottom ~14% (green plate) */
+  scale: 0.96;                   /* shrinks slightly so cap has room */
+  translate: 0 4%;               /* re-centres the bottle */
+}

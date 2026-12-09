@@ -14,6 +14,7 @@ import ComboOffersSection from '../components/ComboOffersSection';
 import SeoHead from '../components/SeoHead';
 import { getVerifiedReviewData } from '../utils/productReviews';
 import grpImg from '../assets/grp.webp';
+import { LOCAL_CATEGORY_IMAGES } from '../components/CategoryStrip';
 import hairBannerImg from '../assets/hair_banner_transparent.webp';
 import imgBody from '../assets/body_soap_transparent.webp';
 import imgFood from '../assets/pirandai_pickle_transparent_v2.webp';
@@ -399,7 +400,14 @@ export default function Shop() {
   const heroTagText = t(catConfig.tagKey) || catConfig.defaultTag;
   const heroSubText = t(catConfig.subKey) || catConfig.defaultSub;
   const heroTitleText = activeCategory === 'All' ? t('Explore Our Products') : (translatedHeroCat || catConfig.defaultTitle);
-  const heroBgImg = catConfig.bgImage || imgAll;
+  // Same image the Home category strip shows for this category (API image, then local fallback)
+  const matchedStripCategory = activeCategory !== 'All'
+    ? apiCategories.find(c => c.name?.toLowerCase() === activeCategory.toLowerCase())
+    : null;
+  const stripCategoryImg = matchedStripCategory
+    ? (resolveMediaUrl(matchedStripCategory.image) || LOCAL_CATEGORY_IMAGES[matchedStripCategory.name])
+    : null;
+  const heroBgImg = stripCategoryImg || catConfig.bgImage || imgAll;
 
   const shopSeo = useMemo(() => {
     const isCat = activeCategory && activeCategory !== 'All';
