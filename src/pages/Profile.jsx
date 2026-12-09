@@ -208,7 +208,7 @@ export default function Profile() {
           });
           if (trackRes.ok) {
             const trackData = await trackRes.json();
-            return { ...order, items: trackData.items };
+            return { ...order, items: trackData.items?.length ? trackData.items : order.items };
           }
         } catch (err) {
           // Keep the order without items. Status, date and total still show.
@@ -1369,13 +1369,16 @@ export default function Profile() {
                     if (order.items && order.items.length > 0) {
                       const firstItem = order.items[0];
                       const baseName = firstItem.product_name || firstItem.product || "Unknown Item";
-                      const matchedProduct = products.find(p => p.name === baseName);
+                        const firstItemId = firstItem.product_id || firstItem.id;
+                      const matchedProduct = products.find(p => p.name === baseName)
+                        || products.find(p => String(p.id) === String(firstItemId));
 
                       itemName = formatProductDisplayName(language === 'ta' && matchedProduct && matchedProduct.tamil_name ? matchedProduct.tamil_name : baseName);
 
-                      firstImageUrl = (firstItem.image && !firstItem.image.includes('default.jpg') && firstItem.image !== '')
-                                              ? firstItem.image
-                        : matchedProduct?.image || firstItem.image;
+                      const rawItemImg = firstItem.image || firstItem.product_image;
+                      firstImageUrl = (rawItemImg && !rawItemImg.includes('default.jpg') && rawItemImg !== '')
+                        ? rawItemImg
+                        : matchedProduct?.image || null;
 
                       if (order.items.length > 1) {
                         itemSummary = `+${order.items.length - 1} more items`;
