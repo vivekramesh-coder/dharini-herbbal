@@ -195,18 +195,6 @@ export default function Contact() {
                         {phoneError}
                       </span>
                     )}
-
-                    <div className="phone-validation-note">
-                      <span className="phone-validation-note-title">
-                        {language === 'ta' ? 'குறிப்பு: தொலைபேசி எண் விதிகள்' : 'NOTE: Phone number validation'}
-                      </span>
-                      <ul>
-                        <li>{language === 'ta' ? 'சரியாக 10 இலக்கங்கள் மட்டுமே உள்ளிடவும்.' : 'Accept exactly 10 digits.'}</li>
-                        <li>{language === 'ta' ? 'எழுத்துக்கள், இடைவெளி அல்லது சிறப்பு குறியீடுகள் அனுமதிக்கப்படாது.' : 'Do not accept alphabets, special characters or spaces.'}</li>
-                        <li>{language === 'ta' ? 'அதிகபட்சம் 10 இலக்கங்கள் மட்டுமே.' : 'Maximum length: 10 digits.'}</li>
-                        <li>{language === 'ta' ? '10 இலக்கங்களுக்குக் குறைவாக இருந்தால் படிவம் சமர்ப்பிக்கப்படாது.' : 'Prevent submission if fewer than 10 digits are entered.'}</li>
-                      </ul>
-                    </div>
                   </div>
                 </div>
 

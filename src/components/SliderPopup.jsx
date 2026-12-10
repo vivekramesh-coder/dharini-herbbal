@@ -198,7 +198,10 @@ export default function SliderPopup() {
   const touchStartRef = useRef(null);
   const touchEndRef = useRef(null);
 
+  const isHomePage = location.pathname === '/';
+
   const isExcludedRoute =
+    !isHomePage ||
     location.pathname.startsWith('/checkout') ||
     location.pathname.startsWith('/login') ||
     location.pathname.startsWith('/cart') ||

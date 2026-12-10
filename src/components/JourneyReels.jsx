@@ -19,6 +19,7 @@ export default function JourneyReels({
   paragraphs = DEFAULT_PARAGRAPHS,
   closingLines = ['FROM SOIL, THROUGH FARMERS, TO CONSUMERS.'],
   autoplayOnMount = true,
+  silentMode = false
 }) {
   const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -264,7 +265,7 @@ export default function JourneyReels({
             autoPlay={autoplayOnMount && index === 0}
             playsInline
             preload="auto"
-            onClick={index === activeIndex ? togglePlay : undefined}
+            onClick={!silentMode && index === activeIndex ? togglePlay : undefined}
             onTimeUpdate={handleTimeUpdate(index)}
             onPlay={handlePlay(index)}
             onPause={handlePause(index)}
@@ -276,6 +277,10 @@ export default function JourneyReels({
         ))}
 
         {/* Sound ON / OFF */}
+
+        {!silentMode && (
+          <>
+
         <button
           type="button"
           className={`journey-reel-sound ${isMuted ? 'is-muted' : ''}`}
@@ -323,6 +328,8 @@ export default function JourneyReels({
             <SkipForward size={18} />
           </button>
         </div>
+        </>
+        )}
       </div>
     </section>
   );

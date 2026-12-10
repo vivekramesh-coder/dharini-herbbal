@@ -1004,9 +1004,6 @@ export default function ProductDetails() {
                 {language === 'ta' ? getBrandDisplayName(product.brand, 'ta') : product.brand}
               </span>
             )}
-            <span className="pd-nike-category">
-              {getCategoryDisplayName(product.category_name, language) || (language === 'ta' ? 'மூலிகை பராமரிப்பு' : 'Herbal Care')} • {language === 'ta' ? '100% மூலிகை' : '100% Botanical'}
-            </span>
           </div>
           <h1 className="pd-nike-mobile-title">{translatedName}</h1>
           {hasValidReviews && (
@@ -1177,9 +1174,6 @@ export default function ProductDetails() {
         <div className="pd-pro-info pd-nike-sidebar">
           {/* Subtitle & Title */}
           <div className="pd-nike-header-block">
-            <span className="pd-nike-category">
-              {getCategoryDisplayName(product.category_name, language) || (language === 'ta' ? 'மூலிகை பராமரிப்பு' : 'Herbal Care')} • {language === 'ta' ? '100% மூலிகை' : '100% Botanical'}
-            </span>
             <h1 className="pd-nike-title">{translatedName}</h1>
             {hasValidReviews ? (
               <div className="pd-nike-rating-row">

@@ -297,10 +297,6 @@ export const ProductCard = memo(({ product, index = 0 }) => {
       <div className="uc-info-section">
         {/* Category Pill on left & Star Rating on right */}
         <div className="uc-meta-top-row">
-          <span className="uc-category-tag">
-            <Leaf size={11} className="uc-category-leaf-icon" />
-            <span>{getCategoryDisplayName(product.category_name, language) || product.category_name || (language === 'ta' ? 'மூலிகை' : 'Herbal Care')}</span>
-          </span>
 
           <div className="uc-rating-row" aria-label={hasValidRating ? `Rating: ${displayRating} out of 5 (${displayReviews} reviews)` : 'Rating: 4.8 out of 5'}>
             <Star size={13} fill="#d97706" color="#d97706" />

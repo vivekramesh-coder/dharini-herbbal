@@ -1739,3 +1739,7 @@ body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-wishlist-btn.is
     margin-top: auto !important;
   }
 }
+
+.uc-card.redesigned-product-card .uc-rating-row {
+  margin-left: auto !important;
+}

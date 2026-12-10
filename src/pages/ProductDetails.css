@@ -5210,3 +5210,28 @@
     max-height: none !important;
   }
 }
+
+/* 100% Botanical badge: black pill, gold text */
+.pd-botanical-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  vertical-align: middle;
+  margin-left: 0;
+  padding: 4px 10px;
+  background: #000000;
+  color: #C5A15A;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* Mobile header row: use the row gap for spacing instead */
+.pd-nike-mobile-header .pd-botanical-badge {
+  margin-left: 0;
+}

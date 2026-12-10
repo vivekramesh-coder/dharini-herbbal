@@ -32,6 +32,7 @@ export default function OurJourney() {
         {/* Section 2: Women Who Power Dharani Herbbals (new2.mp4) */}
         <JourneyReels
           reels={WOMEN_POWER_REELS}
+          silentMode={true}
           eyebrow="It all began with a visionary. A story that keeps blooming."
           titleLines={[
             'Meet the women who power Dharani Herbbals.',

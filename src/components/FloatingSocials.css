@@ -18,9 +18,11 @@
   pointer-events: auto;
 }
 
-/* Elevate on desktop product page so it never collides with fixed buy bar */
-.floating-socials-container.on-product-page {
-  bottom: 84px;
+/* Elevate on desktop product page only (not on phones) */
+@media (min-width: 769px) {
+  .floating-socials-container.on-product-page {
+    bottom: 84px;
+  }
 }
 
 /* Background scrim when speed-dial is expanded on touch devices */
@@ -261,11 +263,7 @@
     z-index: 98;
   }
 
-  /* When on product page with sticky action bar + permanent bottom navbar, elevate cleanly above both */
-  .floating-socials-container.on-product-page {
-    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
-    right: 14px;
-  }
+
 
   .floating-launcher-trigger {
     width: 48px !important;
@@ -337,5 +335,23 @@
   .floating-action-label {
     font-size: 0.8rem;
     padding: 5px 12px;
+  }
+}
+
+/* Mobile only: the logo sits at one fixed offset, with no animated shift */
+@media (max-width: 768px) {
+  .floating-socials-container {
+    transition: none;
+  }
+}
+
+/* Touch devices: stop the sticky :hover lift on the D logo after a tap */
+@media (hover: none) {
+  .floating-launcher-trigger:hover {
+    transform: none;
+  }
+
+  .floating-launcher-trigger:hover .launcher-d-logo-badge {
+    transform: none;
   }
 }
