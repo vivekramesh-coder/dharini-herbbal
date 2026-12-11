@@ -212,7 +212,7 @@
 .herbal-offer-image-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.82;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,7 +252,7 @@
 }
 
 .herbal-offer-img.is-product-thumb {
-  padding: 14px 20px 22px;
+  padding: 0;
   /* white photo backgrounds melt into the stage instead of showing as a box */
   mix-blend-mode: multiply;
 }
@@ -498,7 +498,7 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #d3ddd7;
+  background: #000;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -550,4 +550,11 @@
   .herbal-offer-img,
   .minimized-offer-badge,
   .dharani-mascot-minimized-trigger { animation: none !important; }
+}
+
+/* Mobile: arrows hidden, swipe only */
+@media (max-width: 768px) {
+  .herbal-offer-nav-btn {
+    display: none;
+  }
 }

@@ -198,6 +198,7 @@ export default function SliderPopup() {
   const touchStartRef = useRef(null);
   const touchEndRef = useRef(null);
 
+
   const isHomePage = location.pathname === '/';
 
   const isExcludedRoute =
@@ -377,6 +378,7 @@ export default function SliderPopup() {
     if (dist < -45) prevSlide();
   };
 
+
   const currentOffer = offers[currentIndex] || offers[0];
   if (isExcludedRoute || !currentOffer) return null;
 
@@ -458,11 +460,11 @@ export default function SliderPopup() {
               </button>
             </div>
 
-            <div
-              className={`herbal-offer-image-frame ${isHeroBanner ? 'has-hero-banner' : 'has-product-stage'}`}
-              onClick={handleAction}
-              title={isTamil ? 'தயாரிப்பை காண்க' : 'View product details'}
-            >
+              <div
+                className={`herbal-offer-image-frame ${isHeroBanner ? 'has-hero-banner' : 'has-product-stage'}`}
+                onClick={handleAction}
+                title={isTamil ? 'தயாரிப்பை காண்க' : 'View product details'}
+              >
               {isHeroBanner && (
                 <div
                   className="herbal-offer-img-backdrop"
@@ -477,6 +479,7 @@ export default function SliderPopup() {
                 alt={currentOffer.productName}
                 className={`herbal-offer-img ${isHeroBanner ? 'is-hero-banner' : 'is-product-thumb'}`}
                 loading="eager"
+                draggable={false}
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = currentOffer.fallbackImage || sathuMaavuImg;
@@ -514,6 +517,20 @@ export default function SliderPopup() {
                 </>
               )}
             </div>
+
+                        {offers.length > 1 && (
+              <div className="herbal-offer-dots" role="tablist">
+                {offers.map((offer, idx) => (
+                  <button
+                    key={offer.id || idx}
+                    type="button"
+                    className={`herbal-offer-dot ${idx === currentIndex ? 'active' : ''}`}
+                    onClick={() => setCurrentIndex(idx)}
+                    aria-label={`Go to offer ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            )}
 
             <div className="herbal-offer-modal-body">
               <span className="herbal-offer-badge-title">
@@ -584,20 +601,6 @@ export default function SliderPopup() {
                 <ShoppingBag size={17} />
                 <span>{isTamil ? 'இப்போதே வாங்க' : 'Shop Now'}</span>
               </button>
-
-              {offers.length > 1 && (
-                <div className="herbal-offer-dots" role="tablist">
-                  {offers.map((offer, idx) => (
-                    <button
-                      key={offer.id || idx}
-                      type="button"
-                      className={`herbal-offer-dot ${idx === currentIndex ? 'active' : ''}`}
-                      onClick={() => setCurrentIndex(idx)}
-                      aria-label={`Go to offer ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         </div>
