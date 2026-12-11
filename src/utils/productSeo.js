@@ -43,6 +43,13 @@ export function getAbsoluteImageUrl(imgSrc) {
   // Clean redundant double slashes in path (preserve protocol ://)
   src = src.replace(/([^:])\/\/+/g, '$1/');
 
+  // Backend media lives on a plain-HTTP IP:port that WhatsApp cannot fetch over HTTPS.
+// Serve it through this site's own /media proxy (vercel.json rewrite) over HTTPS instead.
+const backendMedia = src.match(/^https?:\/\/179\.197\.251\.47:30080\/media\/(.*)$/i);
+if (backendMedia) {
+  src = `/media/${backendMedia[1]}`;
+}
+
   // Ensure absolute HTTPS
   if (src.startsWith('//')) {
     src = 'https:' + src;
@@ -64,6 +71,9 @@ export function getAbsoluteImageUrl(imgSrc) {
   } catch {
     return src.replace(/ /g, '%20').replace(/&/g, '%26');
   }
+
+
+  
 }
 
 /**
