@@ -823,19 +823,6 @@ export default function ProductDetails() {
     return `${window.location.origin}/product/${product.id}`;
   };
 
-  const getShareText = () => {
-    const price = selectedVariation?.price || product.price;
-    const formattedPrice = price ? ` - ₹${parseFloat(String(price).replace(/[^0-9.]/g, '')).toFixed(0)}` : '';
-    const packSize = selectedVariation ? formatVariationLabel(selectedVariation) : (product.pack_size || formatProductPackSize(product));
-    const sizeText = packSize ? ` (${packSize})` : '';
-    const shareUrl = getProductShareUrl();
-
-    let text = `🌿 Check out *${translatedName}*${sizeText}${formattedPrice} on Dharani Herbbals!\n`;
-    text += `✨ 100% Authentic South Indian Botanical Care\n\n`;
-    text += `👉 View product details & order online:\n${shareUrl}`;
-    return text;
-  };
-
   const copyShareLink = async () => {
     const shareUrl = getProductShareUrl();
     if (!shareUrl) return;
@@ -861,9 +848,10 @@ export default function ProductDetails() {
     setShareCopied(true);
     window.setTimeout(() => setShareCopied(false), 2000);
   };
-
+  
   const shareToWhatsApp = () => {
-    const message = encodeURIComponent(getShareText());
+    // Send ONLY the product's direct URL: no name, price, or extra message.
+    const message = encodeURIComponent(getProductShareUrl());
     window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank', 'noopener,noreferrer');
     setShowShareMenu(false);
   };

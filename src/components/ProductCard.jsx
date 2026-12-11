@@ -48,19 +48,15 @@ export const ProductCard = memo(({ product, index = 0 }) => {
     navigate(`/product/${product.id}`);
   };
 
-  const handleShare = async (e) => {
+    const handleShare = async (e) => {
     e.preventDefault();
     e.stopPropagation();
     const shareUrl = `${window.location.origin}/product/${product.id}`;
-    const shareText = `🌿 *${translatedName}* on Dharani Herbbals!\n👉 ${shareUrl}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: translatedName,
-          text: shareText,
-          url: shareUrl,
-        });
+        // Share ONLY the URL: no title, no text, no extra message.
+        await navigator.share({ url: shareUrl });
         return;
       } catch (err) {
         if (err.name === 'AbortError') return;
