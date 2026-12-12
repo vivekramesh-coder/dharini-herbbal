@@ -4,9 +4,11 @@ import { Phone, Lock, Star, X, Leaf, ShieldCheck, Heart } from 'lucide-react';
 import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useAuthModal } from '../context/AuthModalContext';
+import { useLanguage } from '../context/LanguageContext';
 import { API_BASE_URL } from '../services/api';
 import BrandLogoVideo from '../components/BrandLogoVideo';
-import heartImg from '../assets/heart.webp';
+import { isValidIndianMobile } from '../utils/inputHelpers';
+import heartImg from '../assets/heart.png';
 import './Login.css';
 
 const isMobileDeviceOrView = () => {
@@ -22,13 +24,49 @@ export default function Login() {
   const [otpValue, setOtpValue] = useState('');      // single source of truth for OTP digits
   const [showOtp, setShowOtp] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState(null);
+  const [otpError, setOtpError] = useState(false);
   const [successMsg, setSuccessMsg] = useState(null);
+  const [successVisible, setSuccessVisible] = useState(false);
   const [otpAttempt, setOtpAttempt] = useState(0);
   const [otpUserId, setOtpUserId] = useState(null);
   const [isStoreMember, setIsStoreMember] = useState(false);
   const [otpType, setOtpType] = useState('login');
   const [resendTimer, setResendTimer] = useState(0);
+
+  const successFadeTimerRef = useRef(null);
+  const successClearTimerRef = useRef(null);
+
+  const clearSuccessBanner = () => {
+    if (successFadeTimerRef.current) clearTimeout(successFadeTimerRef.current);
+    if (successClearTimerRef.current) clearTimeout(successClearTimerRef.current);
+    setSuccessVisible(false);
+    setSuccessMsg(null);
+  };
+
+  const showTimedSuccess = (msg) => {
+    if (successFadeTimerRef.current) clearTimeout(successFadeTimerRef.current);
+    if (successClearTimerRef.current) clearTimeout(successClearTimerRef.current);
+    setSuccessMsg(msg);
+    setSuccessVisible(true);
+
+    // 3.5 seconds-ku visible-ah irundhutu, 400ms-la smooth-ah fade out aagum
+    successFadeTimerRef.current = setTimeout(() => {
+      setSuccessVisible(false);
+      successClearTimerRef.current = setTimeout(() => {
+        setSuccessMsg(null);
+      }, 400);
+    }, 3500);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (successFadeTimerRef.current) clearTimeout(successFadeTimerRef.current);
+      if (successClearTimerRef.current) clearTimeout(successClearTimerRef.current);
+    };
+  }, []);
+  
 
   useEffect(() => {
     let interval = null;
@@ -42,6 +80,7 @@ export default function Login() {
 
   // The ONE real input that captures everything (keyboard + SMS autofill)
   const realOtpInputRef = useRef(null);
+  const webOtpAbortRef = useRef(null);
 
   // Refs for stale-closure-safe access inside async callbacks
   const mobileRef = useRef('');
@@ -52,6 +91,14 @@ export default function Login() {
   const lastSubmittedOtpRef = useRef(null);
   const isVerifyingRef = useRef(false);
 
+  // Stop the SMS listener when this login component is removed.
+  useEffect(() => {
+    return () => {
+      webOtpAbortRef.current?.abort();
+      webOtpAbortRef.current = null;
+    };
+  }, []);
+
   useEffect(() => { mobileRef.current = mobile; }, [mobile]);
   useEffect(() => { otpUserIdRef.current = otpUserId; }, [otpUserId]);
   useEffect(() => { otpTypeRef.current = otpType; }, [otpType]);
@@ -60,6 +107,7 @@ export default function Login() {
   const { refreshProducts } = useProducts();
   const { refreshCart } = useCart();
   const { isLoginModalOpen, closeLoginModal } = useAuthModal();
+  const { language } = useLanguage();
 
   // Reset mobile field to empty whenever login modal opens (unless user already typed something)
   useEffect(() => {
@@ -88,27 +136,55 @@ export default function Login() {
     }
   }, [showOtp]);
 
-  // Web OTP API — auto-reads incoming SMS on Mobile devices (Android Chrome)
-  useEffect(() => {
+  // Start listening BEFORE requesting the OTP so a fast SMS is not missed.
+  // The OTP is read from the incoming SMS, never from the API response.
+  const startWebOtpListener = () => {
+    webOtpAbortRef.current?.abort();
+    webOtpAbortRef.current = null;
+
     const isMobile = isMobileDeviceOrView();
-    if (!showOtp || !isMobile || !('credentials' in navigator)) return;
-    const ac = new AbortController();
-    navigator.credentials.get({ otp: { transport: ['sms'] }, signal: ac.signal })
+    if (
+      !isMobile ||
+      typeof window === 'undefined' ||
+      !('OTPCredential' in window) ||
+      !navigator.credentials
+    ) {
+      return;
+    }
+
+    const controller = new AbortController();
+    webOtpAbortRef.current = controller;
+
+    navigator.credentials.get({
+      otp: { transport: ['sms'] },
+      signal: controller.signal
+    })
       .then(result => {
-        if (result?.code) {
-          const digits = result.code.replace(/\D/g, '').slice(0, 6);
-          setOtpValue(digits);
-          if (realOtpInputRef.current) realOtpInputRef.current.value = digits;
-          if (digits.length === 6 && !isVerifyingRef.current) {
-            verifyFnRef.current?.(digits);
-          }
+        if (!result?.code || controller.signal.aborted) return;
+
+        const digits = String(result.code).replace(/\D/g, '').slice(0, 6);
+        if (digits.length !== 6) return;
+
+        setOtpValue(digits);
+        if (realOtpInputRef.current) {
+          realOtpInputRef.current.value = digits;
+        }
+
+        if (!isVerifyingRef.current) {
+          verifyFnRef.current?.(digits);
         }
       })
       .catch(err => {
-        if (err.name !== 'AbortError') console.log('Web OTP API:', err.message);
+        if (err.name !== 'AbortError') {
+          console.log('Web OTP API:', err.message);
+        }
+      })
+      .finally(() => {
+        if (webOtpAbortRef.current === controller) {
+          webOtpAbortRef.current = null;
+        }
       });
-    return () => ac.abort();
-  }, [showOtp, otpAttempt]);
+  };
 
   // Derive the array of displayed digits from otpValue
   const otpArray = Array.from({ length: 6 }, (_, i) => otpValue[i] || '');
@@ -117,10 +193,11 @@ export default function Login() {
   const handleSendOtp = async (arg) => {
     if (arg?.preventDefault) arg.preventDefault();
     const mobileNumber = typeof arg === 'string' ? arg : mobile;
-    const cleanMobile = String(mobileNumber).replace(/\D/g, '').slice(-10);
+    const rawDigits = String(mobileNumber).replace(/\D/g, '');
+    const cleanMobile = rawDigits.length >= 10 ? rawDigits.slice(-10) : rawDigits;
 
-    if (!cleanMobile || cleanMobile.length !== 10) {
-      setError('Please enter a valid 10-digit mobile number');
+    if (!isValidIndianMobile(cleanMobile)) {
+      setError('Enter a valid 10-digit mobile number.');
       return;
     }
     setError(null);
@@ -129,6 +206,9 @@ export default function Login() {
     isVerifyingRef.current = false;
     lastSubmittedOtpRef.current = null;
     mobileRef.current = cleanMobile;
+
+    // Start WebOTP before the backend sends the SMS.
+    startWebOtpListener();
 
     try {
       let response = await fetch(`${API_BASE_URL}/user-login/`, {
@@ -147,51 +227,25 @@ export default function Login() {
         setResendTimer(30);
 
         setShowOtp(true);
-        setSuccessMsg('OTP sent successfully to your mobile number.');
+        setOtpError(false);
+        showTimedSuccess('OTP sent successfully to your mobile number.');
 
-        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
-        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
-
-        const isMobile = isMobileDeviceOrView();
-
-        // ── Device Owner Detection ──
-        // Only the phone owner's number auto-fills on mobile view; any other number requires manual OTP.
-        let deviceOwnerMobile = '';
-        try {
-          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
-        } catch (e) {}
-
-        // If this phone hasn't registered its owner number yet, the first number entered becomes this phone's owner number
-        if (!deviceOwnerMobile && cleanMobile) {
-          deviceOwnerMobile = cleanMobile;
-          try {
-            localStorage.setItem('dharani_phone_owner', cleanMobile);
-          } catch (e) {}
-        }
-
-        const isMyNumber = Boolean(cleanMobile && deviceOwnerMobile && cleanMobile === deviceOwnerMobile);
-
-        if (isMobile && isMyNumber && otpStr) {
-          // Mobile view + My Number only: auto-fill OTP and auto-verify
-          setOtpValue(otpStr);
-          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
-          setTimeout(() => {
-            if (!isVerifyingRef.current) {
-              handleVerifyOtp(otpStr);
-            }
-          }, 800);
-        } else {
-          // Someone else's number OR Desktop view: user manually enters OTP
-          setOtpValue('');
-          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
-        }
+        // Clear OTP field and wait for SMS autofill or manual entry.
+setOtpValue('');
+if (realOtpInputRef.current) {
+  realOtpInputRef.current.value = '';
+}
 
         setOtpAttempt(prev => prev + 1);
         setTimeout(() => realOtpInputRef.current?.focus(), 150);
       } else {
+        webOtpAbortRef.current?.abort();
+        webOtpAbortRef.current = null;
         setError(data.message || data.error || 'Failed to send OTP. Please check your number.');
       }
     } catch (err) {
+      webOtpAbortRef.current?.abort();
+      webOtpAbortRef.current = null;
       setError('Network error. Please try again later.');
     } finally {
       setLoading(false);
@@ -203,16 +257,31 @@ export default function Login() {
     if (val.length <= 10) {
       setMobile(val);
       mobileRef.current = val;
+      if (error) setError(null);
     }
   };
 
   const handleResendOtp = async () => {
+    // 1. Old errors & old OTP digits-ah udane clear pannunga
     setError(null);
-    setSuccessMsg(null);
-    setLoading(true);
+    setOtpError(false);
+    setOtpValue('');
+    if (realOtpInputRef.current) {
+      realOtpInputRef.current.value = '';
+    }
     isVerifyingRef.current = false;
     lastSubmittedOtpRef.current = null;
+
+    // 2. Tap panna UDANE message + independent countdown start pannunga
+    setResendTimer(30);
+    showTimedSuccess('New OTP sent successfully to your mobile number.');
+    setResending(true);
+
     const currentMobile = String(mobileRef.current || mobile).replace(/\D/g, '').slice(-10);
+
+    // Replace any previous listener and listen before requesting the new SMS.
+    startWebOtpListener();
+
     try {
       // Must use /user-login/ because /resend-otp/ is for pending registrations on this backend
       const response = await fetch(`${API_BASE_URL}/user-login/`, {
@@ -223,53 +292,28 @@ export default function Login() {
 
       const data = await response.json();
       if (!response.ok || data.success === false) {
-        setError(data.message || 'Failed to resend OTP.');
+        webOtpAbortRef.current?.abort();
+        webOtpAbortRef.current = null;
+        clearSuccessBanner();
+        const rawMsg = String(data.message || data.error || '').toLowerCase();
+        if (response.status === 429 || rawMsg.includes('too many') || rawMsg.includes('attempt') || rawMsg.includes('limit')) {
+          setError('Too many attempts. Try again after a few minutes.');
+        } else {
+          setError(data.message || 'Failed to resend OTP.');
+        }
       } else {
         const userId = data.user_id || otpUserIdRef.current || null;
         setOtpUserId(userId);
         otpUserIdRef.current = userId;
-        setResendTimer(30);
-
-        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
-        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
-
-        const isMobile = isMobileDeviceOrView();
-
-        let deviceOwnerMobile = '';
-        try {
-          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
-        } catch (e) {}
-
-        if (!deviceOwnerMobile && currentMobile) {
-          deviceOwnerMobile = currentMobile;
-          try {
-            localStorage.setItem('dharani_phone_owner', currentMobile);
-          } catch (e) {}
-        }
-
-        const isMyNumber = Boolean(currentMobile && deviceOwnerMobile && currentMobile === deviceOwnerMobile);
-
-        setSuccessMsg('New OTP sent successfully to your mobile number.');
-        if (isMobile && isMyNumber && otpStr) {
-          setOtpValue(otpStr);
-          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
-          setTimeout(() => {
-            if (!isVerifyingRef.current) {
-              handleVerifyOtp(otpStr);
-            }
-          }, 800);
-        } else {
-          setOtpValue('');
-          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
-        }
-
         setOtpAttempt(prev => prev + 1);
-        setTimeout(() => realOtpInputRef.current?.focus(), 150);
       }
     } catch (err) {
+      webOtpAbortRef.current?.abort();
+      webOtpAbortRef.current = null;
+      clearSuccessBanner();
       setError('Network error. Please try again later.');
     } finally {
-      setLoading(false);
+      setResending(false);
     }
   };
 
@@ -286,15 +330,19 @@ export default function Login() {
     const currentMobile = String(rawMobile).replace(/\D/g, '').slice(-10);
     const currentUserId = customUserId !== undefined ? customUserId : otpUserIdRef.current;
 
-    if (!currentOtp || currentOtp.length < 4) {
-      setError('Please enter a valid OTP');
+    if (!currentOtp || currentOtp.length < 6) {
+      setOtpError(true);
+      setError('Incorrect OTP. Check the code and try again.');
       return;
     }
 
     isVerifyingRef.current = true;
+    webOtpAbortRef.current?.abort();
+    webOtpAbortRef.current = null;
     lastSubmittedOtpRef.current = currentOtp;
     setError(null);
-    setSuccessMsg(null);
+    setOtpError(false);
+    clearSuccessBanner();
     setLoading(true);
 
     try {
@@ -368,11 +416,30 @@ export default function Login() {
 
       } else {
         isVerifyingRef.current = false;
-        lastSubmittedOtpRef.current = null;
-        if (data.message && String(data.message).toLowerCase().includes('expire')) {
-          setError('OTP expired. Please request a new OTP.');
+        const rawMsg = String(data.message || data.error || '').toLowerCase();
+        const isExpired = rawMsg.includes('expire');
+        const isTooMany =
+          response.status === 429 ||
+          rawMsg.includes('too many') ||
+          rawMsg.includes('attempt') ||
+          rawMsg.includes('limit') ||
+          rawMsg.includes('block');
+
+        if (isExpired) {
+          // Expired aana mattum 6 boxes-um clear pannunga
+          setOtpValue('');
+          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
+          lastSubmittedOtpRef.current = null;
+          setOtpError(true);
+          setError('This OTP has expired. Tap Resend to get a new one.');
+        } else if (isTooMany) {
+          // Too many attempts
+          setOtpError(true);
+          setError('Too many attempts. Try again after a few minutes.');
         } else {
-          setError(data.message || data.error || 'Invalid OTP. Please try again.');
+          // Wrong OTP: digits clear panna koodadhu, box borders RED aaganum, focus angaye irukanum!
+          setOtpError(true);
+          setError('Incorrect OTP. Check the code and try again.');
         }
       }
     } catch (err) {
@@ -395,6 +462,10 @@ export default function Login() {
   // ─── OTP REAL INPUT HANDLER ──────────────────────────────────────
   const handleRealOtpChange = (e) => {
     const digits = e.target.value.replace(/\D/g, '').slice(0, 6);
+    if (error || otpError) {
+      setError(null);
+      setOtpError(false);
+    }
     setOtpValue(digits);
     if (digits.length < 6) {
       isVerifyingRef.current = false;
@@ -409,6 +480,10 @@ export default function Login() {
     const digits = pasted.replace(/\D/g, '').slice(0, 6);
     if (digits) {
       e.preventDefault();
+      if (error || otpError) {
+        setError(null);
+        setOtpError(false);
+      }
       setOtpValue(digits);
       if (realOtpInputRef.current) realOtpInputRef.current.value = digits;
       if (digits.length === 6 && !isVerifyingRef.current) {
@@ -431,13 +506,7 @@ export default function Login() {
         {/* Left Side (Image) - Hidden on Mobile */}
         <div className="login-modal-left">
           <img src={heartImg} alt="Dharani Herbbals" className="desktop-hero-img" />
-          <div className="desktop-hero-overlay">
-            <div className="login-modal-brand"><h2>Dharani Herbbals</h2></div>
-            <h1 className="login-modal-title">Experience The Goodness Of Nature</h1>
-            <p className="login-modal-subtitle">
-              Authentic Siddha formulations with carefully sourced herbs for your daily wellness.
-            </p>
-          </div>
+          <div className="desktop-hero-overlay"></div>
         </div>
 
         {/* Hero Image - Hidden on Desktop */}
@@ -455,7 +524,9 @@ export default function Login() {
                 <span className="mobile-brand-line2">Herbbals<span className="brand-reg">®</span></span>
               </div>
             </div>
-            <h2 className="welcome-text">Welcome To Dharani Herbbals!</h2>
+            <h2 className="welcome-text">
+              {language === 'ta' ? 'தரணி ஹெர்பல்ஸிற்கு நல்வரவு!' : 'Welcome to Dharani Herbbals!'}
+            </h2>
 
             <form onSubmit={showOtp ? handleVerifyOtp : handleSendOtp}>
               {!showOtp ? (
@@ -471,7 +542,7 @@ export default function Login() {
                       id="mobile"
                       autoComplete="tel"
                       className="mobile-input"
-                      placeholder="Enter Mobile Number"
+                      placeholder={language === 'ta' ? 'மொபைல் எண்ணை உள்ளிடவும்' : 'Enter mobile number'}
                       value={mobile}
                       onChange={handleMobileChange}
                       onFocus={(e) => e.target.select()}
@@ -502,19 +573,21 @@ export default function Login() {
                   {error && <div className="error-message">{error}</div>}
 
                   <button type="submit" className="submit-btn" disabled={loading}>
-                    {loading ? 'Sending OTP...' : 'Submit'}
+                    {loading ? (language === 'ta' ? 'அனுப்பப்படுகிறது...' : 'Sending OTP...') : (language === 'ta' ?  'OTP அனுப்புக' : 'Send OTP')}
                   </button>
                 </>
               ) : (
                 <>
                   <div className="otp-container-wrapper">
                     <p className="otp-sent-text" style={{ marginBottom: '15px' }}>
-                      Verification code sent to <br />
+                      {language === 'ta' ? 'சரிபார்ப்புக் குறியீடு அனுப்பப்பட்ட எண்:' : 'Verification code sent to'} <br />
                       <strong>+91 {mobile}</strong>
                       <button
                         type="button"
                         className="edit-mobile-btn"
                         onClick={() => {
+                          webOtpAbortRef.current?.abort();
+                          webOtpAbortRef.current = null;
                           setShowOtp(false);
                           setOtpValue('');
                           setOtpUserId(null);
@@ -522,9 +595,11 @@ export default function Login() {
                           lastSubmittedOtpRef.current = null;
                           isVerifyingRef.current = false;
                           setError(null);
+                          setOtpError(false);
+                          clearSuccessBanner();
                         }}
                       >
-                        Edit
+                        {language === 'ta' ? 'மாற்று' : 'Edit'}
                       </button>
                     </p>
 
@@ -577,8 +652,8 @@ export default function Login() {
                         <div
                           key={i}
                           className={`otp-box-input ${digit ? 'filled' : ''} ${
-                            otpValue.length === i ? 'active-box' : ''
-                          }`}
+                            otpValue.length === i && !otpError ? 'active-box' : ''
+                          } ${otpError ? 'otp-error' : ''}`}
                           style={{ pointerEvents: 'none', userSelect: 'none' }}
                         >
                           {digit}
@@ -587,23 +662,48 @@ export default function Login() {
                     </div>
                   </div>
 
-                  {successMsg && <div className="success-message" style={{color: '#10b981', fontSize: '0.85rem', marginBottom: '15px', padding: '10px', background: '#d1fae5', borderRadius: '8px', textAlign: 'center'}}>{successMsg}</div>}
-                  {error && <div className="error-message">{error}</div>}
+                  {/* Fixed-height slot: message fade aagumbodhu input boxes shift aagadhu */}
+                  <div className="otp-feedback-slot" aria-live="polite">
+                    {successMsg && (
+                      <div className={`otp-success-banner ${successVisible ? 'is-visible' : 'is-fading'}`}>
+                        {successMsg}
+                      </div>
+                    )}
+                    {error && <div className="error-message">{error}</div>}
+                  </div>
 
-                  <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
+                  <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
                     <button type="submit" className="submit-btn" disabled={loading} style={{ flex: 2 }}>
-                      {loading ? 'Verifying...' : 'Verify & Proceed'}
+                      {loading ? (language === 'ta' ? 'சரிபார்க்கிறது...' : 'Verifying...') : (language === 'ta' ? 'சரிபார்த்து உள்நுழைக' : 'Verify & Proceed')}
                     </button>
-                    <button type="button" className="submit-btn" disabled={loading || resendTimer > 0} onClick={handleResendOtp} style={{ flex: 1, background: '#f1f5f9', color: (loading || resendTimer > 0) ? '#94a3b8' : '#0f172a' }}>
-                      {resendTimer > 0 ? `Wait ${resendTimer}s` : 'Resend'}
+                    <button
+                      type="button"
+                      className="submit-btn"
+                      disabled={resending || resendTimer > 0}
+                      onClick={handleResendOtp}
+                      style={{
+                        flex: 1.3,
+                        background: '#f1f5f9',
+                        color: (resending || resendTimer > 0) ? '#94a3b8' : '#0f172a',
+                        fontSize: '0.92rem',
+                        whiteSpace: 'nowrap',
+                        padding: '0 12px'
+                      }}
+                    >
+                      {resendTimer > 0 ? (language === 'ta' ? `${resendTimer} விநாடி` : `Resend in ${resendTimer}s`) : (language === 'ta' ? 'மீண்டும் அனுப்பு' : 'Resend')}
                     </button>
                   </div>
                 </>
               )}
             </form>
 
-            <div className="terms-footer">
-              <p>By logging in, you're agreeing to our <Link to="/privacy" onClick={closeLoginModal}>Privacy Policy</Link> <br /><Link to="/terms" onClick={closeLoginModal}>Terms of Service</Link></p>
+             <div className="terms-footer">
+              <p>
+                By continuing, you agree to our{' '}
+                <Link to="/terms" onClick={closeLoginModal}>Terms of Service</Link>
+                {' '}and{' '}
+                <Link to="/privacy" onClick={closeLoginModal}>Privacy Policy</Link>.
+              </p>
             </div>
           </div>
         </div>
