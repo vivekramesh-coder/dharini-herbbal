@@ -80,7 +80,6 @@ export default function Login() {
 
   // The ONE real input that captures everything (keyboard + SMS autofill)
   const realOtpInputRef = useRef(null);
-  const webOtpAbortRef = useRef(null);
 
   // Refs for stale-closure-safe access inside async callbacks
   const mobileRef = useRef('');
@@ -90,14 +89,6 @@ export default function Login() {
   const verifyFnRef = useRef(null);
   const lastSubmittedOtpRef = useRef(null);
   const isVerifyingRef = useRef(false);
-
-  // Stop the SMS listener when this login component is removed.
-  useEffect(() => {
-    return () => {
-      webOtpAbortRef.current?.abort();
-      webOtpAbortRef.current = null;
-    };
-  }, []);
 
   useEffect(() => { mobileRef.current = mobile; }, [mobile]);
   useEffect(() => { otpUserIdRef.current = otpUserId; }, [otpUserId]);
@@ -136,55 +127,27 @@ export default function Login() {
     }
   }, [showOtp]);
 
-  // Start listening BEFORE requesting the OTP so a fast SMS is not missed.
-  // The OTP is read from the incoming SMS, never from the API response.
-  const startWebOtpListener = () => {
-    webOtpAbortRef.current?.abort();
-    webOtpAbortRef.current = null;
-
+  // Web OTP API — auto-reads incoming SMS on Mobile devices (Android Chrome)
+  useEffect(() => {
     const isMobile = isMobileDeviceOrView();
-    if (
-      !isMobile ||
-      typeof window === 'undefined' ||
-      !('OTPCredential' in window) ||
-      !navigator.credentials
-    ) {
-      return;
-    }
-
-    const controller = new AbortController();
-    webOtpAbortRef.current = controller;
-
-    navigator.credentials.get({
-      otp: { transport: ['sms'] },
-      signal: controller.signal
-    })
+    if (!showOtp || !isMobile || !('credentials' in navigator)) return;
+    const ac = new AbortController();
+    navigator.credentials.get({ otp: { transport: ['sms'] }, signal: ac.signal })
       .then(result => {
-        if (!result?.code || controller.signal.aborted) return;
-
-        const digits = String(result.code).replace(/\D/g, '').slice(0, 6);
-        if (digits.length !== 6) return;
-
-        setOtpValue(digits);
-        if (realOtpInputRef.current) {
-          realOtpInputRef.current.value = digits;
-        }
-
-        if (!isVerifyingRef.current) {
-          verifyFnRef.current?.(digits);
+        if (result?.code) {
+          const digits = result.code.replace(/\D/g, '').slice(0, 6);
+          setOtpValue(digits);
+          if (realOtpInputRef.current) realOtpInputRef.current.value = digits;
+          if (digits.length === 6 && !isVerifyingRef.current) {
+            verifyFnRef.current?.(digits);
+          }
         }
       })
       .catch(err => {
-        if (err.name !== 'AbortError') {
-          console.log('Web OTP API:', err.message);
-        }
-      })
-      .finally(() => {
-        if (webOtpAbortRef.current === controller) {
-          webOtpAbortRef.current = null;
-        }
+        if (err.name !== 'AbortError') console.log('Web OTP API:', err.message);
       });
-  };
+    return () => ac.abort();
+  }, [showOtp, otpAttempt]);
 
   // Derive the array of displayed digits from otpValue
   const otpArray = Array.from({ length: 6 }, (_, i) => otpValue[i] || '');
@@ -207,9 +170,6 @@ export default function Login() {
     lastSubmittedOtpRef.current = null;
     mobileRef.current = cleanMobile;
 
-    // Start WebOTP before the backend sends the SMS.
-    startWebOtpListener();
-
     try {
       let response = await fetch(`${API_BASE_URL}/user-login/`, {
         method: 'POST',
@@ -230,22 +190,36 @@ export default function Login() {
         setOtpError(false);
         showTimedSuccess('OTP sent successfully to your mobile number.');
 
-        // Clear OTP field and wait for SMS autofill or manual entry.
-setOtpValue('');
-if (realOtpInputRef.current) {
-  realOtpInputRef.current.value = '';
-}
+        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
+        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
+        const isMobile = isMobileDeviceOrView();
+
+        // Only auto-fill for this device's already-verified owner number on mobile
+        let deviceOwnerMobile = '';
+        try {
+          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
+        } catch (e) {}
+        const isMyNumber = Boolean(cleanMobile && deviceOwnerMobile && cleanMobile === deviceOwnerMobile);
+
+        if (isMobile && isMyNumber && otpStr) {
+          setOtpValue(otpStr);
+          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
+          setTimeout(() => {
+            if (!isVerifyingRef.current) {
+              verifyFnRef.current?.(otpStr);
+            }
+          }, 800);
+        } else {
+          setOtpValue('');
+          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
+        }
 
         setOtpAttempt(prev => prev + 1);
         setTimeout(() => realOtpInputRef.current?.focus(), 150);
       } else {
-        webOtpAbortRef.current?.abort();
-        webOtpAbortRef.current = null;
         setError(data.message || data.error || 'Failed to send OTP. Please check your number.');
       }
     } catch (err) {
-      webOtpAbortRef.current?.abort();
-      webOtpAbortRef.current = null;
       setError('Network error. Please try again later.');
     } finally {
       setLoading(false);
@@ -278,10 +252,6 @@ if (realOtpInputRef.current) {
     setResending(true);
 
     const currentMobile = String(mobileRef.current || mobile).replace(/\D/g, '').slice(-10);
-
-    // Replace any previous listener and listen before requesting the new SMS.
-    startWebOtpListener();
-
     try {
       // Must use /user-login/ because /resend-otp/ is for pending registrations on this backend
       const response = await fetch(`${API_BASE_URL}/user-login/`, {
@@ -292,8 +262,6 @@ if (realOtpInputRef.current) {
 
       const data = await response.json();
       if (!response.ok || data.success === false) {
-        webOtpAbortRef.current?.abort();
-        webOtpAbortRef.current = null;
         clearSuccessBanner();
         const rawMsg = String(data.message || data.error || '').toLowerCase();
         if (response.status === 429 || rawMsg.includes('too many') || rawMsg.includes('attempt') || rawMsg.includes('limit')) {
@@ -305,11 +273,31 @@ if (realOtpInputRef.current) {
         const userId = data.user_id || otpUserIdRef.current || null;
         setOtpUserId(userId);
         otpUserIdRef.current = userId;
+
+        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
+        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
+        const isMobile = isMobileDeviceOrView();
+
+        let deviceOwnerMobile = '';
+        try {
+          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
+        } catch (e) {}
+        const isMyNumber = Boolean(currentMobile && deviceOwnerMobile && currentMobile === deviceOwnerMobile);
+
+        if (isMobile && isMyNumber && otpStr) {
+          setOtpValue(otpStr);
+          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
+          setTimeout(() => {
+            if (!isVerifyingRef.current) {
+              verifyFnRef.current?.(otpStr);
+            }
+          }, 800);
+        }
+
         setOtpAttempt(prev => prev + 1);
+        setTimeout(() => realOtpInputRef.current?.focus(), 150);
       }
     } catch (err) {
-      webOtpAbortRef.current?.abort();
-      webOtpAbortRef.current = null;
       clearSuccessBanner();
       setError('Network error. Please try again later.');
     } finally {
@@ -337,8 +325,6 @@ if (realOtpInputRef.current) {
     }
 
     isVerifyingRef.current = true;
-    webOtpAbortRef.current?.abort();
-    webOtpAbortRef.current = null;
     lastSubmittedOtpRef.current = currentOtp;
     setError(null);
     setOtpError(false);
@@ -586,8 +572,6 @@ if (realOtpInputRef.current) {
                         type="button"
                         className="edit-mobile-btn"
                         onClick={() => {
-                          webOtpAbortRef.current?.abort();
-                          webOtpAbortRef.current = null;
                           setShowOtp(false);
                           setOtpValue('');
                           setOtpUserId(null);
