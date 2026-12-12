@@ -190,11 +190,14 @@ export default function Login() {
         setOtpError(false);
         showTimedSuccess('OTP sent successfully to your mobile number.');
 
-        // Clear OTP field and wait for SMS autofill or manual entry.
-setOtpValue('');
-if (realOtpInputRef.current) {
-  realOtpInputRef.current.value = '';
-}
+        // Auto-fill OTP from backend response (if provided), then auto-verify
+        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
+        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
+        setOtpValue(otpStr);
+        if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
+        if (otpStr.length === 6) {
+          setTimeout(() => verifyFnRef.current?.(otpStr), 300);
+        }
 
         setOtpAttempt(prev => prev + 1);
         setTimeout(() => realOtpInputRef.current?.focus(), 150);
@@ -255,7 +258,14 @@ if (realOtpInputRef.current) {
         const userId = data.user_id || otpUserIdRef.current || null;
         setOtpUserId(userId);
         otpUserIdRef.current = userId;
-        setOtpAttempt(prev => prev + 1);
+         setOtpAttempt(prev => prev + 1);
+        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
+        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
+        if (otpStr) {
+          setOtpValue(otpStr);
+          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
+          if (otpStr.length === 6) setTimeout(() => verifyFnRef.current?.(otpStr), 300);
+        }
       }
     } catch (err) {
       clearSuccessBanner();
