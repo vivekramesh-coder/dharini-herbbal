@@ -44,6 +44,11 @@ export default function ForgotPassword() {
         setUserId(data.id);
       }
 
+      const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
+      if (receivedOtp) {
+        setOtp(String(receivedOtp).replace(/\D/g, '').slice(0, 6));
+      }
+
       setStep('otp');
     } catch (err) {
       setError(err.message);

@@ -36,6 +36,12 @@ export default function OtpVerification() {
     }
   }, []);
 
+  useEffect(() => {
+    if (location.state?.otp) {
+      const prefilled = String(location.state.otp).replace(/\D/g, '').slice(0, 6);
+      setOtp(prefilled);
+    }
+  }, [location.state]);
 
   useEffect(() => {
     if (timeLeft > 0 && timerActive) {
