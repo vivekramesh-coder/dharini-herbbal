@@ -71,6 +71,7 @@ import s4 from './assets/S4.webp';
 import s5 from './assets/S5.webp';
 import s6 from './assets/S6.webp';
 import SliderPopup from './components/SliderPopup';
+import { homepageReady, toArray } from './services/homepageBootstrap';
 // Using dynamic products now from ProductsContext
 
 // Error Boundary to catch lazy-loaded page crashes
@@ -277,8 +278,8 @@ function Home() {
 
       // Fetch Most Loved products only from the CRM-connected Dharani API
 try {
-    const rawList = await fetchSingle(mostLovedUrl);
-    applyData(rawList);
+    const { mostLoved } = await homepageReady();
+    applyData(toArray(mostLoved, ['data', 'results']));
 } catch (error) {
     console.error('Failed to fetch Most Loved products:', error);
 }

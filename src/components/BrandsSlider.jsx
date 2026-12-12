@@ -10,6 +10,7 @@ import makilLogo from '../assets/brands_api/MAKIL.webp';
 import ramcareLogo from '../assets/brands_api/Ramcare.webp';
 import vanaArasiLogo from '../assets/brands_api/VANA ARASI.webp';
 import vedanLogo from '../assets/brands_api/Vedan.webp';
+import { homepageReady } from '../services/homepageBootstrap';
 
 // Key = brand name in lowercase with all non-letters removed
 const BRAND_LOGOS = {
@@ -35,7 +36,7 @@ export default function BrandsSlider() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/brands/`, {
+    homepageReady().then(() => fetch(`${API_BASE_URL}/brands/`, {
       headers: {
         'ngrok-skip-browser-warning': 'true'
       }
@@ -55,7 +56,7 @@ export default function BrandsSlider() {
       })
       .finally(() => {
         setIsLoading(false);
-      });
+      }));
   }, []);
 
   let titleText = t('qualityAssuredBrands');

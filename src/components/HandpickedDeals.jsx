@@ -6,6 +6,7 @@ import { API_BASE_URL, resolveMediaUrl } from '../services/api';
 import { formatProductDisplayName, formatProductPackSize, formatCurrency } from '../utils/productFormatters';
 import ProductCard from './ProductCard';
 import './HandpickedDeals.css';
+import { homepageReady, toArray } from '../services/homepageBootstrap';
 
 export default function HandpickedDeals() {
   const { products, getProductById } = useProducts();
@@ -22,82 +23,26 @@ export default function HandpickedDeals() {
   });
   const [loadingNew, setLoadingNew] = useState(false);
 
-  useEffect(() => {
+    useEffect(() => {
     let isMounted = true;
-    
-    // Fetch dynamically from server endpoint /herbal/new-products/ with instant race
-    const fetchNewProducts = async () => {
-      const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
-      const endpoints = isHttps
-        ? [
-            'https://vedanmart.com/herbal/new-products/',
-            '/herbal/new-products/',
-            `${API_BASE_URL}/new-products/`,
-            'https://www.dharaniherbbals.in/herbal/new-products/',
-            '/api/new-products/',
-            'http://179.197.251.47:30080/herbal/new-products/'
-          ]
-        : [
-            'http://179.197.251.47:30080/herbal/new-products/',
-            'https://vedanmart.com/herbal/new-products/',
-            '/herbal/new-products/',
-            `${API_BASE_URL}/new-products/`,
-            'https://www.dharaniherbbals.in/herbal/new-products/',
-            '/api/new-products/'
-          ];
 
-      const applyNewData = (rawList) => {
-        if (!isMounted || !Array.isArray(rawList)) return;
-        const activeList = rawList.filter(item => item.is_new !== false && item.is_active !== false);
-        setNewProductsList(activeList);
-        setLoadingNew(false);
-        try {
-          sessionStorage.setItem('dharani_new_products_live_mem', JSON.stringify(activeList));
-        } catch (e) {}
-      };
-
-      const fetchSingle = async (url) => {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500);
-        try {
-          const res = await fetch(url, {
-            cache: 'no-store',
-            signal: controller.signal,
-            headers: {
-              'Accept': 'application/json',
-              'ngrok-skip-browser-warning': 'true'
-            }
-          });
-          clearTimeout(timeoutId);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const json = await res.json();
-          const rawList = Array.isArray(json) ? json : (json.data || json.results || []);
-          if (Array.isArray(rawList)) return rawList;
-          throw new Error('Empty');
-        } catch (e) {
-          clearTimeout(timeoutId);
-          throw e;
-        }
-      };
-
-      // Fast race top 3
+    // Saves the list to state and session cache (same as before)
+    const applyNewData = (rawList) => {
+      if (!isMounted || !Array.isArray(rawList)) return;
+      const activeList = rawList.filter(item => item.is_new !== false && item.is_active !== false);
+      setNewProductsList(activeList);
+      setLoadingNew(false);
       try {
-        const fastest = await Promise.any(endpoints.slice(0, 3).map(fetchSingle));
-        applyNewData(fastest);
-        return;
-      } catch (raceErr) {
-        for (const url of endpoints.slice(3)) {
-          try {
-            const rawList = await fetchSingle(url);
-            applyNewData(rawList);
-            return;
-          } catch (e) {}
-        }
-      }
-
-      if (isMounted) setLoadingNew(false);
+        sessionStorage.setItem('dharani_new_products_live_mem', JSON.stringify(activeList));
+      } catch (e) {}
     };
 
+    // Gets the new-products response from the shared homepage request
+    const fetchNewProducts = async () => {
+      const { newProducts } = await homepageReady();
+      applyNewData(toArray(newProducts, ['data', 'results']));
+      if (isMounted) setLoadingNew(false);
+    };
     fetchNewProducts();
 
     return () => {

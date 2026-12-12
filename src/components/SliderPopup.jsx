@@ -14,6 +14,7 @@ import chemparuthiShampooImg from '../assets/chemparuthi_shampoo_transparent_v3.
 import aloeFacePackImg from '../assets/aloe_vera_face_pack_transparent.webp';
 import pirandaiPickleImg from '../assets/pirandai_pickle_transparent_v2.webp';
 import './SliderPopup.css';
+import { homepageReady } from '../services/homepageBootstrap';
 
 const CRM_SLIDERS_ENDPOINT = '/herbal/sliders/';
 const AUTO_SLIDE_MS = 3500;
@@ -239,7 +240,7 @@ export default function SliderPopup() {
   // Initial load + refresh every 60s, when the tab becomes visible again, and when the modal opens
   useEffect(() => {
     const controller = new AbortController();
-    loadSliders(controller.signal);
+    homepageReady().then(() => loadSliders(controller.signal));
 
     const interval = setInterval(() => {
       if (document.visibilityState === 'visible') loadSliders();

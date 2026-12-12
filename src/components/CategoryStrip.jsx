@@ -14,6 +14,7 @@ import imgHealth from '../assets/sathu_maavu_transparent.webp';
 import imgBaby from '../assets/nalangu_powder_transparent_v2.webp';
 import imgPoojas from '../assets/pooja_oil_transparent_v2.webp';
 import imgBeverages from '../assets/beverage_transparent.webp';
+import { homepageReady } from '../services/homepageBootstrap';
 
 export const LOCAL_CATEGORY_IMAGES = {
   "Hair": imgHair,
@@ -70,15 +71,10 @@ export default function CategoryStrip() {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    fetch(`${API_BASE_URL}/categories/`, {
-      signal: controller.signal,
-      headers: {
-        'ngrok-skip-browser-warning': 'true'
-      }
-    })
-      .then(res => {
+    homepageReady()
+      .then(bootstrap => {
         clearTimeout(timeoutId);
-        return res.json();
+        return bootstrap.categories;
       })
       .then(data => {
         let catsArray = [];

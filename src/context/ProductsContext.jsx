@@ -3,6 +3,7 @@ import { API_BASE_URL, NGROK_DOMAIN, resolveMediaUrl } from '../services/api';
 import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency, consolidateProducts, cleanProductDescription } from '../utils/productFormatters';
 import { getProductVariations, getDefaultVariation } from '../data/productVariationsData';
 import { getProductDescription } from '../data/productCatalogData';
+import { homepageReady } from '../services/homepageBootstrap';
 
 const EXCLUDED_PRODUCT_IDS = new Set([1032, 1039, 1228, 1192, 1128]);
 
@@ -451,8 +452,8 @@ export function ProductsProvider({ children }) {
       localStorage.removeItem('dharani_categories_cache');
     } catch (e) {}
 
-    // Initial product fetch
-    refreshProducts();
+    // Initial product fetch: starts after the 3 homepage APIs have settled
+    homepageReady().then(() => refreshProducts());
 
     // Automatically check CRM product updates every 30 seconds (nothing is re-rendered when nothing changed)
     const refreshInterval = setInterval(() => {

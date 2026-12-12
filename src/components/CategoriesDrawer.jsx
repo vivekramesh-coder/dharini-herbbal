@@ -14,6 +14,7 @@ import imgHealth from '../assets/sathu_maavu_transparent.webp';
 import imgBaby from '../assets/nalangu_powder_transparent_v2.webp';
 import imgPoojas from '../assets/pooja_oil_transparent_v2.webp';
 import imgBeverages from '../assets/beverage_transparent.webp';
+import { homepageReady } from '../services/homepageBootstrap';
 
 const LOCAL_CATEGORY_IMAGES = {
   "Hair": imgHair,
@@ -58,11 +59,8 @@ export default function CategoriesDrawer({ isOpen, onClose }) {
   // Fetch dynamic categories from backend API
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${API_BASE_URL}/categories/`, {
-      signal: controller.signal,
-      headers: { 'ngrok-skip-browser-warning': 'true' }
-    })
-      .then(res => res.json())
+    homepageReady()
+      .then(bootstrap => bootstrap.categories)
       .then(data => {
         let catsArray = [];
         if (Array.isArray(data)) {

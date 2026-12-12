@@ -7,6 +7,7 @@ import { showAppToast } from '../components/GlobalToast';
 import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
 import { getProductVariations, getDefaultVariation } from '../data/productVariationsData';
 import { COMPANY_FACTS } from '../data/companyFacts';
+import { homepageReady } from '../services/homepageBootstrap';
 
 const CartContext = createContext();
 
@@ -353,7 +354,7 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     // eslint-disable-next-line
-    refreshCart();
+    homepageReady().then(() => refreshCart());
   }, []);
 
   // Wipe all cart caches immediately on login/logout transitions
