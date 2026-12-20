@@ -57,6 +57,7 @@ const GoogleReviews = lazy(() => import('./components/GoogleReviews'));
 
 const HandpickedDeals = lazy(() => import('./components/HandpickedDeals'));
 const OurJourney = lazy(() => import('./components/OurJourney'));
+const MetaAdsSection = lazy(() => import('./components/MetaAdsSection'));
 import Footer from './components/Footer';
 import OrderSuccess from './pages/OrderSuccess';
 import PaymentFailed from './pages/PaymentFailed';
@@ -420,6 +421,9 @@ try {
               ))}
             </div>
           </div>
+
+          {/* Meta Active Ads Section (renders nothing if no active ads) */}
+          <MetaAdsSection />
 
           {/* Our Journey Section */}
           <div className="reveal">

@@ -4,6 +4,7 @@ import { Package, Truck, CheckCircle, ArrowLeft, Loader2, MapPin, Image as Image
 import { useProducts } from '../context/ProductsContext';
 import { API_BASE_URL } from '../services/api';
 import { formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
+import { submitProductReview } from '../utils/productReviews';
 import './OrderTracking.css';
 
 export default function OrderTracking() {
@@ -16,6 +17,7 @@ export default function OrderTracking() {
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
+  const [reviewError, setReviewError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -66,61 +68,84 @@ export default function OrderTracking() {
   const step = order ? getStatusStep(order.status) : 1;
 
   useEffect(() => {
-    if (step === 3 && !isSubmitted) {
+    if (step === 3 && !isSubmitted && order?.items?.length) {
+      const hasUnreviewedItem = order.items.some((item) => {
+        const itemStatus = item.status ? String(item.status).toLowerCase() : 'delivered';
+        return itemStatus === 'delivered' && !item.has_reviewed && !item.is_reviewed && (item.product_id || item.order_item_id);
+      });
+      if (!hasUnreviewedItem) return;
       // Delay slightly so the page loads first
       const timer = setTimeout(() => {
         setShowFeedbackModal(true);
       }, 800);
       return () => clearTimeout(timer);
     }
-  }, [step, isSubmitted]);
+  }, [step, isSubmitted, order]);
 
   const handleSubmitReview = async () => {
-    if (rating === 0 || !order || !order.items) return;
-
-    setSubmittingReview(true);
+    if (rating === 0 || !order || !order.items || step !== 3) return;
+    setReviewError('');
 
     const storedUser = localStorage.getItem('user');
     let currentUserId = null;
+    let currentUserName = '';
     if (storedUser) {
       try {
         const parsed = JSON.parse(storedUser);
         const userData = parsed.user || parsed;
-        currentUserId = userData.id || userData.user_id;
-      } catch (e) { }
+        currentUserId = userData.id || userData.user_id || null;
+        currentUserName = userData.name || userData.full_name || '';
+      } catch { }
     }
 
-    if (currentUserId) {
-      try {
-        const promises = order.items.map(item => {
-          const payload = {
-            order_item_id: item.order_item_id,
-            user_id: currentUserId,
-            rating: rating,
-            review_text: reviewText
-          };
-
-          return fetch(`${API_BASE_URL}/reviews/submit/`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'ngrok-skip-browser-warning': 'true'
-            },
-            body: JSON.stringify(payload)
-          });
-        });
-
-        await Promise.all(promises);
-      } catch (err) {
-        console.error('Failed to submit review:', err);
-      }
+    if (!currentUserId) {
+      setReviewError('Please log in to submit your review.');
+      return;
     }
 
-    setSubmittingReview(false);
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setShowFeedbackModal(false);
-    }, 2500);
+    const eligibleItems = order.items.filter((item) => {
+      const itemStatus = item.status ? String(item.status).toLowerCase() : 'delivered';
+      return itemStatus === 'delivered' && !item.has_reviewed && !item.is_reviewed && (item.product_id || item.order_item_id);
+    });
+
+    if (eligibleItems.length === 0) {
+      setReviewError('All delivered items in this order have already been reviewed.');
+      return;
+    }
+
+    setSubmittingReview(true);
+    try {
+      await Promise.all(
+        eligibleItems.map((item) =>
+          submitProductReview({
+            productId: item.product_id || null,
+            orderItemId: item.order_item_id || item.id || null,
+            userId: currentUserId,
+            userName: currentUserName,
+            rating,
+            reviewText
+          })
+        )
+      );
+      const reviewedKeys = new Set(eligibleItems.map((it) => it.order_item_id || it.id || it.product_id));
+      setOrder((prev) => prev ? {
+        ...prev,
+        items: prev.items.map((it) =>
+          reviewedKeys.has(it.order_item_id || it.id || it.product_id)
+            ? { ...it, has_reviewed: true }
+            : it
+        )
+      } : prev);
+      setIsSubmitted(true);
+      setTimeout(() => {
+        setShowFeedbackModal(false);
+      }, 2500);
+    } catch (err) {
+      console.error('Failed to submit review:', err);
+      setReviewError(err.message || 'Could not submit your review. Please try again.');
+    } finally {
+      setSubmittingReview(false);
+    }
   };
 
   if (loading) {
@@ -221,6 +246,20 @@ export default function OrderTracking() {
                     <div className="ordered-item-details">
                       <h4>{formatProductDisplayName(itemName)}</h4>
                       <p>Qty: {item.quantity}</p>
+                      {step === 3 && (!item.status || String(item.status).toLowerCase() === 'delivered') && item.product_id && (
+                        item.has_reviewed || item.is_reviewed ? (
+                          <span style={{ fontSize: '0.8rem', color: '#16a34a', fontWeight: 600 }}>
+                            ✓ Reviewed
+                          </span>
+                        ) : (
+                          <Link
+                            to={`/product/${item.product_id}?writeReview=true&orderItemId=${encodeURIComponent(item.order_item_id || item.id || '')}`}
+                            style={{ fontSize: '0.82rem', color: '#15803d', fontWeight: 700 }}
+                          >
+                            ★ Write Review
+                          </Link>
+                        )
+                      )}
                     </div>
                     <div className="ordered-item-price">
                       {formatCurrency(parseFloat(item.price) * item.quantity, { showDecimals: true })}
@@ -296,6 +335,12 @@ export default function OrderTracking() {
                       rows="3"
                     ></textarea>
                   </div>
+
+                  {reviewError && (
+                    <p style={{ color: '#ef4444', fontSize: '0.88rem', marginBottom: '12px', textAlign: 'center' }}>
+                      {reviewError}
+                    </p>
+                  )}
 
                   <button
                     className="btn-submit-feedback"

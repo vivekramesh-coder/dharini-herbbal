@@ -22,6 +22,12 @@
       "source": "/api/product-preview",
       "destination": "/api/product-preview"
     },
+
+    {
+      "source": "/api/meta-ads",
+      "destination": "/api/meta-ads"
+    },
+
     {
       "source": "/api",
       "destination": "/api/proxy?path="

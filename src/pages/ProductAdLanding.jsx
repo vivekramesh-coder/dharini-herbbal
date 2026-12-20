@@ -168,9 +168,8 @@ export default function ProductAdLanding() {
       })
       .catch(() => {});
 
-    // Fetch genuine reviews
-    const pName = product ? product.name : '';
-    getProductReviewsAndSummary(productId, pName).then(res => {
+    // Fetch genuine reviews directly from backend API
+    getProductReviewsAndSummary(productId, product).then(res => {
       if (!isMounted) return;
       if (res.reviews) setReviews(res.reviews);
       if (res.summary) setReviewSummary(res.summary);
@@ -179,7 +178,7 @@ export default function ProductAdLanding() {
     return () => {
       isMounted = false;
     };
-  }, [productId, product?.name]);
+  }, [productId]);
 
   // Fallback variation selector when CRM variations are empty
   useEffect(() => {

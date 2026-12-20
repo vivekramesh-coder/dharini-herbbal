@@ -16,7 +16,7 @@ import { getProductDescription, getProductIngredients, getProductDirections } fr
 import SeoHead from '../components/SeoHead';
 import { generateProductSeo } from '../utils/productSeo';
 import { checkDeliveryPincode, isValidIndianPin } from '../utils/deliveryChecker';
-import { getVerifiedReviewData, getProductReviewsAndSummary } from '../utils/productReviews';
+import { getVerifiedReviewData, getProductReviewsAndSummary, submitProductReview } from '../utils/productReviews';
 import './ProductDetails.css';
 
 export default function ProductDetails() {
@@ -57,13 +57,15 @@ export default function ProductDetails() {
   const [reviewError, setReviewError] = useState('');
 
   const [searchParams] = useSearchParams();
+  const orderItemIdFromQuery = searchParams.get('orderItemId') || null;
 
   // Open review modal if directed via ?writeReview=true
   useEffect(() => {
     if (searchParams.get('writeReview') === 'true') {
       setShowReviewModal(true);
       setTimeout(() => {
-        document.getElementById('customer-reviews')?.scrollIntoView({ behavior: 'smooth' });
+        const el = document.getElementById('customer-reviews-section') || document.getElementById('nike-accordion-reviews');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 500);
     }
   }, [searchParams]);
@@ -80,129 +82,101 @@ export default function ProductDetails() {
     }
   }, [product]);
 
-  // Load locally saved customer reviews from browser storage
-  const getLocalCustomerReviews = (prodId) => {
+  const fetchReviewsAndSummary = async (productIdToLoad, isCancelled = () => false, productMeta = product) => {
+    if (!productIdToLoad) return;
     try {
-      const raw = localStorage.getItem(`customer_reviews_${prodId}`);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
+      const res = await getProductReviewsAndSummary(productIdToLoad, productMeta);
+      if (isCancelled()) return;
+      setReviews(Array.isArray(res?.reviews) ? res.reviews : []);
+      setReviewSummary(res?.summary || null);
+    } catch (err) {
+      if (isCancelled()) return;
+      console.error('Failed to fetch product reviews or summary', err);
+      setReviews([]);
+      setReviewSummary(null);
     }
   };
 
-  const handleDeleteReview = (reviewId) => {
-    const existingLocal = getLocalCustomerReviews(id);
-    const updatedLocal = existingLocal.filter(r => r.id !== reviewId);
-    try {
-      localStorage.setItem(`customer_reviews_${id}`, JSON.stringify(updatedLocal));
-    } catch (e) { }
-    setReviews(prev => prev.filter(r => r.id !== reviewId));
-  };
-
   useEffect(() => {
-    const fetchReviewsAndSummary = async () => {
-      if (!id) return;
-      setReviews([]);
-      setReviewSummary(null);
-
-      const currentProduct = (getProductById ? getProductById(id) : null) || products.find(p => p.id === parseInt(id));
-      const local = getLocalCustomerReviews(id);
-
-      try {
-        const res = await getProductReviewsAndSummary(id, currentProduct?.name || '');
-        const combined = [...local, ...((res && res.reviews) || [])];
-        setReviews(combined);
-        setReviewSummary(res && res.summary ? res.summary : null);
-      } catch (err) {
-        console.error("Failed to fetch product reviews or summary", err);
-        setReviews(local);
-        setReviewSummary(null);
-      }
+    if (!id) return;
+    let cancelled = false;
+    setReviews([]);
+    setReviewSummary(null);
+    fetchReviewsAndSummary(id, () => cancelled);
+    return () => {
+      cancelled = true;
     };
-    fetchReviewsAndSummary();
-  }, [id, products]);
+  }, [id]);
 
   const handleCustomerReviewSubmit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setReviewError('');
-    setIsSubmittingReview(true);
 
-    const finalRating = Number(newRating) || 5;
-    const finalName = newReviewerName.trim() || 'Customer';
-    const finalText = newReviewText.trim() || 'Great herbal product!';
+    const finalRating = Number(newRating) || 0;
+    const finalName = newReviewerName.trim();
+    const finalText = newReviewText.trim();
 
-    const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4'];
-    const assignedColor = colors[Math.floor(Math.random() * colors.length)];
-
-    const newRev = {
-      id: `rev_${Date.now()}`,
-      name: finalName,
-      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-      rating: finalRating,
-      text: finalText,
-      initial: (finalName.charAt(0) || 'C').toUpperCase(),
-      color: assignedColor,
-      verified: true,
-      isLocal: true
-    };
-
-    // 1. Save locally to localStorage so it permanently stays for this product
-    try {
-      const existing = getLocalCustomerReviews(id);
-      const updated = [newRev, ...existing.filter(r => r.id !== newRev.id)];
-      localStorage.setItem(`customer_reviews_${id}`, JSON.stringify(updated));
-    } catch (err) {
-      console.warn('Could not save review locally:', err);
+    if (finalRating < 1 || finalRating > 5) {
+      setReviewError('Please select a star rating between 1 and 5.');
+      return;
+    }
+    if (!finalText) {
+      setReviewError('Please enter your review before submitting.');
+      return;
     }
 
-    // 2. Prepend to state so it appears below immediately
-    setReviews(prev => [newRev, ...prev]);
-
-    // 3. Attempt API submission to backend in background
+    let userId = null;
+    let resolvedName = finalName;
     try {
       const storedUser = localStorage.getItem('user');
-      let userId = null;
       if (storedUser) {
         const parsed = JSON.parse(storedUser);
         const u = parsed.user || parsed;
-        userId = u.id || u.user_id;
+        userId = u.id || u.user_id || null;
+        if (!resolvedName) {
+          resolvedName = u.name || u.full_name || u.first_name || '';
+        }
       }
-
-      const payload = {
-        rating: finalRating,
-        review_text: finalText,
-        product_id: parseInt(id)
-      };
-      if (userId) payload.user_id = userId;
-
-      fetch(`${API_BASE_URL}/reviews/submit/`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'ngrok-skip-browser-warning': 'true'
-        },
-        body: JSON.stringify(payload)
-      }).catch(() => { });
-    } catch (apiErr) {
-      // Handled gracefully
+    } catch {
+      // ignore storage errors
     }
 
-    setIsSubmittingReview(false);
-    setReviewSuccessMsg(true);
+    if (!userId) {
+      setReviewError('Please log in to submit a review.');
+      return;
+    }
 
-    setTimeout(() => {
-      setShowReviewModal(false);
-      setReviewSuccessMsg(false);
-      setNewReviewText('');
-      setNewRating(5);
-      // Smoothly scroll down to reviews below
+    setIsSubmittingReview(true);
+    try {
+      await submitProductReview({
+        productId: parseInt(id, 10),
+        orderItemId: orderItemIdFromQuery ? Number(orderItemIdFromQuery) : null,
+        userId,
+        userName: resolvedName || 'Customer',
+        rating: finalRating,
+        reviewText: finalText
+      });
+
+      // Re-fetch from backend DB so all users & devices see identical data
+      await fetchReviewsAndSummary(id);
+
+      setReviewSuccessMsg(true);
       setTimeout(() => {
-        const el = document.getElementById('customer-reviews-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }, 900);
+        setShowReviewModal(false);
+        setReviewSuccessMsg(false);
+        setNewReviewText('');
+        setNewRating(5);
+        setTimeout(() => {
+          const el = document.getElementById('customer-reviews-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }, 900);
+    } catch (apiErr) {
+      console.error('Review submit failed:', apiErr);
+      setReviewError(apiErr.message || 'Could not save your review. Please try again.');
+    } finally {
+      setIsSubmittingReview(false);
+    }
   };
 
   // Auto-scroll logic for the slider
@@ -213,8 +187,8 @@ export default function ProductDetails() {
     let isPaused = false;
     let animationId;
 
-    const handleMouseEnter = () => isPaused = true;
-    const handleMouseLeave = () => isPaused = false;
+    const handleMouseEnter = () => (isPaused = true);
+    const handleMouseLeave = () => (isPaused = false);
 
     slider.addEventListener('mouseenter', handleMouseEnter);
     slider.addEventListener('mouseleave', handleMouseLeave);
@@ -247,21 +221,21 @@ export default function ProductDetails() {
 
   const verifiedReviewData = getVerifiedReviewData(product);
 
-  const baseCount = (reviewSummary && typeof reviewSummary.total_reviews === 'number' && reviewSummary.total_reviews > 0)
+  const totalReviews = (reviewSummary && typeof reviewSummary.total_reviews === 'number' && reviewSummary.total_reviews > 0)
     ? reviewSummary.total_reviews
-    : (verifiedReviewData ? verifiedReviewData.reviews : (product && product.reviews && Number(product.reviews) > 0 ? Number(product.reviews) : 0));
+    : (Array.isArray(reviews) && reviews.length > 0
+      ? reviews.length
+      : (verifiedReviewData ? verifiedReviewData.reviews : 0));
 
-  const totalReviews = Math.max(baseCount, Array.isArray(reviews) ? reviews.length : 0);
+  const rawAvg = (reviewSummary && Number(reviewSummary.average_rating) > 0)
+    ? Number(reviewSummary.average_rating)
+    : (Array.isArray(reviews) && reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length
+      : (verifiedReviewData ? verifiedReviewData.rating : 0));
 
-  const rawAvg = (Array.isArray(reviews) && reviews.length > 0)
-    ? (reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length)
-    : (reviewSummary && Number(reviewSummary.average_rating) > 0
-      ? Number(reviewSummary.average_rating)
-      : (verifiedReviewData ? verifiedReviewData.rating : (product && product.rating && Number(product.rating) > 0 ? Number(product.rating) : 5)));
+  const avgRating = (!Number.isNaN(rawAvg) && rawAvg > 0) ? rawAvg : 0;
 
-  const avgRating = (!isNaN(rawAvg) && rawAvg > 0) ? rawAvg : 5;
-
-  const hasValidReviews = totalReviews > 0;
+  const hasValidReviews = totalReviews > 0 && avgRating > 0;
 
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
   const [mediaRatios, setMediaRatios] = useState({});
@@ -389,8 +363,8 @@ export default function ProductDetails() {
                   category_name: p.category_name || (p.category === 7 ? 'Wellness' : 'Herbal Care'),
                   description: cleanProductDescription(p.description || ''),
                   pack_size: formatProductPackSize(p) || '50g',
-                  rating: 5.0,
-                  reviews: 1,
+                  rating: (p.rating !== null && p.rating !== undefined && Number(p.rating) > 0) ? Number(p.rating) : null,
+                  reviews: (p.reviews !== null && p.reviews !== undefined && Number(p.reviews) > 0) ? Number(p.reviews) : 0,
                   variations: Array.isArray(p.variations) ? p.variations : []
                 };
                 setFetchedProduct(formattedP);
@@ -577,6 +551,14 @@ export default function ProductDetails() {
       }
     }
   }, [product?.id, product?.variations, product?.default_variation, product?.selected_variation, fetchedVariations.length]);
+
+    // Pass the LIVE CRM variations (already fetched above) to the cart so the
+  // selected pack (125g / 250g / 500g) is recognised and its variation_id is sent.
+  const getCartProduct = () => {
+    if (!product) return product;
+    const liveVariations = fetchedVariations.length > 0 ? fetchedVariations : (product.variations || []);
+    return { ...product, variations: liveVariations };
+  };
 
   const translatedRef = useRef(null);
   const shareMenuRef = useRef(null);
@@ -1282,7 +1264,7 @@ export default function ProductDetails() {
             <button
               type="button"
               className="pd-nike-btn-add"
-              onClick={() => addToCart(product, quantity, selectedVariation?.id || selectedVariation?.variation_id || product.default_variation_id)}
+              onClick={() => addToCart(getCartProduct(), quantity, selectedVariation?.id || selectedVariation?.variation_id || product.default_variation_id)}
             >
               <ShoppingCart size={19} strokeWidth={2.2} />
               <span>{t('addToCart') || 'Add to Cart'}</span>
@@ -1292,8 +1274,7 @@ export default function ProductDetails() {
               type="button"
               className="pd-nike-btn-buy"
               onClick={async () => {
-                await addToCart(product, quantity, selectedVariation?.id || selectedVariation?.variation_id || product.default_variation_id, true);
-                window.scrollTo({ top: 0, behavior: 'instant' });
+                await addToCart(getCartProduct(), quantity, selectedVariation?.id || selectedVariation?.variation_id || product.default_variation_id, true);                window.scrollTo({ top: 0, behavior: 'instant' });
                 navigate('/checkout');
               }}
             >
@@ -1531,11 +1512,13 @@ export default function ProductDetails() {
                         <Star
                           key={s}
                           size={18}
-                          fill={s <= Math.round(avgRating) ? "#FBBF24" : "transparent"}
+                          fill={hasValidReviews && s <= Math.round(avgRating) ? "#FBBF24" : "transparent"}
                           color="#FBBF24"
                         />
                       ))}
-                      <span className="pd-nike-score-text">{avgRating.toFixed(1)} Stars</span>
+                      <span className="pd-nike-score-text">
+                        {hasValidReviews ? `${avgRating.toFixed(1)} Stars` : 'No ratings yet'}
+                      </span>
                     </div>
                     <button
                       type="button"
@@ -1563,7 +1546,7 @@ export default function ProductDetails() {
                               ))}
                             </div>
                           </div>
-                          {r.comment && <p className="rev-comment">{r.comment}</p>}
+                          {(r.text || r.comment) && <p className="rev-comment">{r.text || r.comment}</p>}
                         </div>
                       ))}
                     </div>
@@ -1596,7 +1579,7 @@ export default function ProductDetails() {
                 <img src={mediaItems[0]?.src || product?.image} alt={translatedName} />
                 <div>
                   <h3>Write a Customer Review</h3>
-                  <p className="pd-review-modal-product-name">{translatedName}</p>
+                  <p className="pd-review-modal-product-name">{translatedName} (#{id})</p>
                 </div>
               </div>
             </div>
@@ -1665,7 +1648,7 @@ export default function ProductDetails() {
                   <textarea
                     className="pd-form-textarea"
                     rows={2}
-                    placeholder="Share your genuine experience with this herbal product (optional)"
+                    placeholder="Share your genuine experience with this herbal product"
                     value={newReviewText}
                     onChange={(e) => setNewReviewText(e.target.value)}
                   />
@@ -1703,10 +1686,10 @@ export default function ProductDetails() {
         <div id="customer-reviews-section" className="pd-customer-reviews-section" style={{ maxWidth: '1200px', margin: '40px auto 20px', padding: '0 20px' }}>
           <div style={{ marginBottom: '20px' }}>
             <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#111827', margin: 0 }}>
-              Customer Reviews
+              Customer Reviews <span style={{ color: '#6b7280', fontSize: '1rem', fontWeight: 600 }}>#{id}</span>
             </h3>
             <p style={{ margin: '4px 0 0', color: '#6b7280', fontSize: '0.88rem' }}>
-              Real experiences and feedback from genuine herbal customers
+              {totalReviews} {totalReviews === 1 ? 'review' : 'reviews'} • Average {avgRating.toFixed(1)} / 5
             </p>
           </div>
 
@@ -1721,16 +1704,6 @@ export default function ProductDetails() {
                     <div className="pd-single-review-name-row">
                       <span className="pd-single-review-name">{rev.name}</span>
                       <span className="pd-single-review-badge">Verified Buyer</span>
-                      {rev.isLocal && (
-                        <button
-                          type="button"
-                          className="pd-delete-review-chip"
-                          onClick={() => handleDeleteReview(rev.id)}
-                          title="Delete review"
-                        >
-                          Delete
-                        </button>
-                      )}
                     </div>
                     <span className="pd-single-review-date">{rev.date}</span>
                   </div>

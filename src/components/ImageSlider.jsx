@@ -3,8 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import './ImageSlider.css';
 
-const SLIDE_DURATION_MS = 6000;
-const MAX_VIDEO_WAIT_MS = 15000; // move on if a video has not started by then
 const PRELOAD_NEXT_AFTER_MS = 1000; // start loading the next video after the current one gets a head start
 const MIN_SWIPE_DISTANCE = 50;
 
@@ -64,7 +62,7 @@ const slides = baseSlidesTemplate.map((slide, index) => ({
   bgVideo: VIDEO_PATHS[index],
 }));
 
-const SliderVideo = memo(function SliderVideo({ slide, isActive, shouldPreload, index, onStarted }) {
+const SliderVideo = memo(function SliderVideo({ slide, isActive, shouldPreload, index, onEnded }) {
   const videoRef = useRef(null);
   const [hasVideoError, setHasVideoError] = useState(false);
   const [hasLoaded, setHasLoaded] = useState(isActive);
@@ -91,9 +89,10 @@ const SliderVideo = memo(function SliderVideo({ slide, isActive, shouldPreload, 
     const video = videoRef.current;
     if (!video || hasVideoError || !videoSrc || !hasLoaded) return;
 
-    video.playbackRate = 1.15; // Fast lively video movement as requested
+    video.playbackRate = 1.15;
 
     if (isActive) {
+      video.currentTime = clipStartTime;
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(e => console.log('Autoplay prevented:', e));
@@ -101,15 +100,13 @@ const SliderVideo = memo(function SliderVideo({ slide, isActive, shouldPreload, 
     } else {
       video.pause();
     }
-  }, [hasVideoError, videoSrc, isActive, hasLoaded]);
+  }, [hasVideoError, videoSrc, isActive, hasLoaded, clipStartTime]);
 
   const handleTimeUpdate = (e) => {
-    if (!hasClipRange) return;
+    if (!hasClipRange || !isActive) return;
     const video = e.target;
-    // Native looping for clipped videos
     if (video.currentTime >= slide.clipEndTime) {
-      video.currentTime = clipStartTime;
-      video.play().catch(() => {});
+      onEnded(index);
     }
   };
 
@@ -119,18 +116,18 @@ const SliderVideo = memo(function SliderVideo({ slide, isActive, shouldPreload, 
     <video
       key={videoSrc}
       ref={videoRef}
-      loop={!hasClipRange}
+      loop={false}
       muted
       playsInline
       autoPlay={isActive}
       preload={isActive || shouldPreload ? "auto" : "metadata"}
       className={`slide-bg-video ${isActive ? 'active' : ''}`}
       onTimeUpdate={handleTimeUpdate}
-      onPlaying={() => { if (isActive) onStarted(index); }}
+      onEnded={() => { if (isActive) onEnded(index); }}
       onError={(e) => {
-        // Code 2 = network, 3 = cannot decode, 4 = file not found or format not supported
         console.error('Slide video failed:', videoSrc, e.currentTarget.error?.code, e.currentTarget.error?.message);
         setHasVideoError(true);
+        if (isActive) onEnded(index);
       }}
       style={{
         display: hasVideoError ? 'none' : 'block',
@@ -152,7 +149,6 @@ const ImageSlider = function() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(slides.length - 1);
   const [preloadIndex, setPreloadIndex] = useState(null);
-  const [startedIndex, setStartedIndex] = useState(null);
   const touchStartRef = useRef(null);
   const touchEndRef = useRef(null);
 
@@ -171,6 +167,11 @@ const ImageSlider = function() {
     setPrevIndex(currentIndex);
     setCurrentIndex(index);
   }, [currentIndex]);
+
+    const handleVideoEnded = useCallback((endedIndex) => {
+    if (endedIndex !== currentIndex) return;
+    nextSlide();
+  }, [currentIndex, nextSlide]);
 
   const handleTouchStart = useCallback((e) => {
     touchEndRef.current = null;
@@ -191,17 +192,7 @@ const ImageSlider = function() {
     if (distance < -MIN_SWIPE_DISTANCE) prevSlide();
   }, [nextSlide, prevSlide]);
 
-  // Forget the "started" mark on every slide change
-  useEffect(() => {
-    setStartedIndex(null);
-  }, [currentIndex]);
 
-  // Count the 6 seconds only after the video really starts, so a slow video is not skipped
-  const hasStarted = startedIndex === currentIndex;
-  useEffect(() => {
-    const timerId = window.setTimeout(nextSlide, hasStarted ? SLIDE_DURATION_MS : MAX_VIDEO_WAIT_MS);
-    return () => window.clearTimeout(timerId);
-  }, [nextSlide, hasStarted]);
 
   // Load the next slide's video in advance, so it is ready when the slide changes
   useEffect(() => {
@@ -235,7 +226,7 @@ const ImageSlider = function() {
                 isActive={index === currentIndex}
                 shouldPreload={index === preloadIndex}
                 index={index}
-                onStarted={setStartedIndex}
+                onEnded={handleVideoEnded}
               />
             )}
 

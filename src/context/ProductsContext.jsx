@@ -66,7 +66,7 @@ export function ProductsProvider({ children }) {
   };
 
   // ---- Instant first paint: show the last good product list immediately, then refresh from the CRM ----
-  const PRODUCTS_CACHE_KEY = 'dharani_products_swr_v2';
+  const PRODUCTS_CACHE_KEY = 'dharani_products_swr_v4';
   const PRODUCTS_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000; // 12 hours
 
   const detectStoreMember = () => {
@@ -288,6 +288,7 @@ export function ProductsProvider({ children }) {
 
           return {
             id: p.id,
+            product_code: p.product_code ? String(p.product_code).trim() : null,
             brand: p.brand,
             brand_id: p.brand_id,
             name: displayName,
@@ -302,60 +303,14 @@ export function ProductsProvider({ children }) {
             mrp: originalPrice > activePrice ? String(originalPrice) : '',
             discount: discount,
             rating: (() => {
-                const n = p.name ? p.name.toLowerCase().trim() : '';
-                const dn = displayName.toLowerCase();
-                if (n === 'chemparuthi herbal shampoo') return 5.0;
-                if (n === 'onion shampoo') return 5.0;
-                if (n === 'rice kanji shampoo') return 5.0;
-                if (n === 'avarampoo pusu manjal jar') return 4.0;
-                if (n === 'multhani metti jar' || dn === 'multani mitti jar') return 5.0;
-                if (n === 'wild turmeric') return 4.0;
-                if (n === 'aloe vera facepack powder jar (for men)') return 5.0;
-                if (n === 'facepack powder(jar)' || dn.includes('facepack powder')) return 5.0;
-                if (n === 'nalangu powder jar') return 4.5;
-                if (n === 'multhani metti soap' || dn === 'multani mitti soap') return 5.0;
-                if (n === 'aloe vera soap') return 5.0;
-                if (n === 'balloon plant oil') return 4.0;
-                if (n === 'amutham nattu charkkarai') return 5.0;
-                if (n === 'karuppu kavuni rice') return 5.0;
-                if (n === 'kodo - moringa millet pongal mix 250g') return 3.0;
-                if (n === 'abc malt (jar)' || dn.includes('abc malt')) return 5.0;
-                if (n === 'pirandai pickle') return 5.0;
-                if (n === 'ooty varkey') return 5.0;
-                const r = (p.rating !== null && p.rating !== undefined && p.rating !== '') ? Number(p.rating) : null;
-                const rev = (p.reviews !== null && p.reviews !== undefined && p.reviews !== '') ? Number(p.reviews) : null;
-                if (r !== null && !isNaN(r) && r > 0 && rev !== null && !isNaN(rev) && rev > 0) {
-                  return r;
-                }
-                return null;
+              const r = (p.rating !== null && p.rating !== undefined && p.rating !== '') ? Number(p.rating) : null;
+              const rev = (p.reviews !== null && p.reviews !== undefined && p.reviews !== '') ? Number(p.reviews) : null;
+              return (r !== null && !isNaN(r) && r > 0 && rev !== null && !isNaN(rev) && rev > 0) ? r : null;
             })(),
             reviews: (() => {
-                const n = p.name ? p.name.toLowerCase().trim() : '';
-                const dn = displayName.toLowerCase();
-                if (n === 'chemparuthi herbal shampoo') return 4;
-                if (n === 'onion shampoo') return 1;
-                if (n === 'rice kanji shampoo') return 2;
-                if (n === 'avarampoo pusu manjal jar') return 1;
-                if (n === 'multhani metti jar' || dn === 'multani mitti jar') return 2;
-                if (n === 'wild turmeric') return 1;
-                if (n === 'aloe vera facepack powder jar (for men)') return 1;
-                if (n === 'facepack powder(jar)' || dn.includes('facepack powder')) return 3;
-                if (n === 'nalangu powder jar') return 2;
-                if (n === 'multhani metti soap' || dn === 'multani mitti soap') return 1;
-                if (n === 'aloe vera soap') return 1;
-                if (n === 'balloon plant oil') return 1;
-                if (n === 'amutham nattu charkkarai') return 1;
-                if (n === 'karuppu kavuni rice') return 1;
-                if (n === 'kodo - moringa millet pongal mix 250g') return 1;
-                if (n === 'abc malt (jar)' || dn.includes('abc malt')) return 1;
-                if (n === 'pirandai pickle') return 1;
-                if (n === 'ooty varkey') return 1;
-                const rev = (p.reviews !== null && p.reviews !== undefined && p.reviews !== '') ? Number(p.reviews) : null;
-                const r = (p.rating !== null && p.rating !== undefined && p.rating !== '') ? Number(p.rating) : null;
-                if (rev !== null && !isNaN(rev) && rev > 0 && r !== null && !isNaN(r) && r > 0) {
-                  return rev;
-                }
-                return 0;
+              const rev = (p.reviews !== null && p.reviews !== undefined && p.reviews !== '') ? Number(p.reviews) : null;
+              const r = (p.rating !== null && p.rating !== undefined && p.rating !== '') ? Number(p.rating) : null;
+              return (rev !== null && !isNaN(rev) && rev > 0 && r !== null && !isNaN(r) && r > 0) ? rev : 0;
             })(),
             badge: p.is_new ? 'NEW' : '',
             badgeColor: p.is_new ? 'green' : '',
@@ -447,6 +402,8 @@ export function ProductsProvider({ children }) {
       localStorage.removeItem('dharani_products_cache_customer_v8');
       localStorage.removeItem('dharani_products_cache_store_v8');
       localStorage.removeItem('dharani_products_swr_v1');
+      localStorage.removeItem('dharani_products_swr_v2');
+      localStorage.removeItem('dharani_products_swr_v3');
       localStorage.removeItem('dharani_featured_cache_v11');
       localStorage.removeItem('dharani_featured_cache_v9');
       localStorage.removeItem('dharani_categories_cache');

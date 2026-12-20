@@ -12,7 +12,6 @@ import { filterProductList } from '../utils/filterHelper';
 import FilterDrawer from '../components/FilterDrawer';
 import ComboOffersSection from '../components/ComboOffersSection';
 import SeoHead from '../components/SeoHead';
-import { getVerifiedReviewData } from '../utils/productReviews';
 import grpImg from '../assets/grp.webp';
 import { LOCAL_CATEGORY_IMAGES } from '../components/CategoryStrip';
 import hairBannerImg from '../assets/hair_banner_transparent.webp';

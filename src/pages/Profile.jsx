@@ -1435,21 +1435,34 @@ export default function Profile() {
                                 Cancel Order
                               </button>
                             )}
-                            {order.items && order.items.length > 0 && order.status && order.status.toLowerCase() === 'delivered' && (
-                              <button
-                                className="btn-review-order"
-                                onClick={() => {
-                                  const prodId = order.items[0]?.product_id || order.items[0]?.id;
-                                  if (prodId) {
-                                    navigate(`/product/${prodId}?writeReview=true`);
-                                  } else {
-                                    navigate(`/track/${order.id || order.order_id}`);
-                                  }
-                                }}
-                              >
-                                ★ Review
-                              </button>
-                            )}
+                            {order.items && order.items.length > 0 && (() => {
+                              const statusLower = String(order.status || '').toLowerCase();
+                              if (statusLower !== 'delivered') return null;
+
+                              const reviewableItem = order.items.find((it) => {
+                                const itemStatus = it.status ? String(it.status).toLowerCase() : 'delivered';
+                                return itemStatus === 'delivered' && !it.has_reviewed && !it.is_reviewed && (it.product_id || it.product);
+                              });
+                              if (!reviewableItem) return null;
+
+                              return (
+                                <button
+                                  type="button"
+                                  className="btn-review-order"
+                                  onClick={() => {
+                                    const prodId = reviewableItem.product_id;
+                                    const orderItemId = reviewableItem.order_item_id || reviewableItem.id || '';
+                                    if (order.items.length > 1 || !prodId) {
+                                      navigate(`/track/${order.id || order.order_id}?review=true`);
+                                    } else {
+                                      navigate(`/product/${prodId}?writeReview=true&orderItemId=${encodeURIComponent(orderItemId)}`);
+                                    }
+                                  }}
+                                >
+                                  ★ Review
+                                </button>
+                              );
+                            })()}
                             <button
                               className="btn-track-order"
                               onClick={() => navigate(`/track/${order.id || order.order_id}`)}

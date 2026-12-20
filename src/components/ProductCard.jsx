@@ -294,11 +294,13 @@ export const ProductCard = memo(({ product, index = 0 }) => {
         {/* Category Pill on left & Star Rating on right */}
         <div className="uc-meta-top-row">
 
-          <div className="uc-rating-row" aria-label={hasValidRating ? `Rating: ${displayRating} out of 5 (${displayReviews} reviews)` : 'Rating: 4.8 out of 5'}>
-            <Star size={13} fill="#d97706" color="#d97706" />
-            <span className="uc-rating-text">{displayRating || '4.8'}</span>
-            <span className="uc-review-count">({displayReviews || '18'})</span>
-          </div>
+          {hasValidRating && (
+            <div className="uc-rating-row" aria-label={`Rating: ${displayRating} out of 5 (${displayReviews} reviews)`}>
+              <Star size={13} fill="#d97706" color="#d97706" />
+              <span className="uc-rating-text">{displayRating}</span>
+              <span className="uc-review-count">({displayReviews})</span>
+            </div>
+          )}
         </div>
 
         {/* Product Title */}
