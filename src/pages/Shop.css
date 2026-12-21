@@ -407,8 +407,8 @@
   justify-content: center;
   gap: 8px;
   padding: 12px 30px;
-  background: #303032;
-  color: #66695e;
+  background: #FFFFFF;;
+  color: #000000;
   border: 2px solid #C5A15A;
   border-radius: 50px;
   font-size: 1rem;
@@ -418,9 +418,9 @@
 }
 
 .btn-view-more:hover {
-  background: #3b3c3f;
-  color: #8b917f;
-  border-color: #7d8574;
+  background: #173D2B;
+  color: #FFFFFF;
+  border-color: #C5A15A;
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }

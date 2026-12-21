@@ -379,6 +379,11 @@ try {
             <ShoppableVideos />
           </div>
 
+          {/* Google Reviews Section */}
+          <div className="reveal" style={{ marginTop: '8px' }}>
+            <GoogleReviews />
+          </div>
+
           {/* Handpicked Deals Section */}
           <div className="reveal" style={{ marginTop: '40px' }}>
             <HandpickedDeals />
