@@ -233,7 +233,7 @@ export default function JourneyReels({
     <section className="journey-reels">
       {/* Left Column: Story Text */}
       <div className="journey-reels-text">
-        <p className="journey-reels-eyebrow">{eyebrow || t('journeySub')}</p>
+        <p className={`journey-reels-eyebrow ${eyebrow ? '' : 'is-journey-heading'}`}>{eyebrow || t('journeySub')}</p>
         <h3 className="journey-reels-title">
           {titleLines.map((line, i) => (
             <span key={i}>{line}</span>
@@ -289,7 +289,6 @@ export default function JourneyReels({
           aria-pressed={!isMuted}
         >
           {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-          <span>{isMuted ? 'Sound off' : 'Sound on'}</span>
         </button>
 
         {/* Media controller bar */}

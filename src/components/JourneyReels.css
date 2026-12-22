@@ -23,6 +23,50 @@
   margin: 0 0 0.75rem;
 }
 
+.journey-reels-eyebrow.is-journey-heading {
+  font-size: clamp(1.6rem, 3.2vw, 2.75rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  height: 1.36rem;          /* original box: 0.85rem x 1.6 */
+  display: flex;
+  align-items: flex-end;    /* extra size grows upward */
+  white-space: nowrap;
+}
+
+.journey-reels-eyebrow.is-journey-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #16a34a;
+  position: relative;
+  width: fit-content;   /* line matches the text width */
+}
+
+.journey-reels-eyebrow.is-journey-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;         /* sits below the letter y */
+  height: 3px;
+  border-radius: 3px;
+  background: #C5A15A;
+  transform-origin: left;
+  animation: journey-underline 3s ease-in-out infinite;
+}
+
+@keyframes journey-underline {
+  0%       { transform: scaleX(0); opacity: 1; }
+  50%, 85% { transform: scaleX(1); opacity: 1; }
+  100%     { transform: scaleX(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-reels-eyebrow.is-journey-heading::after { animation: none; }
+}
+
 .journey-reels-title span {
   display: block;
 }
@@ -125,6 +169,12 @@
 
 .journey-reel-sound:hover { background: rgba(0, 0, 0, 0.75); }
 .journey-reel-sound:active { transform: scale(0.96); }
+
+.journey-reel-sound {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
 
 /* Gentle pulse while muted so visitors notice they can turn sound on */
 .journey-reel-sound.is-muted { animation: journey-sound-pulse 2s ease-in-out infinite; }

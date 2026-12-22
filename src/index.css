@@ -510,9 +510,7 @@ a:hover {
    ============================================ */
 @media (max-width: 768px) {
   /* 1. Disable all Glassmorphism (Backdrop Blurs) - Saves massive GPU overhead */
-  * {
-  }
-  
+
   /* 2. Hide all massive Background Glowing Orbs (Filter Blurs) - Prevents 2GB RAM phones from hanging */
   .ultra-glow-orb,
   .gr-bg-glow,

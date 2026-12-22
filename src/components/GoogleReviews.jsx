@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import googleReviews from '../data/googleReviews';
+import googleG from '../assets/google-g.png';
 import './GoogleReviews.css';
 
 export default function GoogleReviews() {
@@ -65,17 +66,17 @@ export default function GoogleReviews() {
             <article className="gr-card" key={review.name}>
               <header className="gr-card-top">
                 <span className="gr-avatar" aria-hidden="true">{review.name.charAt(0).toUpperCase()}</span>
-                <div>
+                <div className="gr-person">
                   <h3 className="gr-name">{review.name}</h3>
                   <p className="gr-meta">{review.meta}</p>
                 </div>
+                <img src={googleG} alt="Google review" className="gr-google" width="22" height="22" />
               </header>
               <div className="gr-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
                 {'★'.repeat(review.rating)}
                 <span className="gr-stars-empty">{'★'.repeat(5 - review.rating)}</span>
               </div>
               <p className="gr-text" lang={review.lang}>{review.text}</p>
-              <span className="gr-source">Google review</span>
             </article>
           ))}
         </div>
