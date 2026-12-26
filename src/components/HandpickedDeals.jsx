@@ -127,7 +127,7 @@ export default function HandpickedDeals() {
 
       <div className="shop-grid deals-grid reveal">
         {dealProducts.map((product, idx) => (
-          <ProductCard key={product.id} product={product} index={idx} />
+          <ProductCard key={product.id} product={product} index={idx} liveReviewCount />
         ))}
       </div>
     </div>

@@ -33,9 +33,6 @@ export default function GoogleReviews() {
     el.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
   };
 
-  const words = t('reviewsTitle').split(' ');
-  const lastWord = words.pop();
-
   return (
     <section className="gr-section" aria-label="Google Reviews">
       <div
@@ -48,7 +45,7 @@ export default function GoogleReviews() {
         <div className="bento-header-blob right"></div>
         <div className="bento-title-col">
           <h2 className="bento-title-text">
-            <div>{words.join(' ')} <span className="highlight">{lastWord}</span></div>
+            <div>{t('reviewsTitle')}</div>
           </h2>
         </div>
         <div className="bento-desc-col">

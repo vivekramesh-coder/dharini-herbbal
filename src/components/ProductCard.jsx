@@ -7,10 +7,11 @@ import { useLanguage, getCategoryDisplayName } from '../context/LanguageContext'
 import { resolveMediaUrl } from '../services/api';
 import { formatProductPackSize, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
 import { getVerifiedReviewData } from '../utils/productReviews';
+import useProductReviewCount from '../hooks/useProductReviewCount';
 import '../pages/Shop.css';
 import './ProductCard.css';
 
-export const ProductCard = memo(({ product, index = 0 }) => {
+export const ProductCard = memo(({ product, index = 0, liveReviewCount = false }) => {
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { language, t } = useLanguage();
@@ -29,7 +30,12 @@ export const ProductCard = memo(({ product, index = 0 }) => {
   );
   const displayRating = hasValidRating ? verifiedReviewData.rating.toFixed(1) : null;
   const displayReviews = hasValidRating ? verifiedReviewData.reviews : null;
-
+  const fetchedCount = useProductReviewCount(product, liveReviewCount);
+  const showRating = liveReviewCount || hasValidRating;
+  const ratingText = displayRating ?? '5.0';
+  const countText = !liveReviewCount
+    ? displayReviews
+    : fetchedCount === undefined ? '…' : fetchedCount; // null (failed) hides the count
   const [isAdded, setIsAdded] = useState(false);
   const [isShared, setIsShared] = useState(false);
   const [useAmbientContain, setUseAmbientContain] = useState(false);
@@ -294,13 +300,14 @@ export const ProductCard = memo(({ product, index = 0 }) => {
         {/* Category Pill on left & Star Rating on right */}
         <div className="uc-meta-top-row">
 
-          {hasValidRating && (
-            <div className="uc-rating-row" aria-label={`Rating: ${displayRating} out of 5 (${displayReviews} reviews)`}>
+          {showRating && (
+            <div className="uc-rating-row" aria-label={`Rating: ${ratingText} out of 5${typeof countText === 'number' ? ` (${countText} reviews)` : ''}`}>
               <Star size={13} fill="#d97706" color="#d97706" />
-              <span className="uc-rating-text">{displayRating}</span>
-              <span className="uc-review-count">({displayReviews})</span>
+              <span className="uc-rating-text">{ratingText}</span>
+              {countText !== null && <span className="uc-review-count">({countText})</span>}
             </div>
           )}
+
         </div>
 
         {/* Product Title */}

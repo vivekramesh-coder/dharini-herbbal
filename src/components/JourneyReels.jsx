@@ -233,7 +233,12 @@ export default function JourneyReels({
     <section className="journey-reels">
       {/* Left Column: Story Text */}
       <div className="journey-reels-text">
-        <p className={`journey-reels-eyebrow ${eyebrow ? '' : 'is-journey-heading'}`}>{eyebrow || t('journeySub')}</p>
+        <p
+          className={`journey-reels-eyebrow ${eyebrow ? '' : 'is-journey-heading'}`}
+          data-text={eyebrow ? undefined : t('journeySub')}
+        >
+          <span>{eyebrow || t('journeySub')}</span>
+        </p>
         <h3 className="journey-reels-title">
           {titleLines.map((line, i) => (
             <span key={i}>{line}</span>

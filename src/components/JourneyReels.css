@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+
 .journey-reels {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -23,48 +25,51 @@
   margin: 0 0 0.75rem;
 }
 
+/* Futuristic Our Journey heading (static) */
 .journey-reels-eyebrow.is-journey-heading {
-  font-size: clamp(1.6rem, 3.2vw, 2.75rem);
-  letter-spacing: 0.08em;
-  line-height: 1;
-  height: 1.36rem;          /* original box: 0.85rem x 1.6 */
-  display: flex;
-  align-items: flex-end;    /* extra size grows upward */
-  white-space: nowrap;
-}
-
-.journey-reels-eyebrow.is-journey-heading {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-  color: #16a34a;
   position: relative;
-  width: fit-content;   /* line matches the text width */
+  isolation: isolate;
+  width: min-content; /* stacks the two words */
+  margin: 0 0 1.5rem;
+  font-family: 'Orbitron', 'Trebuchet MS', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 
+.journey-reels-eyebrow.is-journey-heading span {
+  display: block;
+  background: linear-gradient(160deg, #052e16 10%, #15803d 50%, #C5A15A 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 14px rgba(22, 163, 74, 0.28));
+}
+
+/* Offset gold outline layer */
+.journey-reels-eyebrow.is-journey-heading::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0.07em;
+  left: 0.07em;
+  width: 100%;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(197, 161, 90, 0.75);
+}
+
+/* Gold corner bracket */
 .journey-reels-eyebrow.is-journey-heading::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -7px;         /* sits below the letter y */
-  height: 3px;
-  border-radius: 3px;
-  background: #C5A15A;
-  transform-origin: left;
-  animation: journey-underline 3s ease-in-out infinite;
-}
-
-@keyframes journey-underline {
-  0%       { transform: scaleX(0); opacity: 1; }
-  50%, 85% { transform: scaleX(1); opacity: 1; }
-  100%     { transform: scaleX(1); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-reels-eyebrow.is-journey-heading::after { animation: none; }
+  top: 0;
+  right: -20px;
+  width: 16px;
+  height: 16px;
+  border-top: 3px solid #C5A15A;
+  border-right: 3px solid #C5A15A;
 }
 
 .journey-reels-title span {

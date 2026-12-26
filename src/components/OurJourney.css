@@ -96,3 +96,13 @@
     font-size: 1.2rem;
   }
 }
+
+/* Home only: no space above Our Journey */
+.home-journey .journey-editorial-container {
+  padding-top: 32px;
+}
+.home-journey .journey-editorial-content > .journey-reels:first-child {
+  margin-top: 0;
+  padding-top: 20px;
+  align-items: start;
+}

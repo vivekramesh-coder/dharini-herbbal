@@ -357,7 +357,7 @@ try {
         {/* Strictly display dynamic products from the most-loved API (no local catalog fallback) */}
         <div className="shop-grid reveal-stagger" style={{ marginTop: '8px' }}>
           {featuredProducts.map((product, idx) => (
-            <ProductCard key={product.id} product={product} index={idx} />
+            <ProductCard key={product.id} product={product} index={idx} liveReviewCount />
           ))}
         </div>
 
@@ -431,7 +431,7 @@ try {
           <MetaAdsSection />
 
           {/* Our Journey Section */}
-          <div className="reveal">
+          <div className="reveal home-journey">
             <OurJourney />
           </div>
 
