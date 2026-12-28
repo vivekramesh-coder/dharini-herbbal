@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { ShoppingCart, ShieldCheck, Leaf, Truck, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Share2, MessageCircle, Camera, Copy, Check, Package, Plus, Star, MessageSquare, FileText, CheckCircle, ArrowLeft, Sparkles, Compass, Info, X, Edit3, Send, Heart } from 'lucide-react';
+import { ShoppingCart,  Leaf, Truck, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Share2, MessageCircle, Camera, Copy, Check, Package, Plus, Star, MessageSquare, FileText, CheckCircle, ArrowLeft, Sparkles, Compass, Info, X, Edit3, Send, Heart } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import imgLifestyle from '../assets/herbal_lifestyle.webp';
 import imgIngredients from '../assets/herbal_ingredients.webp';
 import imgTexture from '../assets/herbal_texture.webp';
 import { useCart } from '../context/CartContext';
 import { useProducts } from '../context/ProductsContext';
-import { useLanguage, getCategoryDisplayName, getBrandDisplayName } from '../context/LanguageContext';
+import { useLanguage, getCategoryDisplayName } from '../context/LanguageContext';
 import { API_BASE_URL, resolveMediaUrl } from '../services/api';
 import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency, cleanProductDescription } from '../utils/productFormatters';
 import { getDefaultVariation } from '../data/productVariationsData';
@@ -16,8 +16,7 @@ import { getProductDescription, getProductIngredients, getProductDirections } fr
 import SeoHead from '../components/SeoHead';
 import { generateProductSeo } from '../utils/productSeo';
 import { checkDeliveryPincode, isValidIndianPin } from '../utils/deliveryChecker';
-import { getVerifiedReviewData, getProductReviewsAndSummary, submitProductReview } from '../utils/productReviews';
-import './ProductDetails.css';
+import { getProductReviewsAndSummary, submitProductReview } from '../utils/productReviews';import './ProductDetails.css';
 
 export default function ProductDetails() {
   const { id: rawId } = useParams();
@@ -219,19 +218,13 @@ export default function ProductDetails() {
     };
   }, [reviews]);
 
-  const verifiedReviewData = getVerifiedReviewData(product);
-
   const totalReviews = (reviewSummary && typeof reviewSummary.total_reviews === 'number' && reviewSummary.total_reviews > 0)
     ? reviewSummary.total_reviews
-    : (Array.isArray(reviews) && reviews.length > 0
-      ? reviews.length
-      : (verifiedReviewData ? verifiedReviewData.reviews : 0));
+    : (Array.isArray(reviews) ? reviews.length : 0);
 
   const rawAvg = (reviewSummary && Number(reviewSummary.average_rating) > 0)
     ? Number(reviewSummary.average_rating)
-    : (Array.isArray(reviews) && reviews.length > 0
-      ? reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length
-      : (verifiedReviewData ? verifiedReviewData.rating : 0));
+    : 0;
 
   const avgRating = (!Number.isNaN(rawAvg) && rawAvg > 0) ? rawAvg : 0;
 
@@ -968,13 +961,6 @@ export default function ProductDetails() {
       <div className="pd-pro-container pd-nike-layout">
         {/* Mobile-Only Header Block: Brand, Category, Title & Rating above Image Gallery */}
         <div className="pd-nike-mobile-header">
-          <div className="pd-nike-brand-cat-row">
-            {product.brand && (
-              <span className="pd-nike-brand-pill">
-                {language === 'ta' ? getBrandDisplayName(product.brand, 'ta') : product.brand}
-              </span>
-            )}
-          </div>
           <h1 className="pd-nike-mobile-title">{translatedName}</h1>
           {hasValidReviews && (
             <div className="pd-nike-rating-row" style={{ marginTop: '4px' }}>
@@ -1379,17 +1365,6 @@ export default function ProductDetails() {
               </button>
               {openAccordion.desc && (
                 <div className="pd-nike-accordion-body pd-desc-enhanced-body">
-                  <div className="pd-desc-purity-strip">
-                    <span className="pd-desc-purity-tag">
-                      <Leaf size={13} className="text-emerald" /> 100% Herbal
-                    </span>
-                    <span className="pd-desc-purity-tag">
-                      <Sparkles size={13} className="text-emerald" /> Authentic Recipe
-                    </span>
-                    <span className="pd-desc-purity-tag">
-                      <ShieldCheck size={13} className="text-emerald" /> Quality Tested
-                    </span>
-                  </div>
 
                   <div className="pd-desc-card-container">
                     {(() => {

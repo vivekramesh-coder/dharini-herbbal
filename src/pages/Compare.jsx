@@ -26,7 +26,7 @@ import {
   formatCurrency
 } from '../utils/productFormatters';
 import { getProductIngredients, getProductDirections } from '../data/productCatalogData';
-import { getVerifiedReviewData } from '../utils/productReviews';
+import { useReviewStatsList } from '../hooks/useProductReviewCount';
 import SeoHead from '../components/SeoHead';
 import Footer from '../components/Footer';
 import SmartCartImage from '../components/SmartCartImage';
@@ -88,11 +88,12 @@ export default function Compare() {
     [compareItems, products]
   );
 
+    const reviewStats = useReviewStatsList(items);
+
   const rows = useMemo(
     () =>
       items.map((p) => {
-        const review = getVerifiedReviewData(p);
-        const hasRating = Boolean(review && review.rating > 0 && review.reviews > 0);
+        const stats = reviewStats[p.id];
         return {
           product: p,
           id: p.id,
@@ -105,12 +106,12 @@ export default function Compare() {
           usage: getProductDirections(p) || '',
           category: getCategoryDisplayName(p.category_name, language) || '',
           brand: p.brand_name || (typeof p.brand === 'string' ? p.brand : p.brand?.name || ''),
-          rating: hasRating ? review.rating : null,
-          reviews: hasRating ? review.reviews : null,
+          rating: stats ? Number(stats.average.toFixed(1)) : null,
+          reviews: stats ? stats.count : null,
           about: shortText(p.subtitle || p.description)
         };
       }),
-    [items, language]
+    [items, language, reviewStats]
   );
 
   const lowestPrice = useMemo(() => {
@@ -418,7 +419,7 @@ export default function Compare() {
                         <div className="cmp-meta-item">
                           <span className="cmp-meta-key">Rating</span>
                           <span className="cmp-meta-val">
-                            {r.rating ? (
+                            {r.rating !== null ? (
                               <span className="cmp-rating-pill">
                                 <Star size={12} fill="#F59E0B" color="#F59E0B" />
                                 <strong>{r.rating.toFixed(1)}</strong>
@@ -428,7 +429,7 @@ export default function Compare() {
                                 )}
                               </span>
                             ) : (
-                              <span className="cmp-muted">New formulation</span>
+                              <span className="cmp-muted">…</span>
                             )}
                           </span>
                         </div>

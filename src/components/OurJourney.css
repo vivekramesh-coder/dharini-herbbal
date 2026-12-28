@@ -106,3 +106,15 @@
   padding-top: 20px;
   align-items: start;
 }
+
+
+/* Mobile only: tighten the gap between the two journey reels */
+@media (max-width: 768px) {
+  .journey-editorial-content > .journey-reels:first-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .journey-editorial-content > .journey-reels:first-child + .journey-reels {
+    margin-top: 8px;
+  }
+}

@@ -6,12 +6,11 @@ import { useWishlist } from '../context/WishlistContext';
 import { useLanguage, getCategoryDisplayName } from '../context/LanguageContext';
 import { resolveMediaUrl } from '../services/api';
 import { formatProductPackSize, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
-import { getVerifiedReviewData } from '../utils/productReviews';
-import useProductReviewCount from '../hooks/useProductReviewCount';
+import useProductReviewStats from '../hooks/useProductReviewCount';
 import '../pages/Shop.css';
 import './ProductCard.css';
 
-export const ProductCard = memo(({ product, index = 0, liveReviewCount = false }) => {
+export const ProductCard = memo(({ product, index = 0 }) => {
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { language, t } = useLanguage();
@@ -20,22 +19,10 @@ export const ProductCard = memo(({ product, index = 0, liveReviewCount = false }
 
   const translatedName = formatProductDisplayName(language === 'ta' && product.tamil_name ? product.tamil_name : product.name);
 
-  const verifiedReviewData = getVerifiedReviewData(product);
-  const hasValidRating = Boolean(
-    verifiedReviewData &&
-    typeof verifiedReviewData.rating === 'number' &&
-    verifiedReviewData.rating > 0 &&
-    typeof verifiedReviewData.reviews === 'number' &&
-    verifiedReviewData.reviews > 0
-  );
-  const displayRating = hasValidRating ? verifiedReviewData.rating.toFixed(1) : null;
-  const displayReviews = hasValidRating ? verifiedReviewData.reviews : null;
-  const fetchedCount = useProductReviewCount(product, liveReviewCount);
-  const showRating = liveReviewCount || hasValidRating;
-  const ratingText = displayRating ?? '5.0';
-  const countText = !liveReviewCount
-    ? displayReviews
-    : fetchedCount === undefined ? '…' : fetchedCount; // null (failed) hides the count
+  const reviewStats = useProductReviewStats(product);
+  const showRating = reviewStats !== null; // null = review API failed
+  const ratingText = reviewStats ? reviewStats.average.toFixed(1) : '…';
+  const countText = reviewStats ? reviewStats.count : '…';
   const [isAdded, setIsAdded] = useState(false);
   const [isShared, setIsShared] = useState(false);
   const [useAmbientContain, setUseAmbientContain] = useState(false);

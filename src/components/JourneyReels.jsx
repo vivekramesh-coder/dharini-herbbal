@@ -28,6 +28,7 @@ export default function JourneyReels({
   const [progress, setProgress] = useState(0);
 
   const frameRef = useRef(null);
+  const headingRef = useRef(null);
   const videoRefs = useRef([]);
   const mutedRef = useRef(true);
   const userPausedRef = useRef(false);
@@ -94,6 +95,25 @@ export default function JourneyReels({
     observer.observe(frame);
     return () => observer.disconnect();
   }, [activeIndex, safePlay]);
+
+  
+  // Fade in the "Our Journey" heading once
+  useEffect(() => {
+    const el = headingRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      el.classList.add('is-visible');
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.6 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // ---- Controls ----
   const toggleMute = () => {
@@ -234,8 +254,8 @@ export default function JourneyReels({
       {/* Left Column: Story Text */}
       <div className="journey-reels-text">
         <p
+          ref={eyebrow ? undefined : headingRef}
           className={`journey-reels-eyebrow ${eyebrow ? '' : 'is-journey-heading'}`}
-          data-text={eyebrow ? undefined : t('journeySub')}
         >
           <span>{eyebrow || t('journeySub')}</span>
         </p>

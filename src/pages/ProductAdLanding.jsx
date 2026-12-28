@@ -297,13 +297,13 @@ export default function ProductAdLanding() {
     ? reviewSummary.total_reviews
     : (Array.isArray(reviews) && reviews.length > 0
         ? reviews.length
-        : (product.reviews && Number(product.reviews) > 0 ? Number(product.reviews) : 0));
+        : 0);
 
   const rawAvg = (reviewSummary && reviewSummary.average_rating !== undefined && Number(reviewSummary.average_rating) > 0)
     ? Number(reviewSummary.average_rating)
     : (Array.isArray(reviews) && reviews.length > 0
         ? reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length
-        : (product.rating && Number(product.rating) > 0 ? Number(product.rating) : 0));
+         : 0);
 
   const avgRating = (!isNaN(rawAvg) && rawAvg > 0) ? rawAvg : 0;
   const hasValidReviews = Boolean(totalReviews > 0 && avgRating > 0);

@@ -4436,27 +4436,6 @@
     width: 100%;
   }
 
-  .pd-nike-brand-cat-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .pd-nike-brand-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 10px;
-    background: #f1f5f9;
-    color: #0f172a;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    border-radius: 100px;
-    border: 1px solid #e2e8f0;
-  }
-
   .pd-nike-mobile-header .pd-nike-category {
     font-size: 0.8rem;
     font-weight: 600;
@@ -4547,28 +4526,6 @@
 
 .pd-desc-enhanced-body {
   padding-bottom: 24px !important;
-}
-
-.pd-desc-purity-strip {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  margin-bottom: 14px !important;
-  margin-top: 4px !important;
-}
-
-.pd-desc-purity-tag {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  background: #f0fdf4 !important;
-  border: 1px solid rgba(22, 163, 74, 0.25) !important;
-  color: #166534 !important;
-  font-size: 0.76rem !important;
-  font-weight: 700 !important;
-  padding: 4px 10px !important;
-  border-radius: 999px !important;
-  letter-spacing: 0.2px !important;
 }
 
 .pd-desc-card-container {
