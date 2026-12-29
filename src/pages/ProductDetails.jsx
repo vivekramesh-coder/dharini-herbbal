@@ -423,6 +423,7 @@ export default function ProductDetails() {
 
       // Fetch CRM product key benefits
       fetch(`${API_BASE_URL}/products/${id}/key-points/`, {
+        cache: 'no-store',
         headers: { 'ngrok-skip-browser-warning': 'true' }
       })
         .then(res => {
