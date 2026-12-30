@@ -251,6 +251,7 @@
   color: #4b5563;
   line-height: 1.6;
   margin: 0;
+  text-align: center;
 }
 
 .about-journey-wrapper {
@@ -433,7 +434,7 @@
   font-weight: 800;
   color: #1f2937;
   margin-bottom: 12px;
-  text-align: left;
+  text-align: center;
   width: 100%;
 }
 
@@ -442,7 +443,7 @@
   color: #4b5563;
   line-height: 1.6;
   margin: 0;
-  text-align: left;
+  text-align: center;
   width: 100%;
 }
 
