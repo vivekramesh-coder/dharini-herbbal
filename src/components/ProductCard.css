@@ -1676,11 +1676,51 @@ body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-wishlist-btn.is
     justify-self: start !important;
   }
 
-  /* Add to Cart spans both columns, so its width no longer narrows the name */
-  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-add-pill-btn {
+  /* Row 3: price and Add to Cart share one flex row, so they can never overlap */
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-price-action-row {
+    display: flex !important;
     grid-row: 3 !important;
     grid-column: 1 / -1 !important;
-    justify-self: end !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-price-display {
+    flex: 0 0 auto !important;
+  }
+
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-add-pill-btn {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    gap: 4px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+}
+
+/* Small phones: tighter button */
+@media (max-width: 380px) {
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-price-action-row {
+    gap: 4px !important;
+  }
+
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-add-pill-btn {
+    padding: 6px 8px !important;
+    font-size: 0.7rem !important;
+  }
+
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-add-pill-btn .uc-btn-icon {
+    display: none !important;
+  }
+
+  body .uc-card.redesigned-product-card.uc-card.redesigned-product-card .uc-price-val {
+    font-size: 1.05rem !important;
   }
 }
 

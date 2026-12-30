@@ -45,7 +45,7 @@ export default function TrustBadges() {
     return () => observer.disconnect();
   }, []);
 
-  const yearsCount = useCountUp(15, 2000, isVisible);
+  const yearsCount = useCountUp(16, 2000, isVisible);
   const customersCount = useCountUp(6, 2500, isVisible);
   const productsCount = useCountUp(350, 2000, isVisible);
   const purityCount = useCountUp(100, 2000, isVisible);

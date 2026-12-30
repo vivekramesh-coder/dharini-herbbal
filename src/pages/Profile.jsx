@@ -635,7 +635,7 @@ export default function Profile() {
     setCancellingOrder(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/paytm/refund/`, {
+      const res = await fetch(`${API_BASE_URL}/payglocal/refund/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

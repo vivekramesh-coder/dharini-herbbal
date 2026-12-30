@@ -653,20 +653,25 @@ export default function Navbar() {
         
         <div className="mobile-drawer-footer">
           <div className="mobile-lang-container">
+            <p className="mobile-lang-label">Language / மொழி</p>
             <div className={`lang-switcher-capsule ${language === 'ta' ? 'tamil' : ''}`}>
-              <button 
-                className={`lang-option ${language === 'en' ? 'active' : ''}`}
-                onClick={() => { setLanguage('en'); toggleMobileMenu(); }}
-                aria-label="Set language to English"
-              >
-                English
-              </button>
-              <button 
+              <button
+                type="button"
                 className={`lang-option ${language === 'ta' ? 'active' : ''}`}
                 onClick={() => { setLanguage('ta'); toggleMobileMenu(); }}
                 aria-label="Set language to Tamil"
+                aria-pressed={language === 'ta'}
               >
                 தமிழ்
+              </button>
+              <button
+                type="button"
+                className={`lang-option ${language === 'en' ? 'active' : ''}`}
+                onClick={() => { setLanguage('en'); toggleMobileMenu(); }}
+                aria-label="Set language to English"
+                aria-pressed={language === 'en'}
+              >
+                English
               </button>
               <div className="lang-slider-pill"></div>
             </div>

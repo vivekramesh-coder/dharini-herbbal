@@ -509,10 +509,10 @@ const stateSuggestions = getStateSuggestions(
   };
 
   const handleSaveGuestInfo = async () => {
-    if (!guestInfo.name || !guestInfo.email) {
-      alert("Please fill in both name and email.");
-      return;
-    }
+        if (!guestInfo.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestInfo.email.trim())) {
+          alert("Please enter your name and a valid email address.");
+          return;
+        }
 
     // Immediately update local state so the user can proceed to Shipping
     const updatedUser = { ...user, name: guestInfo.name, email: guestInfo.email };
@@ -1290,8 +1290,8 @@ const stateSuggestions = getStateSuggestions(
           <div className="checkout-form-section">
 
             {/* STEP 1: CONTACT */}
-            {user && (user.name === 'Guest User' || user.name === 'Vedan Customer' || user.name === 'Dharani Customer' || !user.email || user.email.includes('@guest.com')) && (
-              <div className={`step-card ${activeStep === 1 ? 'active' : ''}`}>
+                {user && (              
+                <div className={`step-card ${activeStep === 1 ? 'active' : ''}`}>
                 <div className="step-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: activeStep > 1 ? 'pointer' : 'default' }} onClick={() => activeStep > 1 && setActiveStep(1)}>
                   <h3 className="modern-contact-title" style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: 0, fontSize: '1.2rem', color: activeStep >= 1 ? '#111827' : '#9CA3AF' }}>
                     <span className={`step-badge ${activeStep > 1 ? 'completed' : ''}`}>{activeStep > 1 ? <Check size={16} strokeWidth={3} /> : '1'}</span>
@@ -1331,8 +1331,7 @@ const stateSuggestions = getStateSuggestions(
             <div className={`step-card ${activeStep === 2 ? 'active' : ''}`}>
               <div className="step-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: activeStep > 2 ? 'pointer' : 'default' }} onClick={() => activeStep > 2 && setActiveStep(2)}>
                 <h3 className="modern-contact-title" style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: 0, fontSize: '1.2rem', color: activeStep >= 2 ? '#111827' : '#9CA3AF' }}>
-                  <span className={`step-badge ${activeStep > 2 ? 'completed' : ''} ${activeStep < 2 ? 'pending' : ''}`}>{activeStep > 2 ? <Check size={16} strokeWidth={3} /> : ((user && (user.name === 'Guest User' || !user.email)) ? '2' : '1')}</span>
-                  Shipping Address
+                <span className={`step-badge ${activeStep > 2 ? 'completed' : ''} ${activeStep < 2 ? 'pending' : ''}`}>{activeStep > 2 ? <Check size={16} strokeWidth={3} /> : '2'}</span>                  Shipping Address
                 </h3>
                 {activeStep > 2 && (
                   <button type="button" className="btn-edit-step" onClick={(e) => { e.stopPropagation(); setActiveStep(2); }}>Change</button>
@@ -1716,8 +1715,8 @@ const stateSuggestions = getStateSuggestions(
             <div className={`step-card ${activeStep === 3 ? 'active' : ''}`}>
               <div className="step-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 className="modern-contact-title" style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: 0, fontSize: '1.2rem', color: activeStep >= 3 ? '#111827' : '#9CA3AF' }}>
-                  <span className={`step-badge ${activeStep < 3 ? 'pending' : ''}`}>{((user && (user.name === 'Guest User' || !user.email)) ? '3' : '2')}</span>
-                  Payment Method
+                <span className={`step-badge ${activeStep < 3 ? 'pending' : ''}`}>3</span>   
+                 Payment Method
                 </h3>
               </div>
               {activeStep === 3 && (

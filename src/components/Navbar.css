@@ -1791,7 +1791,7 @@
     flex-shrink: 0 !important;
   }
 
-  .navbar-ultra.is-mobile-default .lang-switcher-capsule,
+  .navbar-ultra.is-mobile-default .nav-icons-right .lang-switcher-capsule,
   .navbar-ultra.is-mobile-default .desktop-search-bar,
   .navbar-ultra.is-mobile-default .wishlist-btn,
   .navbar-ultra.is-mobile-default .nav-account-wrapper,
@@ -1954,3 +1954,10 @@
     visibility: hidden !important;
   }
 }
+
+.mobile-lang-container { padding: 0; }
+.mobile-lang-label { margin: 0 0 6px; font-size: 0.75rem; font-weight: 700; color: #64748b; }
+.mobile-lang-container .lang-option { min-height: 40px; font-size: 0.85rem; }
+/* Tamil is on the left in the menu, so the highlight positions are reversed */
+.mobile-lang-container .lang-slider-pill { transform: translateX(100%); }
+.mobile-lang-container .lang-switcher-capsule.tamil .lang-slider-pill { transform: translateX(0); }

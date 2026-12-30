@@ -1,18 +1,17 @@
 import { useEffect } from 'react';
-import { Leaf, Shield, Target, Eye, Heart, Award, Users, CheckCircle } from 'lucide-react';
+import { Leaf, Shield, Heart, Award, Users, CheckCircle } from 'lucide-react';
 import OurJourney from '../components/OurJourney';
 import Footer from '../components/Footer';
 import SeoHead from '../components/SeoHead';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductsContext';
-import { COMPANY_FACTS } from '../data/companyFacts';
 import './About.css';
 
 export default function About() {
   const { t } = useLanguage();
   const { products } = useProducts();
   const actualFormulationCount = products && products.length > 0 ? `${products.length}+` : '270+';
-  const legacyYears = `${new Date().getFullYear() - COMPANY_FACTS.establishmentYear}+`;
+  const legacyYears = '16+';
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -81,7 +80,21 @@ export default function About() {
           
           <div className="about-info-card">
             <div className="info-icon-circle green">
-              <Target size={30} color="white" strokeWidth={2.5} />
+
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#fff"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {/* Open ring: purpose, with room to move forward */}
+              <path d="M39.41 16.82A17 17 0 1 1 31.18 8.59" strokeWidth="2.5" />
+              {/* Compass points */}
+              <path d="M24 11v2M24 35v2M11 24h2M35 24h2" strokeWidth="2" opacity=".7" />
+              {/* Needle tail */}
+              <path d="M14 34l6-14 8 8z" strokeWidth="2" />
+              {/* Needle head: direction and progress */}
+              <path d="M38 10L28 28l-8-8z" fill="#fff" strokeWidth="2" />
+              {/* Pivot */}
+              <circle cx="24" cy="24" r="2" fill="#16a34a" stroke="none" />
+            </svg>
+
             </div>
             <h2>{t('ourMission')}</h2>
             <p>
@@ -90,8 +103,15 @@ export default function About() {
           </div>
 
           <div className="about-info-card">
-            <div className="info-icon-circle purple">
-              <Eye size={30} color="white" strokeWidth={2.5} />
+            <div className="info-icon-circle green">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#fff"
+                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M24 31V18" strokeWidth="2.5" />
+                <path d="M24 23c-7 0-12-4-12-11 7 0 12 4 12 11z" fill="#fff" strokeWidth="1.5" />
+                <path d="M24 19c0-7 5-11 12-11 0 7-5 11-12 11z" fill="#fff" strokeWidth="1.5" />
+                <path d="M13 36q11-9 22 0" strokeWidth="2.5" />
+                <path d="M9 41q15-11 30 0" strokeWidth="2" opacity=".6" />
+              </svg>
             </div>
             <h2>{t('ourHistory')}</h2>
             <p>

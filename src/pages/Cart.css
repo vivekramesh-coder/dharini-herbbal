@@ -841,8 +841,12 @@
 
 @media (max-width: 768px) {
   .cart-page-wrapper {
-    padding: 92px 12px 92px 12px;
+    padding: 84px 12px 80px 12px;
+    min-height: 0;
   }
+  .cart-page-header { margin-bottom: 12px; }
+  .cart-back-link { margin-bottom: 8px; }
+  .cart-page-content { gap: 12px; }
 }
 /* ==========================================================================
    CART ITEM ALIGNMENT FIX (Desktop & Mobile)
