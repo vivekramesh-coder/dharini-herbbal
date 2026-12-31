@@ -109,7 +109,7 @@ export default function TrustBadges() {
         {/* Card 1 */}
         <div className={`prof-feature-card ${isVisible ? 'reveal-active slide-delay-1' : ''}`}>
           <div className="prof-icon-wrapper">
-            <Leaf size={36} strokeWidth={1.5} color="#166534" />
+            <Leaf size={36} strokeWidth={1.5} color="#1E5B34" />
           </div>
           <div className="prof-feature-content">
             <h4 className="prof-feature-title">{t('featureTitle1')}</h4>
@@ -122,7 +122,7 @@ export default function TrustBadges() {
         {/* Card 2 */}
         <div className={`prof-feature-card ${isVisible ? 'reveal-active slide-delay-2' : ''}`}>
           <div className="prof-icon-wrapper">
-            <ShieldCheck size={36} strokeWidth={1.5} color="#166534" />
+            <ShieldCheck size={36} strokeWidth={1.5} color="#1E5B34" />
           </div>
           <div className="prof-feature-content">
             <h4 className="prof-feature-title">{t('featureTitle2')}</h4>
@@ -135,7 +135,7 @@ export default function TrustBadges() {
         {/* Card 3 */}
         <div className={`prof-feature-card ${isVisible ? 'reveal-active slide-delay-3' : ''}`}>
           <div className="prof-icon-wrapper">
-            <Award size={36} strokeWidth={1.5} color="#166534" />
+            <Award size={36} strokeWidth={1.5} color="#1E5B34" />
           </div>
           <div className="prof-feature-content">
             <h4 className="prof-feature-title">{t('featureTitle3')}</h4>

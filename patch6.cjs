@@ -9,23 +9,23 @@ code = code.replace(userState, userStateRepl);
 
 // Conditionally render Payment Method
 const targetHTML = `<div className="payment-options" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      <label className={paymentMethod === 'payglocal' ? 'payment-option selected' : 'payment-option'} style={{ flex: 1, padding: '20px', border: paymentMethod === 'payglocal' ? '2px solid #0a3318' : '1px solid #E5E7EB', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: paymentMethod === 'payglocal' ? '#F0FDF4' : '#fff' }} onClick={() => setPaymentMethod('payglocal')}>
-                        <input type="radio" name="paymentMethod" value="payglocal" checked={paymentMethod === 'payglocal'} readOnly style={{ accentColor: '#0a3318', width: '20px', height: '20px' }} />
+                      <label className={paymentMethod === 'payglocal' ? 'payment-option selected' : 'payment-option'} style={{ flex: 1, padding: '20px', border: paymentMethod === 'payglocal' ? '2px solid #1E5B34' : '1px solid #E5E7EB', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: paymentMethod === 'payglocal' ? '#F0FDF4' : '#fff' }} onClick={() => setPaymentMethod('payglocal')}>
+                        <input type="radio" name="paymentMethod" value="payglocal" checked={paymentMethod === 'payglocal'} readOnly style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }} />
                         <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>PayGlocal (Credit/Debit/International)</span>
                       </label>
                     </div>`;
 
 const replacementHTML = `{isB2BUserUI ? (
                       <div className="payment-options" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                        <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #0a3318', borderRadius: '12px', cursor: 'default', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
-                          <input type="radio" name="paymentMethod" value="credit" checked={true} readOnly style={{ accentColor: '#0a3318', width: '20px', height: '20px' }} />
+                        <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #1E5B34', borderRadius: '12px', cursor: 'default', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
+                          <input type="radio" name="paymentMethod" value="credit" checked={true} readOnly style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }} />
                           <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>Pay Later (Credit Account)</span>
                         </label>
                       </div>
                     ) : (
                       <div className="payment-options" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                        <label className={paymentMethod === 'payglocal' ? 'payment-option selected' : 'payment-option'} style={{ flex: 1, padding: '20px', border: paymentMethod === 'payglocal' ? '2px solid #0a3318' : '1px solid #E5E7EB', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: paymentMethod === 'payglocal' ? '#F0FDF4' : '#fff' }} onClick={() => setPaymentMethod('payglocal')}>
-                          <input type="radio" name="paymentMethod" value="payglocal" checked={paymentMethod === 'payglocal'} readOnly style={{ accentColor: '#0a3318', width: '20px', height: '20px' }} />
+                        <label className={paymentMethod === 'payglocal' ? 'payment-option selected' : 'payment-option'} style={{ flex: 1, padding: '20px', border: paymentMethod === 'payglocal' ? '2px solid #1E5B34' : '1px solid #E5E7EB', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: paymentMethod === 'payglocal' ? '#F0FDF4' : '#fff' }} onClick={() => setPaymentMethod('payglocal')}>
+                          <input type="radio" name="paymentMethod" value="payglocal" checked={paymentMethod === 'payglocal'} readOnly style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }} />
                           <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>PayGlocal (Credit/Debit/International)</span>
                         </label>
                       </div>

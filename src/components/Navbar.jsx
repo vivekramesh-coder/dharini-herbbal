@@ -496,7 +496,7 @@ export default function Navbar() {
                   particleCount: 80,
                   spread: 60,
                   origin: { y: 0.1, x: 0.9 }, // Top right corner where the icon is
-                  colors: ['#0a3318', '#fbbf24', '#f87171', '#a855f7', '#ffffff'],
+                  colors: ['#1E5B34', '#fbbf24', '#f87171', '#a855f7', '#ffffff'],
                   zIndex: 100000
                 });
               }}

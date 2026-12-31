@@ -119,7 +119,7 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  background: linear-gradient(135deg, #0a3318 0%, #15803d 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   padding: 6px 14px;
   border-radius: 20px;
@@ -157,8 +157,8 @@
 }
 
 .deal-badge-right:hover svg {
-  fill: #0a3318;
-  color: #0a3318;
+  fill: #1E5B34;
+  color: #1E5B34;
 }
 
 /* Info Section */
@@ -181,7 +181,7 @@
 }
 
 .deal-card.ultra:hover .deal-name {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .deal-rating {
@@ -225,7 +225,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a3318;
+  color: #1E5B34;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
@@ -236,9 +236,9 @@
 }
 
 .deal-buy-btn:hover {
-  background: #0a3318;
+  background: #1E5B34;
   color: white;
-  border-color: #0a3318;
+  border-color: #1E5B34;
   transform: translateY(-4px) scale(1.05);
   box-shadow: 0 8px 20px rgba(10, 51, 24, 0.25);
 }

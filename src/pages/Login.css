@@ -214,7 +214,7 @@
 }
 
 .mobile-input-wrapper:focus-within {
-  border-color: #0a3318;
+  border-color: #1E5B34;
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.15), 0 6px 16px rgba(0,0,0,0.06);
   transform: translateY(-2px);
@@ -269,7 +269,7 @@
 .subscribe-checkbox input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #15803d;
+  accent-color: #1E5B34;
   cursor: pointer;
   border-radius: 4px;
 }
@@ -297,7 +297,7 @@
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #15803d;
+  color: #1E5B34;
   background: rgba(255, 255, 255, 0.7);
   box-shadow: 0 2px 4px rgba(0,0,0,0.02) inset;
   transition: all 0.3s ease;
@@ -309,14 +309,14 @@
 
 .otp-box-input:focus,
 .otp-box-input.active-box {
-  border-color: #0a3318;
+  border-color: #1E5B34;
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.15), 0 4px 12px rgba(0,0,0,0.06);
   transform: translateY(-2px);
 }
 
 .otp-box-input.filled {
-  border-color: #15803d;
+  border-color: #1E5B34;
   background: #ffffff;
 }
 
@@ -341,7 +341,7 @@
 }
 
 .otp-success-banner {
-  color: #065f46;
+  color: #1E5B34;
   font-size: 0.85rem;
   font-weight: 500;
   padding: 10px 12px;
@@ -423,7 +423,7 @@
 .edit-mobile-btn {
   background: none;
   border: none;
-  color: #15803d;
+  color: #1E5B34;
   font-weight: 700;
   margin-left: 8px;
   cursor: pointer;
@@ -432,7 +432,7 @@
 }
 
 .edit-mobile-btn:hover {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 /* Footer */
@@ -445,21 +445,21 @@
 }
 
 .terms-footer a {
-  color: #15803d;
+  color: #1E5B34;
   text-decoration: underline;
   font-weight: 600;
   transition: color 0.2s;
 }
 
 .terms-footer a:hover {
-  color: #0a3318;
+  color: #1E5B34;
   text-decoration: underline;
 }
 
 .support-email {
   display: inline-block;
   margin-top: 12px;
-  color: #15803d;
+  color: #1E5B34;
   font-weight: 700;
   background: rgba(21, 128, 61, 0.1);
   padding: 6px 14px;
@@ -642,7 +642,7 @@
   
   .otp-box-input:focus {
     box-shadow: 0 0 0 3px rgba(10, 51, 24, 0.2);
-    border-color: #0a3318;
+    border-color: #1E5B34;
   }
 
   .submit-btn {
@@ -650,7 +650,7 @@
     font-size: 1.02rem;
     font-weight: 700;
     border-radius: 12px;
-    background: linear-gradient(135deg, #0a3318, #15803d);
+    background: linear-gradient(135deg, #1E5B34, #1E5B34);
     box-shadow: 0 6px 16px rgba(10, 51, 24, 0.3);
   }
 
@@ -690,7 +690,7 @@
     font-family: 'Playfair Display', serif;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #15803d;
+    color: #1E5B34;
   }
   .mobile-brand-line2 {
     font-family: 'Playfair Display', serif;

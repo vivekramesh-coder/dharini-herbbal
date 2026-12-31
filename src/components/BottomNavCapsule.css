@@ -27,8 +27,8 @@
 
     background: linear-gradient(
       180deg,
-      #15803d 0%,
-      #14532d 100%
+      #1E5B34 0%,
+      #1E5B34 100%
     ) !important;
 
     border: none !important;
@@ -164,7 +164,7 @@
     padding: 0 3px !important;
     box-sizing: border-box !important;
 
-    border: 1.5px solid #15803d !important;
+    border: 1.5px solid #1E5B34 !important;
     border-radius: 999px !important;
     background: #ef4444 !important;
     color: #ffffff !important;

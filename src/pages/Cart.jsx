@@ -113,7 +113,7 @@ export default function Cart() {
             </div>
             <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '8px' }}>Your cart is empty</h2>
             <p style={{ color: '#64748b', marginBottom: '32px' }}>Looks like you haven't added anything to your cart yet.</p>
-            <Link to="/shop" style={{ display: 'inline-block', padding: '14px 36px', background: 'linear-gradient(135deg, #0a3318, #0a3318)', color: 'white', borderRadius: '50px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', boxShadow: '0 8px 20px rgba(10, 51, 24,0.3)' }}>
+            <Link to="/shop" style={{ display: 'inline-block', padding: '14px 36px', background: 'linear-gradient(135deg, #1E5B34, #1E5B34)', color: 'white', borderRadius: '50px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', boxShadow: '0 8px 20px rgba(10, 51, 24,0.3)' }}>
               Start Shopping
             </Link>
           </div>
@@ -148,7 +148,7 @@ export default function Cart() {
                             {language === 'ta' && item.tamil_name ? formatProductDisplayName(item.tamil_name) : formatProductDisplayName(item.name)}
                           </h3>
                           {item.variation_name ? (
-                            <p style={{ color: '#0a3318', fontSize: '0.85rem', margin: '4px 0 0', fontWeight: 500 }}>
+                            <p style={{ color: '#1E5B34', fontSize: '0.85rem', margin: '4px 0 0', fontWeight: 500 }}>
                               {formatVariationLabel(item.variation_name, item)}
                             </p>
                           ) : (item.pack_size || formatProductPackSize(item)) ? (
@@ -257,7 +257,7 @@ export default function Cart() {
                 <div className="summary-row">
                   <span>Shipping</span>
                   {shippingCost === 0 ? (
-                    <span style={{ color: '#0a3318', fontWeight: 700 }}>FREE</span>
+                    <span style={{ color: '#1E5B34', fontWeight: 700 }}>FREE</span>
                   ) : (
                     <span className="summary-val">{formatCurrency(shippingCost, { showDecimals: true })}</span>
                   )}

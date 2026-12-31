@@ -115,7 +115,7 @@
 }
 
 .cart-title-icon {
-  color: #16834b;
+  color: #1E5B34;
   flex-shrink: 0;
 }
 
@@ -130,7 +130,7 @@
 
 .cart-count-badge {
   background: #edf7ef;
-  color: #16834b;
+  color: #1E5B34;
   font-size: 0.72rem;
   font-weight: 800;
   min-width: 22px;
@@ -176,7 +176,7 @@
 .btn-continue-shopping:focus-visible,
 .btn-view-cart:focus-visible,
 .btn-checkout:focus-visible {
-  outline: 2px solid #0a3318;
+  outline: 2px solid #1E5B34;
   outline-offset: 3px;
 }
 
@@ -194,7 +194,7 @@
   padding: 9px 16px;
 
   border-radius: 999px;
-  background: #14532d;
+  background: #1E5B34;
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
 
@@ -224,7 +224,7 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #0a3318;
+  background: #1E5B34;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -253,7 +253,7 @@
 }
 
 .cart-confetti span:nth-child(1) {
-  background: #0a3318;
+  background: #1E5B34;
   --x: -65px;
   --y: 65px;
   --r: 150deg;
@@ -276,7 +276,7 @@
 }
 
 .cart-confetti span:nth-child(4) {
-  background: #15803d;
+  background: #1E5B34;
   --x: 15px;
   --y: 90px;
   --r: -100deg;
@@ -292,7 +292,7 @@
 }
 
 .cart-confetti span:nth-child(6) {
-  background: #4ade80;
+  background: #1E5B34;
   --x: 65px;
   --y: 95px;
   --r: -160deg;
@@ -378,7 +378,7 @@
 }
 
 .cart-empty-icon {
-  color: #16834b;
+  color: #1E5B34;
 }
 
 .cart-empty p {
@@ -521,7 +521,7 @@
 
 .cart-combo-badge {
   background: #eef8f0;
-  color: #16834b;
+  color: #1E5B34;
   border: 1px solid #dcefe0;
   font-size: 0.61rem;
   font-weight: 800;
@@ -532,7 +532,7 @@
 }
 
 .cart-item-variation {
-  color: #16834b;
+  color: #1E5B34;
   font-size: 0.74rem;
   font-weight: 650;
   margin: 0;
@@ -608,7 +608,7 @@
 
 .cart-qty-controls button:hover {
   background: #eaf5ed;
-  color: #16834b;
+  color: #1E5B34;
 }
 
 .cart-qty-controls button:active {
@@ -678,7 +678,7 @@
 }
 
 .drawer-shipping-icon {
-  color: #16834b;
+  color: #1E5B34;
   flex-shrink: 0;
 }
 
@@ -692,7 +692,7 @@
 
 .drawer-shipping-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #34a853, #16834b);
+  background: linear-gradient(90deg, #1E5B34, #1E5B34);
   border-radius: 999px;
   transition: width 0.4s ease;
 }
@@ -720,7 +720,7 @@
 }
 
 .drawer-free-tag {
-  color: #16834b !important;
+  color: #1E5B34 !important;
   font-weight: 750 !important;
 }
 

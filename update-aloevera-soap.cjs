@@ -46,7 +46,7 @@ let det = fs.readFileSync('src/pages/ProductDetails.jsx', 'utf8');
 const aloeveraSoapInjection = `
             if (n === 'aloe vera soap') {
                 const hardcodedReviews = [
-                    { id: 'avs1', name: 'Geetha', date: '4/2/2026', rating: 5.0, text: 'Tried so many products until i found "DHARANI HERBBALS" for my skin issues, but this is one that truly made a difference. My skin feels healthier and more balanced now.', initial: 'G', color: '#0a3318' }
+                    { id: 'avs1', name: 'Geetha', date: '4/2/2026', rating: 5.0, text: 'Tried so many products until i found "DHARANI HERBBALS" for my skin issues, but this is one that truly made a difference. My skin feels healthier and more balanced now.', initial: 'G', color: '#1E5B34' }
                 ];
                 setReviews(hardcodedReviews);
                 setReviewSummary({

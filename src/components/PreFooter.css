@@ -101,14 +101,14 @@
 }
 
 /* Text color changes on hover */
-.pf-hover-green:hover .pf-feature-title { color: #0a3318; }
+.pf-hover-green:hover .pf-feature-title { color: #1E5B34; }
 .pf-hover-orange:hover .pf-feature-title { color: #ea580c; }
 .pf-hover-yellow:hover .pf-feature-title { color: #ca8a04; }
 
 
 /* Bottom WhatsApp Signup Section */
 .pf-signup-section {
-  background: linear-gradient(135deg, #022c22 0%, #065f46 50%, #0a3318 100%);
+  background: linear-gradient(135deg, #022c22 0%, #1E5B34 50%, #1E5B34 100%);
   background-size: 200% 200%;
   animation: gradientFlow 10s ease infinite;
   padding: 100px 20px;
@@ -137,7 +137,7 @@
 .pf-orb-1 {
   width: 300px;
   height: 300px;
-  background: #0a3318;
+  background: #1E5B34;
   top: -100px;
   left: -50px;
   animation-duration: 20s;
@@ -146,7 +146,7 @@
 .pf-orb-2 {
   width: 400px;
   height: 400px;
-  background: #15803d;
+  background: #1E5B34;
   bottom: -150px;
   right: -100px;
   animation-duration: 18s;
@@ -156,7 +156,7 @@
 .pf-orb-3 {
   width: 200px;
   height: 200px;
-  background: #4ade80;
+  background: #1E5B34;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -248,7 +248,7 @@
 
 .pf-shiny-btn {
   background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-  color: #065f46;
+  color: #1E5B34;
   border: none;
   padding: 0 32px;
   border-radius: 50px;
@@ -286,7 +286,7 @@
 .pf-shiny-btn:hover {
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 12px 24px rgba(0,0,0,0.2);
-  color: #15803d;
+  color: #1E5B34;
 }
 
 .pf-btn-icon {
@@ -312,7 +312,7 @@
 }
 
 .pf-checkbox {
-  accent-color: #0a3318;
+  accent-color: #1E5B34;
   width: 18px;
   height: 18px;
   cursor: pointer;

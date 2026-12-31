@@ -24,7 +24,7 @@
   align-items: center;
   gap: 6px;
   background: rgba(10, 51, 24, 0.12);
-  color: #047857;
+  color: #1E5B34;
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 0.82rem;
@@ -36,7 +36,7 @@
 }
 
 .combo-sparkle-icon {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .combo-section-title {
@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #0a3318;
+  background: #1E5B34;
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
@@ -195,7 +195,7 @@
 .combo-items-count-badge {
   font-size: 0.74rem;
   font-weight: 700;
-  color: #0a3318;
+  color: #1E5B34;
   background: #ecfdf5;
   padding: 2px 8px;
   border-radius: 999px;
@@ -236,7 +236,7 @@
 
 .combo-item-thumb-box:hover {
   transform: translateY(-2px);
-  border-color: #0a3318;
+  border-color: #1E5B34;
 }
 
 .combo-item-thumb-box img {
@@ -288,7 +288,7 @@
   height: 22px;
   border-radius: 50%;
   background: #ecfdf5;
-  color: #0a3318;
+  color: #1E5B34;
   border: 1px solid #a7f3d0;
   flex: 0 0 22px;
   margin-top: 27px; /* (76px thumb height - 22px divider height) / 2 = 27px for exact vertical centering with images */
@@ -329,7 +329,7 @@
 }
 
 .combo-value-row.highlight .value-offer {
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 800;
   font-size: 1.05rem;
 }
@@ -339,7 +339,7 @@
   align-items: center;
   gap: 6px;
   background: #dcfce7;
-  color: #15803d;
+  color: #1E5B34;
   font-size: 0.8rem;
   font-weight: 700;
   padding: 4px 8px;
@@ -360,7 +360,7 @@
   gap: 6px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #0a3318;
+  color: #1E5B34;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -416,7 +416,7 @@
 }
 
 .pill-check {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 /* CTA Block */
@@ -438,7 +438,7 @@
 .combo-price-main {
   display: flex;
   align-items: flex-start;
-  color: #0a3318;
+  color: #1E5B34;
   line-height: 1;
 }
 
@@ -496,7 +496,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #0a3318 0%, #047857 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #ffffff;
   border: none;
   padding: 12px 20px;
@@ -509,7 +509,7 @@
 }
 
 .btn-add-combo:hover {
-  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(10, 51, 24, 0.4);
 }
@@ -522,7 +522,7 @@
   gap: 6px;
   background: #ffffff;
   color: #064e3b;
-  border: 1.5px solid #0a3318;
+  border: 1.5px solid #1E5B34;
   padding: 11px 16px;
   border-radius: 10px;
   font-size: 0.9rem;
@@ -533,7 +533,7 @@
 
 .btn-view-combo-details:hover {
   background: #ecfdf5;
-  color: #047857;
+  color: #1E5B34;
 }
 
 .combo-assurance {
@@ -545,7 +545,7 @@
 }
 
 .assurance-icon {
-  color: #0a3318;
+  color: #1E5B34;
   flex-shrink: 0;
 }
 

@@ -172,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #0a3318;
+  background-color: #1E5B34;
   color: white;
   border-radius: 9999px;
   font-size: 0.75rem;
@@ -199,7 +199,7 @@
 }
 
 .filter-checkbox-label.selected .filter-opt-count {
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 700;
 }
 

@@ -159,7 +159,7 @@ export default function ResetPassword() {
             </div>
 
             {error && <div style={{ color: '#ef4444', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>{error}</div>}
-            {success && <div style={{ color: '#0a3318', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>Password updated successfully! Redirecting...</div>}
+            {success && <div style={{ color: '#1E5B34', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>Password updated successfully! Redirecting...</div>}
 
             <button type="submit" className="btn btn-primary btn-full" style={{ marginTop: '16px' }} disabled={loading}>
               <CheckCircle size={20} />

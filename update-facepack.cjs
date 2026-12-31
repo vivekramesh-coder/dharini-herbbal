@@ -42,7 +42,7 @@ const fpInjection = `
                 const hardcodedReviews = [
                     { id: 'fp1', name: 'Dharanya', date: '7/15/2025', rating: 5.0, text: 'The website is easy to navigate.', initial: 'D', color: '#ec4899' },
                     { id: 'fp2', name: 'Lavanya', date: '7/15/2025', rating: 5.0, text: 'Very useful and effective products.', initial: 'L', color: '#8b5cf6' },
-                    { id: 'fp3', name: 'Sautanyha', date: '3/30/2026', rating: 5.0, text: 'I’ve been using Dharani Herbbals Facepack Powder for a few weeks now, and I can really see a nice glow on my skin. It feels gentle and has been working well for my daily routine.', initial: 'S', color: '#0a3318' }
+                    { id: 'fp3', name: 'Sautanyha', date: '3/30/2026', rating: 5.0, text: 'I’ve been using Dharani Herbbals Facepack Powder for a few weeks now, and I can really see a nice glow on my skin. It feels gentle and has been working well for my daily routine.', initial: 'S', color: '#1E5B34' }
                 ];
                 setReviews(hardcodedReviews);
                 setReviewSummary({

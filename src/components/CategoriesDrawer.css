@@ -98,13 +98,13 @@
     font-size: 0.68rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.8px !important;
-    color: #15803d !important;
+    color: #1E5B34 !important;
     text-transform: uppercase !important;
     margin-bottom: 2px !important;
   }
 
   .categories-badge-icon {
-    color: #0a3318 !important;
+    color: #1E5B34 !important;
   }
 
   .categories-drawer-heading {
@@ -150,7 +150,7 @@
 
   /* Explore All Banner Card */
   .explore-all-card {
-    background: linear-gradient(135deg, #15803d 0%, #166534 100%) !important;
+    background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 16px !important;
@@ -204,16 +204,16 @@
   /* Category page kulla irukum podhu .explore-all-card dark green ah irundhalum black text theriya soft mint card fill */
   .explore-all-card {
     background: #f0fdf4 !important;
-    border: 1.5px solid #0a3318 !important;
+    border: 1.5px solid #1E5B34 !important;
   }
 
   .explore-all-card .categories-card-name {
-    color: #15803d !important;
+    color: #1E5B34 !important;
   }
 
   .explore-all-card .explore-all-icon,
   .explore-all-card .categories-card-arrow {
-    color: #15803d !important;
+    color: #1E5B34 !important;
   }
 
   .explore-all-card .categories-card-arrow {
@@ -251,7 +251,7 @@
 
   .categories-drawer-card.is-active {
     background: #f0fdf4 !important;
-    border-color: #0a3318 !important;
+    border-color: #1E5B34 !important;
     box-shadow: 0 2px 8px rgba(10, 51, 24, 0.15) !important;
   }
 
@@ -291,7 +291,7 @@
   }
 
   .categories-drawer-card.is-active .categories-card-name {
-    color: #15803d !important;
+    color: #1E5B34 !important;
     font-weight: 700 !important;
   }
 
@@ -301,6 +301,6 @@
   }
 
   .categories-drawer-card.is-active .categories-card-arrow {
-    color: #0a3318 !important;
+    color: #1E5B34 !important;
   }
 }

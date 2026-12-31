@@ -750,12 +750,12 @@ export default function Profile() {
     return (
       <div className="profile-page-wrapper" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 16px' }}>
         <div style={{ textAlign: 'center', padding: '40px 24px', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', maxWidth: '420px', width: '100%' }}>
-          <User size={48} color="#0a3318" style={{ margin: '0 auto 16px' }} />
+          <User size={48} color="#1E5B34" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#111827' }}>Please Sign In</h2>
           <p style={{ color: '#6b7280', fontSize: '0.95rem', marginBottom: '24px' }}>Sign in to view your profile settings, order history, saved addresses, and wishlist items.</p>
           <button
             onClick={openLoginModal}
-            style={{ width: '100%', padding: '12px 20px', background: 'linear-gradient(135deg, #0a3318, #0a3318)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
+            style={{ width: '100%', padding: '12px 20px', background: 'linear-gradient(135deg, #1E5B34, #1E5B34)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
           >
             Sign In / Register
           </button>
@@ -958,7 +958,7 @@ export default function Profile() {
                             <button 
                               type="button" 
                               className="btn-change-mobile"
-                              style={{ background: 'transparent', border: 'none', color: '#0a3318', fontWeight: '600', cursor: 'pointer' }}
+                              style={{ background: 'transparent', border: 'none', color: '#1E5B34', fontWeight: '600', cursor: 'pointer' }}
                               onClick={() => { setMobileChangeMode('input'); setNewMobile(''); }}
                             >
                               Change Phone Number
@@ -1234,7 +1234,7 @@ export default function Profile() {
               >
                 {/* Decorative leaves (top-left) */}
                 <svg className="cancel-order-leaves" viewBox="0 0 90 90" aria-hidden="true">
-                  <path d="M6 70 C 6 40, 28 18, 62 14 C 62 44, 40 66, 6 70 Z" fill="#2f7d4f" />
+                  <path d="M6 70 C 6 40, 28 18, 62 14 C 62 44, 40 66, 6 70 Z" fill="#1E5B34" />
                   <path d="M6 70 C 22 52, 38 38, 62 14" stroke="#e8f3e4" strokeWidth="2" fill="none" />
                   <path d="M2 40 C 2 22, 14 10, 34 6 C 34 24, 22 36, 2 40 Z" fill="#6aa86b" />
                 </svg>
@@ -1257,7 +1257,7 @@ export default function Profile() {
                     <path d="M142 44 L80 66 L80 100 L142 78 Z" fill="#c8955a" />
                     <path d="M18 44 L48 33 L110 55 L80 66 Z" fill="#f0cf9e" />
                     <circle cx="111" cy="78" r="15" fill="#fbf6ea" />
-                    <path d="M104 84 C 104 72, 112 66, 122 66 C 122 77, 115 84, 104 84 Z" fill="#2f7d4f" />
+                    <path d="M104 84 C 104 72, 112 66, 122 66 C 122 77, 115 84, 104 84 Z" fill="#1E5B34" />
                     <path d="M104 84 C 110 78, 114 74, 122 66" stroke="#fbf6ea" strokeWidth="1.4" fill="none" />
                     <path d="M132 20 l6 -8 M142 26 l8 -4 M136 12 l2 -8" stroke="#e0a030" strokeWidth="2.4" strokeLinecap="round" />
                   </svg>
@@ -1511,7 +1511,7 @@ export default function Profile() {
                     <button
                       type="button"
                       onClick={() => navigate('/cart')}
-                      style={{ background: 'transparent', border: '1px solid #0a3318', color: '#0a3318', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}
+                      style={{ background: 'transparent', border: '1px solid #1E5B34', color: '#1E5B34', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}
                     >
                       View Cart
                     </button>

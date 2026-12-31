@@ -44,7 +44,7 @@
 
 /* Back online (emerald) */
 .network-status-capsule.online {
-  background: linear-gradient(135deg, #0a3318 0%, #047857 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .network-status-capsule.online .network-icon-wrap { background: rgba(255, 255, 255, 0.2); }

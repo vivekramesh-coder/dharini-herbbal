@@ -248,13 +248,13 @@ export default function OrderTracking() {
                       <p>Qty: {item.quantity}</p>
                       {step === 3 && (!item.status || String(item.status).toLowerCase() === 'delivered') && item.product_id && (
                         item.has_reviewed || item.is_reviewed ? (
-                          <span style={{ fontSize: '0.8rem', color: '#0a3318', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.8rem', color: '#1E5B34', fontWeight: 600 }}>
                             ✓ Reviewed
                           </span>
                         ) : (
                           <Link
                             to={`/product/${item.product_id}?writeReview=true&orderItemId=${encodeURIComponent(item.order_item_id || item.id || '')}`}
-                            style={{ fontSize: '0.82rem', color: '#15803d', fontWeight: 700 }}
+                            style={{ fontSize: '0.82rem', color: '#1E5B34', fontWeight: 700 }}
                           >
                             ★ Write Review
                           </Link>
@@ -299,7 +299,7 @@ export default function OrderTracking() {
 
               {isSubmitted ? (
                 <div className="feedback-success-card">
-                  <CheckCircle size={56} color="#0a3318" />
+                  <CheckCircle size={56} color="#1E5B34" />
                   <h3>Thank You!</h3>
                   <p>Your feedback has been submitted successfully.</p>
                   <button className="btn-submit-feedback mt-4" onClick={() => setShowFeedbackModal(false)}>Close</button>

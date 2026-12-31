@@ -333,7 +333,7 @@ export const ProductCard = memo(({ product, index = 0 }) => {
             {isShared ? (
               <Check size={15} color="#ffffff" strokeWidth={2.5} aria-hidden="true" />
             ) : (
-              <Share2 size={15} color="#15803d" strokeWidth={2.2} aria-hidden="true" />
+              <Share2 size={15} color="#1E5B34" strokeWidth={2.2} aria-hidden="true" />
             )}
           </button>
 

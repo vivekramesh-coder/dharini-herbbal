@@ -40,7 +40,7 @@
 }
 
 .text-primary {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .mt-4 {
@@ -81,7 +81,7 @@
 }
 
 .back-link:hover {
-  color: #0a3318;
+  color: #1E5B34;
   transform: translateX(-4px);
 }
 
@@ -105,7 +105,7 @@
 }
 
 .order-total-badge {
-  background: #0a3318;
+  background: #1E5B34;
   color: white;
   padding: 6px 16px;
   border-radius: 100px;
@@ -156,7 +156,7 @@
 }
 
 .status-step.active .step-icon {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   box-shadow: 0 12px 24px rgba(10, 51, 24, 0.3);
   transform: scale(1.1);
@@ -191,7 +191,7 @@
   left: 0;
   height: 100%;
   width: 0%;
-  background: #0a3318;
+  background: #1E5B34;
   transition: width 0.5s ease;
 }
 
@@ -318,7 +318,7 @@
 }
 
 .shipping-icon {
-  color: #0a3318;
+  color: #1E5B34;
   flex-shrink: 0;
 }
 
@@ -387,7 +387,7 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   box-shadow: 0 8px 16px rgba(10, 51, 24, 0.2);
 }
 
@@ -542,13 +542,13 @@
 
 .feedback-form-group textarea:focus {
   outline: none;
-  border-color: #0a3318;
+  border-color: #1E5B34;
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.1);
 }
 
 .btn-submit-feedback {
-  background: #0a3318;
+  background: #1E5B34;
   color: white;
   border: none;
   border-radius: 50px;
@@ -561,7 +561,7 @@
 }
 
 .btn-submit-feedback:hover:not(:disabled) {
-  background: #15803d;
+  background: #1E5B34;
   box-shadow: 0 6px 20px rgba(10, 51, 24, 0.3);
   transform: translateY(-2px);
 }

@@ -224,7 +224,7 @@
   border-radius: 50% !important;
   background: #F0FDF4 !important;
   border: 1.5px solid rgba(10, 51, 24, 0.35) !important;
-  color: #15803d !important;
+  color: #1E5B34 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -237,13 +237,13 @@
 .uc-card.redesigned-product-card .uc-share-btn:hover {
   transform: scale(1.12) !important;
   background: #DCFCE7 !important;
-  border-color: #0a3318 !important;
+  border-color: #1E5B34 !important;
   box-shadow: 0 4px 12px rgba(10, 51, 24, 0.28) !important;
 }
 
 .uc-card.redesigned-product-card .uc-share-btn.is-shared {
-  background: #0a3318 !important;
-  border-color: #0a3318 !important;
+  background: #1E5B34 !important;
+  border-color: #1E5B34 !important;
   color: #ffffff !important;
 }
 
@@ -274,7 +274,7 @@
 
 .uc-card.redesigned-product-card .uc-category-tag {
   background: transparent !important;
-  color: #0a3318 !important;
+  color: #1E5B34 !important;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   padding: 0 !important;
@@ -289,7 +289,7 @@
 }
 
 .uc-card.redesigned-product-card .uc-category-leaf-icon {
-  color: #0a3318 !important;
+  color: #1E5B34 !important;
 }
 
 .uc-card.redesigned-product-card .uc-rating-row {
@@ -404,7 +404,7 @@
   align-items: center !important;
   gap: 5px !important;
   background: #E8F5E9 !important;
-  color: #166534 !important;
+  color: #1E5B34 !important;
   border: 1px solid rgba(10, 51, 24, 0.3) !important;
   border-radius: 6px !important;
   padding: 2.5px 8px !important;
@@ -419,7 +419,7 @@
   width: 5px !important;
   height: 5px !important;
   border-radius: 50% !important;
-  background: #0a3318 !important;
+  background: #1E5B34 !important;
 }
 
 /* Strike-through MRP */
@@ -499,7 +499,7 @@
 }
 
 .uc-card.redesigned-product-card .uc-add-pill-btn.is-added {
-  background: #0a3318 !important;
+  background: #1E5B34 !important;
   color: #ffffff !important;
   transform: scale(0.97) !important;
   box-shadow: 0 2px 8px rgba(10, 51, 24, 0.3) !important;
@@ -697,7 +697,7 @@
   /* Clean herbal pack badge on mobile (e.g. 100 g / 50 g / 125 ml) */
   .uc-card.redesigned-product-card .uc-pack-badge {
     background: #E8F5E9 !important;
-    color: #166534 !important;
+    color: #1E5B34 !important;
     border: 1px solid rgba(10, 51, 24, 0.3) !important;
     border-radius: 6px !important;
     font-size: 0.70rem !important;
@@ -713,7 +713,7 @@
     width: 5px !important;
     height: 5px !important;
     border-radius: 50% !important;
-    background: #0a3318 !important;
+    background: #1E5B34 !important;
   }
 
   .uc-card.redesigned-product-card .uc-original-mrp {
@@ -1291,17 +1291,17 @@ body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-action-pill:act
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn {
   background: #F0FDF4 !important;
   border: 1px solid rgba(10, 51, 24, 0.28) !important;
-  color: #15803d !important;
+  color: #1E5B34 !important;
 }
 
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn:hover {
   background: #DCFCE7 !important;
-  border-color: #0a3318 !important;
+  border-color: #1E5B34 !important;
 }
 
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn.is-shared {
-  background: #0a3318 !important;
-  border-color: #0a3318 !important;
+  background: #1E5B34 !important;
+  border-color: #1E5B34 !important;
   color: #ffffff !important;
 }
 

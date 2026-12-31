@@ -100,12 +100,12 @@
 }
 
 .footer-inline-links a:hover {
-  color: #34d399; /* Bright Emerald */
+  color: #ffffff; /* Bright Emerald */
   text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
 }
 
 .footer-inline-links .separator {
-  color: #047857;
+  color: #1E5B34;
   font-size: 1.2rem;
 }
 
@@ -175,8 +175,8 @@
 
 .social-icon-link:hover {
   color: #022c22;
-  background: #34d399;
-  border-color: #34d399;
+  background: #1E5B34;
+  border-color: #1E5B34;
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(52, 211, 153, 0.3);
 }

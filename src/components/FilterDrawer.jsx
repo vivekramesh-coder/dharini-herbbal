@@ -125,7 +125,7 @@ export default function FilterDrawer({ isOpen, onClose, selectedFilters, setSele
                 >
                   <span>
                     {category.label} 
-                    {selectedCount > 0 && <span style={{ color: '#0a3318', marginLeft: '6px', fontWeight: 700 }}>({selectedCount})</span>}
+                    {selectedCount > 0 && <span style={{ color: '#1E5B34', marginLeft: '6px', fontWeight: 700 }}>({selectedCount})</span>}
                   </span>
                   <ChevronDown size={20} className="filter-chevron" />
                 </button>

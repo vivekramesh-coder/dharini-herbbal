@@ -217,7 +217,7 @@ export default function CategoriesDrawer({ isOpen, onClose }) {
                         height="54"
                       />
                     ) : (
-                      <Layers size={22} color="#15803d" />
+                      <Layers size={22} color="#1E5B34" />
                     )}
                   </div>
                   <div className="categories-card-info">

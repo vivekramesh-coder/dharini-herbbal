@@ -1,6 +1,6 @@
 import { API_BASE_URL } from '../services/api.js';
 
-const AVATAR_COLORS = ['#3b82f6', '#8b5cf6', '#0a3318', '#f59e0b', '#ef4444', '#14b8a6', '#ec4899'];
+const AVATAR_COLORS = ['#3b82f6', '#8b5cf6', '#1E5B34', '#f59e0b', '#ef4444', '#14b8a6', '#ec4899'];
 
 function getAuthHeaders() {
   const headers = {

@@ -42,7 +42,7 @@ let det = fs.readFileSync('src/pages/ProductDetails.jsx', 'utf8');
 const nalanguInjection = `
             if (n === 'nalangu powder jar') {
                 const hardcodedReviews = [
-                    { id: 'np1', name: 'Madhan', date: '9/24/2025', rating: 5.0, text: 'I’ve been using Nalangu Maavu regularly, and I can really see the difference in my skin. It feels much softer and smoother now. The natural coarse texture works as a gentle exfoliator, removing dead skin without any irritation. Over time, my skin has started to look fresher and has a natural glow. I love that it’s completely natural and chemical-free, making it safe for daily use. Definitely a great alternative to store-bought soaps and face washes!', initial: 'M', color: '#0a3318' },
+                    { id: 'np1', name: 'Madhan', date: '9/24/2025', rating: 5.0, text: 'I’ve been using Nalangu Maavu regularly, and I can really see the difference in my skin. It feels much softer and smoother now. The natural coarse texture works as a gentle exfoliator, removing dead skin without any irritation. Over time, my skin has started to look fresher and has a natural glow. I love that it’s completely natural and chemical-free, making it safe for daily use. Definitely a great alternative to store-bought soaps and face washes!', initial: 'M', color: '#1E5B34' },
                     { id: 'np2', name: 'Sujatha', date: '7/22/2026', rating: 4.0, text: 'This product is great for regular use. Makes skin softer.', initial: 'S', color: '#f59e0b' }
                 ];
                 setReviews(hardcodedReviews);

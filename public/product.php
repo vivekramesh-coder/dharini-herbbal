@@ -127,7 +127,7 @@ if ($product) {
     <?php if ($image): ?>
       <img src="<?php echo htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?>" style="max-width: 320px; border-radius: 12px; margin-top: 16px;" />
     <?php endif; ?>
-    <p style="margin-top: 24px;"><a href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>" style="color: #0a3318; font-weight: 700;">Click here to view on Dharani Herbals</a></p>
+    <p style="margin-top: 24px;"><a href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>" style="color: #1E5B34; font-weight: 700;">Click here to view on Dharani Herbals</a></p>
   </div>
 </body>
 </html>

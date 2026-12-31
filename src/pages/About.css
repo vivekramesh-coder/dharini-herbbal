@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: #0a3318;
+  background-color: #1E5B34;
   color: white;
   overflow: hidden;
   padding: 116px 0 36px;
@@ -137,7 +137,7 @@
 }
 
 .info-icon-circle.green {
-  background: linear-gradient(135deg, #4ade80, #0a3318);
+  background: linear-gradient(135deg, #1E5B34, #1E5B34);
   box-shadow: 0 10px 25px rgba(10, 51, 24, 0.4);
 }
 
@@ -571,7 +571,7 @@
 }
 
 .about-cta-btn-solid {
-  background: linear-gradient(135deg, #0a3318, #0a3318);
+  background: linear-gradient(135deg, #1E5B34, #1E5B34);
   color: white;
   border: none;
   padding: 16px 40px;
@@ -590,8 +590,8 @@
 
 .about-cta-btn-outline {
   background: rgba(255, 255, 255, 0.5);
-  color: #0a3318;
-  border: 2px solid #0a3318;
+  color: #ffffff;
+  border: 2px solid #1E5B34;
   padding: 14px 40px;
   border-radius: 12px;
   font-size: 1.1rem;

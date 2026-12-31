@@ -33,7 +33,7 @@ export default function PreFooter() {
           
           <div className={`pf-feature-item pf-hover-green ${isVisible ? 'pf-animate-up-1' : 'opacity-0'}`}>
             <div className="pf-icon-circle">
-              <Leaf size={24} color="#0a3318" className="pf-icon-inner" />
+              <Leaf size={24} color="#1E5B34" className="pf-icon-inner" />
             </div>
             <h4 className="pf-feature-title">100% Natural</h4>
             <p className="pf-feature-desc">Pure herbal products</p>

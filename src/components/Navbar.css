@@ -10,7 +10,7 @@
 :root {
   --nav-height: 84px;
   --nav-height-scrolled: 70px;
-  --primary-color: #0a3318; /* Modern Emerald Green */
+  --primary-color: #1E5B34; /* Modern Emerald Green */
   --text-dark: #0f172a;
   --text-muted: #64748b;
   --bg-glass: rgba(255, 255, 255, 0.94);
@@ -138,7 +138,7 @@
   font-weight: 700;
   vertical-align: super;
   margin-left: 2px;
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 /* Shrink brand on scroll */
@@ -247,12 +247,12 @@
 }
 
 .desktop-search-bar:focus-within {
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08), inset 0 0 0 1.5px #0a3318;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08), inset 0 0 0 1.5px #1E5B34;
   transform: translateY(-1px);
 }
 
 .desktop-search-bar .search-icon {
-  color: #0a3318;
+  color: #1E5B34;
   margin-right: 10px;
 }
 
@@ -326,7 +326,7 @@
 }
 .suggestion-price {
   font-size: 0.85rem;
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 700;
 }
 .search-suggestion-item.empty {
@@ -339,17 +339,17 @@
 /* Keyboard-navigation active highlight */
 .search-suggestion-active {
   background: #f0fdf4 !important;
-  border-left: 3px solid #0a3318;
+  border-left: 3px solid #1E5B34;
 }
 
 .search-suggestion-active .suggestion-name {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .suggestion-kbd-hint {
   margin-left: auto;
   font-size: 0.75rem;
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 700;
   background: #d1fae5;
   border-radius: 6px;
@@ -379,7 +379,7 @@
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #0a3318;
+  color: #1E5B34;
   padding: 2px 6px;
   border-radius: 6px;
   font-family: inherit;
@@ -387,7 +387,7 @@
 }
 .recent-searches-clear:hover {
   background: #f0fdf4;
-  color: #0a3318;
+  color: #1E5B34;
 }
 .recent-search-item {
   width: 100%;
@@ -604,7 +604,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #fff;
   font-size: 0.9rem;
   font-weight: 800;
@@ -654,7 +654,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #fff;
   font-size: 1.1rem;
   font-weight: 800;
@@ -675,7 +675,7 @@
 
 .nav-account-sub {
   font-size: 0.75rem;
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 600;
   margin: 2px 0 0;
 }
@@ -705,7 +705,7 @@
 
 .nav-account-item:hover {
   background: #f8fafc;
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .nav-account-item svg {
@@ -715,7 +715,7 @@
 }
 
 .nav-account-item:hover svg {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .nav-account-logout {
@@ -737,7 +737,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 800;
@@ -1028,13 +1028,13 @@
 }
 
 .btn-mobile-login-cta {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(10, 51, 24, 0.28);
 }
 
 .btn-mobile-login-cta:hover {
-  background: linear-gradient(135deg, #0a3318 0%, #047857 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   box-shadow: 0 6px 18px rgba(10, 51, 24, 0.35);
 }
 
@@ -1225,11 +1225,11 @@
   }
   
   .mobile-search-bar:focus-within {
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08), inset 0 0 0 1.5px #0a3318;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08), inset 0 0 0 1.5px #1E5B34;
   }
 
   .mobile-search-bar .search-icon {
-    color: #0a3318;
+    color: #1E5B34;
     margin-right: 12px;
   }
 
@@ -1481,7 +1481,7 @@
   bottom: 3px;
   left: 3px;
   width: calc(50% - 3px);
-  background: linear-gradient(135deg, var(--primary-color, #0a3318), #0a3318);
+  background: linear-gradient(135deg, var(--primary-color, #1E5B34), #1E5B34);
   border-radius: 100px;
   z-index: 1;
   transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
@@ -1648,7 +1648,7 @@
 
   .mobile-scroll-input-wrap:focus-within {
     background: #FFFFFF !important;
-    border-color: #15803d !important;
+    border-color: #1E5B34 !important;
     box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15) !important;
   }
 
@@ -1815,7 +1815,7 @@
     height: 44px !important;
     align-items: center !important;
     justify-content: center !important;
-    background: #15803d !important;
+    background: #1E5B34 !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 50% !important;
@@ -1875,12 +1875,12 @@
   }
 
   .navbar-ultra.is-mobile-default .mobile-search-row .mobile-search-bar:focus-within {
-    border-color: #15803d !important;
+    border-color: #1E5B34 !important;
     box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15) !important;
   }
 
   .navbar-ultra.is-mobile-default .mobile-search-row .mobile-search-bar .search-icon {
-    color: #15803d !important;
+    color: #1E5B34 !important;
     margin-right: 10px !important;
     flex-shrink: 0 !important;
   }

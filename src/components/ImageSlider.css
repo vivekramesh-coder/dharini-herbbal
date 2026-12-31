@@ -458,7 +458,7 @@
 
 .slider-arrow:hover {
   background: white;
-  color: #0a3318; /* Primary Green */
+  color: #1E5B34; /* Primary Green */
   transform: translateY(-50%) scale(1.1);
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }

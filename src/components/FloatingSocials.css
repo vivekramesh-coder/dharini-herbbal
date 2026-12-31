@@ -87,7 +87,7 @@
 }
 
 .floating-action-item:focus-visible {
-  outline: 2px solid #0a3318;
+  outline: 2px solid #1E5B34;
   outline-offset: 4px;
   border-radius: 999px;
 }
@@ -109,7 +109,7 @@
 
 .floating-action-item:hover .floating-action-label {
   background: #f8fafc;
-  color: #047857;
+  color: #1E5B34;
 }
 
 /* Circular Action Icon */
@@ -152,7 +152,7 @@
   min-height: 52px;
   border-radius: 50%;
   border: none !important;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%) !important;
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%) !important;
   color: #ffffff !important;
   display: flex;
   align-items: center;
@@ -173,7 +173,7 @@
 }
 
 .floating-launcher-trigger:focus-visible {
-  outline: 3px solid #047857;
+  outline: 3px solid #1E5B34;
   outline-offset: 3px;
 }
 
@@ -271,7 +271,7 @@
     min-width: 48px !important;
     min-height: 48px !important;
     border-radius: 50% !important;
-    background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%) !important;
+    background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;

@@ -285,7 +285,7 @@ export default function SliderPopup() {
         particleCount: 28,
         spread: 65,
         origin: { y: 0.52, x: 0.5 },
-        colors: ['#ffd700', '#0a3318', '#ff9500', '#0a3318'],
+        colors: ['#ffd700', '#1E5B34', '#ff9500', '#1E5B34'],
         shapes: ['circle'],
         scalar: 0.7,
         startVelocity: 30,

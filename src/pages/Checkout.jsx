@@ -1194,7 +1194,7 @@ const stateSuggestions = getStateSuggestions(
     return (
       <div className="checkout-page-wrapper" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', padding: '40px 20px' }}>
         <div style={{ maxWidth: '420px', width: '100%', background: '#fff', borderRadius: '16px', padding: '36px 24px', boxShadow: '0 8px 30px rgba(0,0,0,0.08)', border: '1px solid #e5e7eb' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#0a3318' }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#1E5B34' }}>
             <UserCircle size={32} />
           </div>
           <h2 style={{ fontSize: '1.3rem', fontWeight: '700', color: '#1f2937', marginBottom: '8px' }}>Login to Complete Checkout</h2>
@@ -1204,7 +1204,7 @@ const stateSuggestions = getStateSuggestions(
           <button
             type="button"
             onClick={openLoginModal}
-            style={{ width: '100%', padding: '13px 20px', background: 'linear-gradient(135deg, #0a3318, #15803d)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 51, 24, 0.3)' }}
+            style={{ width: '100%', padding: '13px 20px', background: 'linear-gradient(135deg, #1E5B34, #1E5B34)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 51, 24, 0.3)' }}
           >
             Login with Mobile Number
           </button>
@@ -1228,7 +1228,7 @@ const stateSuggestions = getStateSuggestions(
         <div style={{ maxWidth: '420px', width: '100%', background: '#fff', borderRadius: '16px', padding: '36px 24px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)', border: '1px solid #e5e7eb' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1f2937', marginBottom: '8px' }}>Your cart is empty</h2>
           <p style={{ fontSize: '0.92rem', color: '#6b7280', marginBottom: '24px' }}>Add your favorite herbal essentials to continue to checkout.</p>
-          <button type="button" onClick={() => navigate('/shop')} style={{ width: '100%', padding: '13px 20px', background: '#0a3318', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer' }}>
+          <button type="button" onClick={() => navigate('/shop')} style={{ width: '100%', padding: '13px 20px', background: '#1E5B34', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer' }}>
             Start Shopping
           </button>
         </div>
@@ -1395,7 +1395,7 @@ const stateSuggestions = getStateSuggestions(
                                 </svg>
                                 <div className="map-watermark-pin">
                                   <svg width="22" height="26" viewBox="0 0 24 28" fill="none">
-                                    <path d="M12 0C5.37 0 0 5.37 0 12C0 19.5 10.5 27.2 11 27.6C11.3 27.8 11.6 28 12 28C12.4 28 12.7 27.8 13 27.6C13.5 27.2 24 19.5 24 12C24 5.37 18.63 0 12 0Z" fill="#0d7f46" />
+                                    <path d="M12 0C5.37 0 0 5.37 0 12C0 19.5 10.5 27.2 11 27.6C11.3 27.8 11.6 28 12 28C12.4 28 12.7 27.8 13 27.6C13.5 27.2 24 19.5 24 12C24 5.37 18.63 0 12 0Z" fill="#1E5B34" />
                                     <circle cx="12" cy="11" r="4" fill="#ffffff" />
                                   </svg>
                                 </div>
@@ -1407,7 +1407,7 @@ const stateSuggestions = getStateSuggestions(
                                   <div className="address-pin-circle">
                                     {/* Exact Solid Green Teardrop Pin with White Dot */}
                                     <svg width="20" height="24" viewBox="0 0 24 28" fill="none" className="exact-teardrop-pin">
-                                      <path d="M12 0C5.37 0 0 5.37 0 12C0 19.5 10.5 27.2 11 27.6C11.3 27.8 11.6 28 12 28C12.4 28 12.7 27.8 13 27.6C13.5 27.2 24 19.5 24 12C24 5.37 18.63 0 12 0Z" fill="#0d7f46" />
+                                      <path d="M12 0C5.37 0 0 5.37 0 12C0 19.5 10.5 27.2 11 27.6C11.3 27.8 11.6 28 12 28C12.4 28 12.7 27.8 13 27.6C13.5 27.2 24 19.5 24 12C24 5.37 18.63 0 12 0Z" fill="#1E5B34" />
                                       <circle cx="12" cy="11" r="4.2" fill="#ffffff" />
                                     </svg>
                                   </div>
@@ -1435,14 +1435,14 @@ const stateSuggestions = getStateSuggestions(
                             <div className="shipping-delivery-box-exact">
                               <div className="delivery-icon-circle">
                                 {/* Exact Delivery Truck with Clock Icon */}
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d7f46" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E5B34" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                   <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
                                   <path d="M15 18H9" />
                                   <path d="M19 18h2a1 1 0 0 0 1-1v-5l-3-4h-5v10Z" />
                                   <circle cx="7" cy="18" r="2" />
                                   <circle cx="17" cy="18" r="2" />
-                                  <circle cx="8" cy="10" r="3.2" stroke="#0d7f46" strokeWidth="1.5" fill="#e6f4ea" />
-                                  <polyline points="8,8.5 8,10 9.2,10" stroke="#0d7f46" strokeWidth="1.5" />
+                                  <circle cx="8" cy="10" r="3.2" stroke="#1E5B34" strokeWidth="1.5" fill="#e6f4ea" />
+                                  <polyline points="8,8.5 8,10 9.2,10" stroke="#1E5B34" strokeWidth="1.5" />
                                 </svg>
                               </div>
                               <div className="delivery-text-wrap">
@@ -1722,8 +1722,8 @@ const stateSuggestions = getStateSuggestions(
               {activeStep === 3 && (
                 <div className="step-card-body fade-in-up" style={{ marginTop: '20px' }}>
                   <div className="payment-options">
-                    <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #0a3318', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
-                      <input type="radio" name="paymentMethod" value="payglocal" checked={true} readOnly style={{ accentColor: '#0a3318', width: '20px', height: '20px' }} />
+                    <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #1E5B34', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
+                      <input type="radio" name="paymentMethod" value="payglocal" checked={true} readOnly style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }} />
                       <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>PayGlocal (Credit/Debit/International)</span>
                     </label>
                   </div>
@@ -1762,7 +1762,7 @@ const stateSuggestions = getStateSuggestions(
                         )}
                       </h4>
                       {item.isBundle && (
-                        <span style={{ background: '#ecfdf5', color: '#0a3318', border: '1px solid #a7f3d0', fontSize: '0.65rem', fontWeight: '700', padding: '1px 6px', borderRadius: '999px' }}>
+                        <span style={{ background: '#ecfdf5', color: '#1E5B34', border: '1px solid #a7f3d0', fontSize: '0.65rem', fontWeight: '700', padding: '1px 6px', borderRadius: '999px' }}>
                           COMBO
                         </span>
                       )}
@@ -1787,7 +1787,7 @@ const stateSuggestions = getStateSuggestions(
 
               <div className="total-row grand-total" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: '16px', marginTop: '8px' }}>
                 <span>Total</span>
-                <span style={{ fontSize: "1.8rem", color: "#0a3318" }}>{formatCurrency(grandTotal !== null ? grandTotal : (cartTotal + (shippingCost || 0)), { showDecimals: true })}</span>
+                <span style={{ fontSize: "1.8rem", color: "#1E5B34" }}>{formatCurrency(grandTotal !== null ? grandTotal : (cartTotal + (shippingCost || 0)), { showDecimals: true })}</span>
               </div>
             </div>
 
@@ -1826,10 +1826,10 @@ const stateSuggestions = getStateSuggestions(
           <div className="delete-modal fade-in-up" style={{ textAlign: 'center', padding: '40px 20px', borderRadius: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
               <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CheckCircle size={36} color="#0a3318" />
+                <CheckCircle size={36} color="#1E5B34" />
               </div>
             </div>
-            <h3 style={{ color: '#0a3318', fontSize: '24px', marginBottom: '12px', fontWeight: 'bold' }}>Order Successfully Placed!</h3>
+            <h3 style={{ color: '#1E5B34', fontSize: '24px', marginBottom: '12px', fontWeight: 'bold' }}>Order Successfully Placed!</h3>
             <p style={{ color: '#6B7280', fontSize: '16px', marginBottom: '10px' }}>Your order has been confirmed.</p>
             <p style={{ color: '#9CA3AF', fontSize: '14px', marginBottom: '20px' }}>Redirecting to home page in a few seconds...</p>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -1838,7 +1838,7 @@ const stateSuggestions = getStateSuggestions(
                   refreshCart();
                   navigate('/');
                 }}
-                style={{ backgroundColor: '#0a3318', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '8px', fontSize: '16px', fontWeight: '600', cursor: 'pointer' }}
+                style={{ backgroundColor: '#1E5B34', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '8px', fontSize: '16px', fontWeight: '600', cursor: 'pointer' }}
               >
                 Go to Home
               </button>

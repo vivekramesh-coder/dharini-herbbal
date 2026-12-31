@@ -554,7 +554,7 @@ export default function Shop() {
             <span className="shop-filter-label" style={{ userSelect: 'none' }}>{t('filterBy')}</span>
             {Object.keys(selectedFilters).length > 0 && (
               <span style={{
-                backgroundColor: '#0a3318',
+                backgroundColor: '#1E5B34',
                 color: 'white',
                 borderRadius: '50%',
                 width: '20px',

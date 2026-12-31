@@ -50,7 +50,7 @@
 .saas-avatar {
   width: 96px;
   height: 96px;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -113,7 +113,7 @@
 }
 
 .saas-nav-item.active {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   box-shadow: 0 8px 20px rgba(10, 51, 24, 0.25);
 }
@@ -209,7 +209,7 @@
   width: 56px;
   height: 56px;
   background: rgba(10, 51, 24, 0.1);
-  color: #0a3318;
+  color: #1E5B34;
   border-radius: 16px;
   display: flex;
   justify-content: center;
@@ -252,8 +252,8 @@
 }
 .btn-change-mobile {
   background: transparent;
-  border: 1.5px solid #0a3318;
-  color: #0a3318;
+  border: 1.5px solid #1E5B34;
+  color: #1E5B34;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 14px;
@@ -263,7 +263,7 @@
   font-family: inherit;
 }
 .btn-change-mobile:hover {
-  background: #0a3318;
+  background: #1E5B34;
   color: #fff;
 }
 .profile-mobile-input-row,
@@ -288,7 +288,7 @@
   box-sizing: border-box;
 }
 .mobile-change-input:focus {
-  border-color: #0a3318;
+  border-color: #1E5B34;
   background: #fff;
 }
 .profile-mobile-actions {
@@ -323,7 +323,7 @@
 .profile-resend-otp {
   background: transparent;
   border: none;
-  color: #0a3318;
+  color: #1E5B34;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -339,7 +339,7 @@
 .profile-mobile-success {
   background: #f0fdf4;
   border: 1.5px solid #86efac;
-  color: #15803d;
+  color: #1E5B34;
   border-radius: 12px;
   padding: 12px 18px;
   font-size: 0.9rem;
@@ -381,7 +381,7 @@
 }
 
 .btn-shop-now {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   border: none;
   padding: 14px 28px;
@@ -488,7 +488,7 @@
 
 .order-status.delivered {
   background: #f0fdf4;
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 .order-items-summary {
@@ -550,7 +550,7 @@
 }
 
 .btn-track-order {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   border: none;
   color: white;
   padding: 12px 24px;
@@ -644,7 +644,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: #ffffff;
   border: none;
   padding: 12px 24px;
@@ -672,7 +672,7 @@
 .btn-wishlist-row-cart {
   background: transparent;
   border: none;
-  color: #0a3318;
+  color: #1E5B34;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 4px 0;
@@ -682,7 +682,7 @@
 }
 
 .btn-wishlist-row-cart:hover {
-  color: #0a3318;
+  color: #1E5B34;
 }
 
 /* Row "Remove" button */
@@ -728,7 +728,7 @@
 
 /* Address Styling */
 .btn-add-address {
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   border: none;
   padding: 12px 24px;
@@ -890,7 +890,7 @@
 .address-form select:focus {
   outline: none;
   background-color: #ffffff;
-  border-color: #0a3318;
+  border-color: #1E5B34;
   box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.1);
 }
 
@@ -928,7 +928,7 @@
 
 .btn-save {
   padding: 14px 28px;
-  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   border: none;
   border-radius: 20px;
   font-weight: 700;
@@ -1177,9 +1177,9 @@
   }
 
   .saas-nav-item.active {
-    background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%) !important;
+    background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%) !important;
     color: #ffffff !important;
-    border: 1px solid #0a3318 !important;
+    border: 1px solid #1E5B34 !important;
     box-shadow: 0 4px 12px rgba(10, 51, 24, 0.35) !important;
     transform: translateY(-1px) !important;
   }
@@ -1340,7 +1340,7 @@
 
 .btn-review-order {
   background: #f0fdf4;
-  color: #0a3318;
+  color: #1E5B34;
   border: 1px solid #86efac;
   border-radius: 8px;
   padding: 8px 14px;
@@ -1354,9 +1354,9 @@
 }
 
 .btn-review-order:hover {
-  background: #0a3318;
+  background: #1E5B34;
   color: #ffffff;
-  border-color: #0a3318;
+  border-color: #1E5B34;
   transform: translateY(-1px);
 }
 
@@ -1440,7 +1440,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #2f7d4f;
+  color: #1E5B34;
   margin: 0 auto 8px;
   max-width: 260px;
 }
@@ -1521,8 +1521,8 @@
 }
 
 .cancel-order-keep {
-  background: #14694a;
-  border: 2px solid #14694a;
+  background: #1E5B34;
+  border: 2px solid #1E5B34;
   color: #ffffff;
 }
 
@@ -1530,11 +1530,11 @@
 
 .cancel-order-confirm {
   background: #ffffff;
-  border: 2px solid #14694a;
-  color: #14694a;
+  border: 2px solid #1E5B34;
+  color: #1E5B34;
 }
 
-.cancel-order-confirm:hover:not(:disabled) { background: #14694a; color: #ffffff; }
+.cancel-order-confirm:hover:not(:disabled) { background: #1E5B34; color: #ffffff; }
 
 .cancel-order-keep:disabled,
 .cancel-order-confirm:disabled,
@@ -1594,7 +1594,7 @@
   margin: 0 0 14px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #0b8457;
+  color: #1E5B34;
 }
 
 .cancel-fail-text {
@@ -1624,8 +1624,8 @@
 }
 
 .cancel-fail-retry {
-  background: #0b8457;
-  border: 1px solid #0b8457;
+  background: #1E5B34;
+  border: 1px solid #1E5B34;
   color: #ffffff;
 }
 

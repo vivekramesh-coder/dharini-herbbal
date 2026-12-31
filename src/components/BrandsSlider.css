@@ -27,7 +27,7 @@
 }
 
 .title-highlight {
-  background: linear-gradient(135deg, #066030 0%, #118f48 100%); /* Deep forest green matching logos */
+  background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%); /* Deep forest green matching logos */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -38,7 +38,7 @@
 .brands-divider {
   width: 80px;
   height: 5px;
-  background: #066030;
+  background: #1E5B34;
   margin-top: 15px;
   border-radius: 4px;
 }
@@ -71,7 +71,7 @@
 
 .brand-text-item:not(:last-child)::after {
   content: '•';
-  color: #0a3318;
+  color: #1E5B34;
   font-size: 0.9rem;
 }
 
