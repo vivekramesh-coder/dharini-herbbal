@@ -71,7 +71,7 @@
 
 .brand-text-item:not(:last-child)::after {
   content: '•';
-  color: #16a34a;
+  color: #0a3318;
   font-size: 0.9rem;
 }
 

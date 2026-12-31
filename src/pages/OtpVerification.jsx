@@ -179,7 +179,7 @@ export default function OtpVerification() {
                 <span style={{
                   fontSize: '14px',
                   fontWeight: '700',
-                  color: timerActive ? (timeLeft <= 30 ? '#ef4444' : '#22c55e') : '#ef4444',
+                  color: timerActive ? (timeLeft <= 30 ? '#ef4444' : '#0a3318') : '#ef4444',
                   background: timerActive ? (timeLeft <= 30 ? '#fef2f2' : '#f0fdf4') : '#fef2f2',
                   padding: '4px 10px',
                   borderRadius: '12px',
@@ -219,7 +219,7 @@ export default function OtpVerification() {
             </div>
 
             {error && <div style={{ color: '#ef4444', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>{error}</div>}
-            {successMsg && <div style={{ color: '#16a34a', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>{successMsg}</div>}
+            {successMsg && <div style={{ color: '#0a3318', marginTop: '10px', fontSize: '14px', textAlign: 'center', fontWeight: '500' }}>{successMsg}</div>}
 
             {!timerActive ? (
               <button

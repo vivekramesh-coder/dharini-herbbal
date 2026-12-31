@@ -134,7 +134,7 @@ export default async function handler(req, res) {
   <div style="text-align: center; padding: 24px;">
     <h2>${escapeHtml(ogTitle)}</h2>
     <p>${escapeHtml(description)}</p>
-    <p><a href="/product/${cleanId}" style="display: inline-block; padding: 12px 24px; background: #10b981; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">View Product</a></p>
+    <p><a href="/product/${cleanId}" style="display: inline-block; padding: 12px 24px; background: #0a3318; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">View Product</a></p>
   </div>
   <script>
     if (window.location.pathname !== '/product/${cleanId}') {

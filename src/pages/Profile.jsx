@@ -750,12 +750,12 @@ export default function Profile() {
     return (
       <div className="profile-page-wrapper" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 16px' }}>
         <div style={{ textAlign: 'center', padding: '40px 24px', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', maxWidth: '420px', width: '100%' }}>
-          <User size={48} color="#10b981" style={{ margin: '0 auto 16px' }} />
+          <User size={48} color="#0a3318" style={{ margin: '0 auto 16px' }} />
           <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#111827' }}>Please Sign In</h2>
           <p style={{ color: '#6b7280', fontSize: '0.95rem', marginBottom: '24px' }}>Sign in to view your profile settings, order history, saved addresses, and wishlist items.</p>
           <button
             onClick={openLoginModal}
-            style={{ width: '100%', padding: '12px 20px', background: 'linear-gradient(135deg, #10b981, #059669)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
+            style={{ width: '100%', padding: '12px 20px', background: 'linear-gradient(135deg, #0a3318, #0a3318)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 600, fontSize: '1rem', cursor: 'pointer' }}
           >
             Sign In / Register
           </button>
@@ -958,7 +958,7 @@ export default function Profile() {
                             <button 
                               type="button" 
                               className="btn-change-mobile"
-                              style={{ background: 'transparent', border: 'none', color: '#16a34a', fontWeight: '600', cursor: 'pointer' }}
+                              style={{ background: 'transparent', border: 'none', color: '#0a3318', fontWeight: '600', cursor: 'pointer' }}
                               onClick={() => { setMobileChangeMode('input'); setNewMobile(''); }}
                             >
                               Change Phone Number
@@ -1511,7 +1511,7 @@ export default function Profile() {
                     <button
                       type="button"
                       onClick={() => navigate('/cart')}
-                      style={{ background: 'transparent', border: '1px solid #10b981', color: '#10b981', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}
+                      style={{ background: 'transparent', border: '1px solid #0a3318', color: '#0a3318', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}
                     >
                       View Cart
                     </button>

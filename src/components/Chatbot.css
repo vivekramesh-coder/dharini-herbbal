@@ -6,7 +6,7 @@
 }
 
 .float-chatbot {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
   z-index: 10000;
   /* Will inherit 50% border-radius from .float-btn */
 }
@@ -63,7 +63,7 @@
   position: relative;
   z-index: 3;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #15803d 0%, #059669 100%);
+  background: linear-gradient(135deg, #15803d 0%, #0a3318 100%);
   color: #ffffff;
   padding: 14px 18px;
   display: flex;
@@ -190,10 +190,10 @@
 }
 
 .chat-bubble-wrapper.user .chat-bubble {
-  background: #10b981;
+  background: #0a3318;
   color: #ffffff;
   border-bottom-right-radius: 4px;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
+  box-shadow: 0 2px 8px rgba(10, 51, 24, 0.22);
 }
 
 .chatbot-input-area {
@@ -226,8 +226,8 @@
 }
 
 .chatbot-input-area input:focus {
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  border-color: #0a3318;
+  box-shadow: 0 0 0 3px rgba(10, 51, 24, 0.14);
 }
 
 .chatbot-input-area button {
@@ -235,7 +235,7 @@
   height: 42px;
   min-width: 42px;
   border-radius: 50%;
-  background: #10b981;
+  background: #0a3318;
   color: #ffffff;
   border: none;
   cursor: pointer;
@@ -247,7 +247,7 @@
 }
 
 .chatbot-input-area button:hover:not(:disabled) {
-  background: #059669;
+  background: #0a3318;
 }
 
 .chatbot-input-area button:disabled {
@@ -539,7 +539,7 @@
 
 .chat-product-price {
   font-weight: 700;
-  color: #16a34a;
+  color: #0a3318;
   font-size: 0.9rem;
 }
 
@@ -576,12 +576,12 @@
 }
 
 .chat-btn-add {
-  background: #10b981;
+  background: #0a3318;
   color: #ffffff;
 }
 
 .chat-btn-add:hover {
-  background: #059669;
+  background: #0a3318;
 }
 
 .chat-products-carousel {

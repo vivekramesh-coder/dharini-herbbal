@@ -35,8 +35,8 @@
   align-items: center;
   justify-content: center;
   color: white;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%);
+  box-shadow: 0 4px 12px rgba(10, 51, 24, 0.2);
   flex-shrink: 0;
 }
 
@@ -55,7 +55,7 @@
 
 .global-status-popup .popup-link {
   font-size: 0.75rem;
-  color: #10b981;
+  color: #0a3318;
   font-weight: 500;
 }
 

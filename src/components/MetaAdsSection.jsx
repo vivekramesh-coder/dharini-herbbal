@@ -42,7 +42,7 @@ export default function MetaAdsSection() {
             overflow: 'hidden',
             textDecoration: 'none',
             background: '#ffffff',
-            border: '1px solid rgba(34,197,94,0.2)',
+            border: '1px solid rgba(10, 51, 24,0.2)',
             boxShadow: '0 8px 24px rgba(15,23,42,0.06)'
           }}
         >

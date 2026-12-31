@@ -45,7 +45,7 @@ if (spinnerStart !== -1) {
     return (
       <div className="checkout-page-wrapper" style={{ alignItems: 'center', padding: '50px' }}>
         <h2>Your cart is empty</h2>
-        <button onClick={() => navigate('/')} style={{ marginTop: '20px', padding: '10px 20px', background: '#16A34A', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Go to Home</button>
+        <button onClick={() => navigate('/')} style={{ marginTop: '20px', padding: '10px 20px', background: '#0a3318', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Go to Home</button>
       </div>
     );
   }`;

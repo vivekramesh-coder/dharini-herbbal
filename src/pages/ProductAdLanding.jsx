@@ -680,9 +680,9 @@ export default function ProductAdLanding() {
 
               {/* Trust Micro-Bullets */}
               <div className="ad-micro-trust">
-                <span><Check size={14} color="#10b981" /> No forced login required</span>
-                <span><Check size={14} color="#10b981" /> Secure encrypted payment</span>
-                <span><Check size={14} color="#10b981" /> Genuine herbal formulation</span>
+                <span><Check size={14} color="#0a3318" /> No forced login required</span>
+                <span><Check size={14} color="#0a3318" /> Secure encrypted payment</span>
+                <span><Check size={14} color="#0a3318" /> Genuine herbal formulation</span>
               </div>
 
             </div>
@@ -807,7 +807,7 @@ export default function ProductAdLanding() {
                 {reviews.map((rev) => (
                   <div key={rev.id} className="ad-review-card">
                     <div className="ad-review-header">
-                      <div className="ad-avatar" style={{ backgroundColor: rev.color || '#10b981' }}>
+                      <div className="ad-avatar" style={{ backgroundColor: rev.color || '#0a3318' }}>
                         {rev.initial || rev.name.charAt(0)}
                       </div>
                       <div className="ad-reviewer-info">

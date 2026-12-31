@@ -446,7 +446,7 @@ export default function AdminBundleManager() {
                     title={b.isActive ? 'Deactivate Bundle' : 'Activate Bundle'}
                     onClick={() => handleToggleStatus(b.id)}
                   >
-                    {b.isActive ? <ToggleRight size={22} color="#059669" /> : <ToggleLeft size={22} color="#94a3b8" />}
+                    {b.isActive ? <ToggleRight size={22} color="#0a3318" /> : <ToggleLeft size={22} color="#94a3b8" />}
                   </button>
                   <button
                     type="button"
@@ -534,8 +534,8 @@ export default function AdminBundleManager() {
                 >
                   {copiedId === b.id ? (
                     <>
-                      <Check size={14} color="#059669" />
-                      <span style={{ color: '#059669' }}>Campaign Link Copied!</span>
+                      <Check size={14} color="#0a3318" />
+                      <span style={{ color: '#0a3318' }}>Campaign Link Copied!</span>
                     </>
                   ) : (
                     <>
@@ -884,7 +884,7 @@ export default function AdminBundleManager() {
               {modalTab === 'campaign' && (
                 <div className="abm-tab-pane">
                   <div className="abm-campaign-intro">
-                    <Share2 size={24} color="#059669" />
+                    <Share2 size={24} color="#0a3318" />
                     <div>
                       <strong>Prepare Bundle for Advertising Campaigns</strong>
                       <p>Generate tracked landing links ready to plug into Meta Ads (Instagram/Facebook), Google Ads, and WhatsApp broadcasts.</p>
@@ -995,7 +995,7 @@ export default function AdminBundleManager() {
                             className="abm-btn-mini-copy"
                             onClick={() => handleCopyModalUrl(previewUrl)}
                           >
-                            {modalCopied ? <Check size={14} color="#059669" /> : <Copy size={14} />}
+                            {modalCopied ? <Check size={14} color="#0a3318" /> : <Copy size={14} />}
                             <span>{modalCopied ? 'Copied!' : 'Copy Link'}</span>
                           </button>
                         </div>
@@ -1009,7 +1009,7 @@ export default function AdminBundleManager() {
                   {/* Meta Ads Integration & Architecture Notice */}
                   <div className="abm-meta-ads-guide">
                     <div className="abm-guide-header">
-                      <ShieldCheck size={20} color="#059669" />
+                      <ShieldCheck size={20} color="#0a3318" />
                       <h4>Meta Marketing API & Advertising Architecture</h4>
                     </div>
                     <div className="abm-guide-body">

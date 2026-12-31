@@ -67,8 +67,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(10, 51, 24, 0.2);
+  border: 1px solid rgba(10, 51, 24, 0.35);
   color: #a7f3d0;
   font-size: 0.85rem;
   font-weight: 600;
@@ -199,7 +199,7 @@
 
 .timeline-icon-box.dispatch {
   background: #ecfdf5;
-  color: #059669;
+  color: #0a3318;
 }
 
 .timeline-icon-box.delivery {
@@ -298,14 +298,14 @@
 .card-badge-num {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #059669;
+  color: #0a3318;
   background: #ecfdf5;
   padding: 4px 10px;
   border-radius: 8px;
 }
 
 .card-header-icon {
-  color: #059669;
+  color: #0a3318;
 }
 
 .policy-card-header h3 {
@@ -365,7 +365,7 @@
 
 .info-box em {
   font-size: 0.85rem;
-  color: #059669;
+  color: #0a3318;
   font-style: italic;
   display: block;
   margin-top: 6px;
@@ -389,7 +389,7 @@
 }
 
 .icon-check {
-  color: #10b981;
+  color: #0a3318;
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -405,7 +405,7 @@
 
 .callout-box.success {
   background-color: #ecfdf5;
-  border-left: 4px solid #10b981;
+  border-left: 4px solid #0a3318;
   color: #064e3b;
 }
 
@@ -476,7 +476,7 @@
 }
 
 .step-circle.highlight {
-  background: #059669;
+  background: #0a3318;
   color: #ffffff;
 }
 
@@ -669,7 +669,7 @@
   width: 48px;
   height: 48px;
   background: #ecfdf5;
-  color: #059669;
+  color: #0a3318;
   border-radius: 12px;
   display: flex;
   align-items: center;

@@ -73,7 +73,7 @@ export default function Admin() {
             <li className={activeTab === 'Bundles' ? 'active' : ''} onClick={() => setActiveTab('Bundles')}>
               <Sparkles size={20} />
               <span>Bundle Offers</span>
-              <span className="admin-badge" style={{ background: '#059669', color: '#ffffff' }}>Combo</span>
+              <span className="admin-badge" style={{ background: '#0a3318', color: '#ffffff' }}>Combo</span>
             </li>
             <li className={activeTab === 'Customers' ? 'active' : ''} onClick={() => setActiveTab('Customers')}>
               <Users size={20} />

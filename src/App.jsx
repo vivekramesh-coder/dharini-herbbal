@@ -94,7 +94,7 @@ class RouteErrorBoundary extends Component {
           <h2 style={{ color: '#ef4444' }}>Something went wrong</h2>
           <p style={{ color: '#64748b', margin: '12px 0' }}>{this.state.error?.message || 'Unknown error'}</p>
           <button onClick={() => { this.setState({ hasError: false, error: null }); window.location.reload(); }}
-            style={{ padding: '10px 24px', background: '#10b981', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
+            style={{ padding: '10px 24px', background: '#0a3318', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
             Reload Page
           </button>
         </div>
@@ -325,7 +325,7 @@ try {
         <div
           className="reveal bento-header"
           style={{
-            background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(34,197,94,0.1) 100%)',
+            background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(10, 51, 24,0.1) 100%)',
             borderColor: 'rgba(74,222,128,0.3)'
           }}
         >
@@ -393,7 +393,7 @@ try {
           <div
             className="reveal bento-header with-margin-top"
             style={{
-              background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(34,197,94,0.1) 100%)',
+              background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(10, 51, 24,0.1) 100%)',
               borderColor: 'rgba(74,222,128,0.3)'
             }}
           >
@@ -593,8 +593,8 @@ function AppContent() {
         <RouteErrorBoundary>
           <Suspense
             fallback={
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', gap: '14px', color: '#10b981' }}>
-                <div style={{ width: '36px', height: '36px', border: '3px solid rgba(16, 185, 129, 0.2)', borderTopColor: '#10b981', borderRadius: '50%', animation: 'routeSpin 0.8s linear infinite' }} />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', gap: '14px', color: '#0a3318' }}>
+                <div style={{ width: '36px', height: '36px', border: '3px solid rgba(10, 51, 24, 0.2)', borderTopColor: '#0a3318', borderRadius: '50%', animation: 'routeSpin 0.8s linear infinite' }} />
                 <style>{`@keyframes routeSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
               </div>
             }
@@ -673,7 +673,7 @@ function WishlistToastNotification() {
         navigate('/profile', { state: { activeTab: 'wishlist' } });
       }}
     >
-      <Heart size={20} fill={toastType === 'added' ? "#22c55e" : "transparent"} color={toastType === 'added' ? "#22c55e" : "#ef4444"} />
+      <Heart size={20} fill={toastType === 'added' ? "#0a3318" : "transparent"} color={toastType === 'added' ? "#0a3318" : "#ef4444"} />
       <span>
         {toastType === 'added' 
           ? (language === 'ta' ? 'விருப்பப்பட்டியலில் சேர்க்கப்பட்டது' : 'Added to Wishlist')

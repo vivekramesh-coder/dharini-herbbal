@@ -52,7 +52,7 @@ let det = fs.readFileSync('src/pages/ProductDetails.jsx', 'utf8');
 const kavuniInjection = `
             if (n === 'karuppu kavuni rice') {
                 const hardcodedReviews = [
-                    { id: 'kkr1', name: 'Geetha', date: '3/31/2026', rating: 5.0, text: 'As a student, I hardly get time to focus on proper nutrition. I tried Karuppu Kavuni rice to make up for essential vitamins and minerals, and it has been a wonderful choice.', initial: 'G', color: '#10b981' }
+                    { id: 'kkr1', name: 'Geetha', date: '3/31/2026', rating: 5.0, text: 'As a student, I hardly get time to focus on proper nutrition. I tried Karuppu Kavuni rice to make up for essential vitamins and minerals, and it has been a wonderful choice.', initial: 'G', color: '#0a3318' }
                 ];
                 setReviews(hardcodedReviews);
                 setReviewSummary({

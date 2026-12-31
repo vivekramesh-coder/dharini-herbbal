@@ -211,7 +211,7 @@ export default function ShoppableVideos() {
 
   return (
     <div className="shoppable-videos-container">
-      <div className="reveal bento-header" style={{ background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(34,197,94,0.1) 100%)', borderColor: 'rgba(74,222,128,0.3)' }}>
+      <div className="reveal bento-header" style={{ background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(10, 51, 24,0.1) 100%)', borderColor: 'rgba(74,222,128,0.3)' }}>
         {/* Decorative background blob */}
         <div className="bento-header-blob right"></div>
 

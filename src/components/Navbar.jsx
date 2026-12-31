@@ -496,7 +496,7 @@ export default function Navbar() {
                   particleCount: 80,
                   spread: 60,
                   origin: { y: 0.1, x: 0.9 }, // Top right corner where the icon is
-                  colors: ['#22c55e', '#fbbf24', '#f87171', '#a855f7', '#ffffff'],
+                  colors: ['#0a3318', '#fbbf24', '#f87171', '#a855f7', '#ffffff'],
                   zIndex: 100000
                 });
               }}
@@ -649,33 +649,31 @@ export default function Navbar() {
             </div>
             <span>{t('wishlist')}</span>
           </NavLink>
+
+          <div className={`lang-switcher-capsule mobile-lang-toggle ${language === 'ta' ? 'tamil' : ''}`}>
+            <button
+              type="button"
+              className={`lang-option ${language === 'ta' ? 'active' : ''}`}
+              onClick={() => { setLanguage('ta'); toggleMobileMenu(); }}
+              aria-label="Set language to Tamil"
+              aria-pressed={language === 'ta'}
+            >
+              தமிழ்
+            </button>
+            <button
+              type="button"
+              className={`lang-option ${language === 'en' ? 'active' : ''}`}
+              onClick={() => { setLanguage('en'); toggleMobileMenu(); }}
+              aria-label="Set language to English"
+              aria-pressed={language === 'en'}
+            >
+              ENG
+            </button>
+            <div className="lang-slider-pill"></div>
+          </div>
         </div>
         
         <div className="mobile-drawer-footer">
-          <div className="mobile-lang-container">
-            <p className="mobile-lang-label">Language / மொழி</p>
-            <div className={`lang-switcher-capsule ${language === 'ta' ? 'tamil' : ''}`}>
-              <button
-                type="button"
-                className={`lang-option ${language === 'ta' ? 'active' : ''}`}
-                onClick={() => { setLanguage('ta'); toggleMobileMenu(); }}
-                aria-label="Set language to Tamil"
-                aria-pressed={language === 'ta'}
-              >
-                தமிழ்
-              </button>
-              <button
-                type="button"
-                className={`lang-option ${language === 'en' ? 'active' : ''}`}
-                onClick={() => { setLanguage('en'); toggleMobileMenu(); }}
-                aria-label="Set language to English"
-                aria-pressed={language === 'en'}
-              >
-                English
-              </button>
-              <div className="lang-slider-pill"></div>
-            </div>
-          </div>
           <div className="mobile-auth-buttons">
             {user ? (
               <button 

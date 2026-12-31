@@ -50,9 +50,9 @@ export default function OrderSuccess() {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-          <CheckCircle size={64} color="#16A34A" />
+          <CheckCircle size={64} color="#0a3318" />
         </div>
-        <h2 style={{ color: '#16A34A', fontSize: '1.5rem', fontWeight: 700, marginBottom: '10px' }}>
+        <h2 style={{ color: '#0a3318', fontSize: '1.5rem', fontWeight: 700, marginBottom: '10px' }}>
           Your order is successful
         </h2>
         <p style={{ color: '#374151', fontSize: '1rem', marginBottom: '6px' }}>

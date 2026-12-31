@@ -56,7 +56,7 @@ let det = fs.readFileSync('src/pages/ProductDetails.jsx', 'utf8');
 const abcInjection = `
             if (n === 'abc malt (jar)') {
                 const hardcodedReviews = [
-                    { id: 'abc1', name: 'Sautanyha', date: '3/31/2026', rating: 5.0, text: 'Genuinely delighted with this health mix, the natural aroma is simply wonderful. It gives a sense of purity and nourishment in every sip, and it has become my absolute favorite.', initial: 'S', color: '#10b981' }
+                    { id: 'abc1', name: 'Sautanyha', date: '3/31/2026', rating: 5.0, text: 'Genuinely delighted with this health mix, the natural aroma is simply wonderful. It gives a sense of purity and nourishment in every sip, and it has become my absolute favorite.', initial: 'S', color: '#0a3318' }
                 ];
                 setReviews(hardcodedReviews);
                 setReviewSummary({

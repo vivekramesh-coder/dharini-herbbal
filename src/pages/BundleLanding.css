@@ -201,7 +201,7 @@
   position: absolute;
   top: -6px;
   left: -6px;
-  background: #059669;
+  background: #0a3318;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -235,7 +235,7 @@
 
 .bundle-item-tamil {
   font-size: 0.85rem;
-  color: #059669;
+  color: #0a3318;
   margin: 2px 0 4px 0;
   font-weight: 500;
 }
@@ -280,7 +280,7 @@
 }
 
 .formula-plus {
-  color: #16a34a;
+  color: #0a3318;
   font-weight: 800;
   margin-left: 8px;
 }
@@ -294,7 +294,7 @@
 .bundle-pricing-hero-card {
   background: #ffffff;
   border-radius: 20px;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(10, 51, 24, 0.3);
   box-shadow: 0 10px 30px -5px rgba(6, 78, 59, 0.12);
   padding: 28px;
 }
@@ -332,7 +332,7 @@
 .bundle-price-now {
   font-size: 2.8rem;
   font-weight: 900;
-  color: #059669;
+  color: #0a3318;
   line-height: 1;
 }
 
@@ -376,7 +376,7 @@
 
 .btn-bundle-order {
   width: 100%;
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  background: linear-gradient(135deg, #0a3318 0%, #047857 100%);
   color: #ffffff;
   border: none;
   padding: 16px 20px;
@@ -388,7 +388,7 @@
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+  box-shadow: 0 6px 20px rgba(10, 51, 24, 0.4);
   transition: all 0.2s ease;
   margin-bottom: 20px;
 }
@@ -396,7 +396,7 @@
 .btn-bundle-order:hover:not(:disabled) {
   background: linear-gradient(135deg, #047857 0%, #065f46 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.5);
+  box-shadow: 0 8px 24px rgba(10, 51, 24, 0.5);
 }
 
 .btn-bundle-order:disabled {
@@ -439,7 +439,7 @@
 
 .btn-return-shop {
   display: inline-block;
-  background: #059669;
+  background: #0a3318;
   color: #ffffff;
   padding: 12px 24px;
   border-radius: 10px;

@@ -79,7 +79,7 @@ html, body {
   opacity: 0;
   pointer-events: none;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(10, 51, 24, 0.2);
   font-size: 0.95rem;
   white-space: nowrap;
 }
@@ -93,7 +93,7 @@ html, body {
 
 .wishlist-toast-view {
   font-weight: 700;
-  color: #22c55e;
+  color: #0a3318;
   text-decoration: underline;
   margin-left: 8px;
 }

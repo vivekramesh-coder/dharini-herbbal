@@ -223,12 +223,12 @@
   height: 34px !important;
   border-radius: 50% !important;
   background: #F0FDF4 !important;
-  border: 1.5px solid rgba(22, 163, 74, 0.35) !important;
+  border: 1.5px solid rgba(10, 51, 24, 0.35) !important;
   color: #15803d !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.16) !important;
+  box-shadow: 0 2px 8px rgba(10, 51, 24, 0.16) !important;
   cursor: pointer !important;
   padding: 0 !important;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
@@ -237,13 +237,13 @@
 .uc-card.redesigned-product-card .uc-share-btn:hover {
   transform: scale(1.12) !important;
   background: #DCFCE7 !important;
-  border-color: #16a34a !important;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28) !important;
+  border-color: #0a3318 !important;
+  box-shadow: 0 4px 12px rgba(10, 51, 24, 0.28) !important;
 }
 
 .uc-card.redesigned-product-card .uc-share-btn.is-shared {
-  background: #22c55e !important;
-  border-color: #16a34a !important;
+  background: #0a3318 !important;
+  border-color: #0a3318 !important;
   color: #ffffff !important;
 }
 
@@ -274,7 +274,7 @@
 
 .uc-card.redesigned-product-card .uc-category-tag {
   background: transparent !important;
-  color: #16a34a !important;
+  color: #0a3318 !important;
   font-size: 0.72rem !important;
   font-weight: 700 !important;
   padding: 0 !important;
@@ -289,7 +289,7 @@
 }
 
 .uc-card.redesigned-product-card .uc-category-leaf-icon {
-  color: #16a34a !important;
+  color: #0a3318 !important;
 }
 
 .uc-card.redesigned-product-card .uc-rating-row {
@@ -405,7 +405,7 @@
   gap: 5px !important;
   background: #E8F5E9 !important;
   color: #166534 !important;
-  border: 1px solid rgba(22, 163, 74, 0.3) !important;
+  border: 1px solid rgba(10, 51, 24, 0.3) !important;
   border-radius: 6px !important;
   padding: 2.5px 8px !important;
   font-size: 0.76rem !important;
@@ -419,7 +419,7 @@
   width: 5px !important;
   height: 5px !important;
   border-radius: 50% !important;
-  background: #16a34a !important;
+  background: #0a3318 !important;
 }
 
 /* Strike-through MRP */
@@ -499,10 +499,10 @@
 }
 
 .uc-card.redesigned-product-card .uc-add-pill-btn.is-added {
-  background: #16a34a !important;
+  background: #0a3318 !important;
   color: #ffffff !important;
   transform: scale(0.97) !important;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3) !important;
+  box-shadow: 0 2px 8px rgba(10, 51, 24, 0.3) !important;
 }
 
 /* Mobile Responsiveness & Sticky Hover Elimination */
@@ -698,7 +698,7 @@
   .uc-card.redesigned-product-card .uc-pack-badge {
     background: #E8F5E9 !important;
     color: #166534 !important;
-    border: 1px solid rgba(22, 163, 74, 0.3) !important;
+    border: 1px solid rgba(10, 51, 24, 0.3) !important;
     border-radius: 6px !important;
     font-size: 0.70rem !important;
     padding: 2px 7px !important;
@@ -713,7 +713,7 @@
     width: 5px !important;
     height: 5px !important;
     border-radius: 50% !important;
-    background: #16a34a !important;
+    background: #0a3318 !important;
   }
 
   .uc-card.redesigned-product-card .uc-original-mrp {
@@ -1290,18 +1290,18 @@ body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-action-pill:act
 
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn {
   background: #F0FDF4 !important;
-  border: 1px solid rgba(22, 163, 74, 0.28) !important;
+  border: 1px solid rgba(10, 51, 24, 0.28) !important;
   color: #15803d !important;
 }
 
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn:hover {
   background: #DCFCE7 !important;
-  border-color: #16a34a !important;
+  border-color: #0a3318 !important;
 }
 
 body .uc-card.redesigned-product-card .uc-card-quick-actions .uc-share-btn.is-shared {
-  background: #16a34a !important;
-  border-color: #16a34a !important;
+  background: #0a3318 !important;
+  border-color: #0a3318 !important;
   color: #ffffff !important;
 }
 

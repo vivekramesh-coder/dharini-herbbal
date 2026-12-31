@@ -87,7 +87,7 @@
 }
 
 .floating-action-item:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #0a3318;
   outline-offset: 4px;
   border-radius: 999px;
 }
@@ -152,14 +152,14 @@
   min-height: 52px;
   border-radius: 50%;
   border: none !important;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%) !important;
   color: #ffffff !important;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38), 0 3px 8px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 10px 28px rgba(10, 51, 24, 0.38), 0 3px 8px rgba(0, 0, 0, 0.12) !important;
   transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   z-index: 100;
@@ -169,7 +169,7 @@
 
 .floating-launcher-trigger:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 14px 34px rgba(16, 185, 129, 0.45), 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 14px 34px rgba(10, 51, 24, 0.45), 0 4px 10px rgba(0, 0, 0, 0.15) !important;
 }
 
 .floating-launcher-trigger:focus-visible {
@@ -271,7 +271,7 @@
     min-width: 48px !important;
     min-height: 48px !important;
     border-radius: 50% !important;
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    background: linear-gradient(135deg, #0a3318 0%, #0a3318 100%) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;

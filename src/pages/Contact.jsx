@@ -87,7 +87,7 @@ export default function Contact() {
           
           <div className="contact-card">
             <div className="contact-icon-circle green">
-              <User size={24} color="#16a34a" />
+              <User size={24} color="#0a3318" />
             </div>
             <h3>Founder</h3>
             <p>
@@ -98,7 +98,7 @@ export default function Contact() {
           
           <div className="contact-card">
             <div className="contact-icon-circle green">
-              <Phone size={24} color="#16a34a" />
+              <Phone size={24} color="#0a3318" />
             </div>
             <h3>{t('contactPhone')}</h3>
             <p>

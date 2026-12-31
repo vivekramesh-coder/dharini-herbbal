@@ -281,15 +281,15 @@ export default function BundleLanding() {
 
                 <div className="bundle-meta-perks">
                   <div className="perk-item">
-                    <Check size={15} color="#16a34a" />
+                    <Check size={15} color="#0a3318" />
                     <span>Free Shipping on orders above ₹500</span>
                   </div>
                   <div className="perk-item">
-                    <Check size={15} color="#16a34a" />
+                    <Check size={15} color="#0a3318" />
                     <span>Direct Factory Fresh Dispatch</span>
                   </div>
                   <div className="perk-item">
-                    <Check size={15} color="#16a34a" />
+                    <Check size={15} color="#0a3318" />
                     <span>100% Authentic Siddha & Herbal ingredients</span>
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function BundleLanding() {
                 </button>
 
                 <div className="bundle-security-guarantee">
-                  <ShieldCheck size={18} color="#059669" />
+                  <ShieldCheck size={18} color="#0a3318" />
                   <div>
                     <strong>Secure Checkout Guarantee</strong>
                     <p>UPI, Credit/Debit Cards, Net Banking & Cash on Delivery accepted</p>

@@ -1334,7 +1334,7 @@ export default function ProductDetails() {
 
             {deliveryInfo && (
               <div className="pd-nike-delivery-success">
-                <CheckCircle size={15} color="#16a34a" />
+                <CheckCircle size={15} color="#0a3318" />
                 <span>
                   Deliverable to {deliveryInfo.location ? `${deliveryInfo.location}` : `PIN ${deliveryInfo.pin}`} in {deliveryInfo.timeline}
                 </span>
@@ -1563,7 +1563,7 @@ export default function ProductDetails() {
             {reviewSuccessMsg ? (
               <div className="pd-review-success-state">
                 <div className="pd-success-icon-wrap">
-                  <CheckCircle size={52} color="#16a34a" />
+                  <CheckCircle size={52} color="#0a3318" />
                 </div>
                 <h4>Thank you for your feedback!</h4>
                 <p>Your review has been submitted successfully.</p>
@@ -1673,7 +1673,7 @@ export default function ProductDetails() {
             {reviews.map((rev) => (
               <div key={rev.id} className="pd-single-review-card">
                 <div className="pd-single-review-header">
-                  <div className="pd-single-review-avatar" style={{ backgroundColor: rev.color || '#10b981' }}>
+                  <div className="pd-single-review-avatar" style={{ backgroundColor: rev.color || '#0a3318' }}>
                     {rev.initial || (rev.name ? rev.name.charAt(0).toUpperCase() : 'C')}
                   </div>
                   <div className="pd-single-review-info">

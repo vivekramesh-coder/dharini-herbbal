@@ -1194,7 +1194,7 @@ const stateSuggestions = getStateSuggestions(
     return (
       <div className="checkout-page-wrapper" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', padding: '40px 20px' }}>
         <div style={{ maxWidth: '420px', width: '100%', background: '#fff', borderRadius: '16px', padding: '36px 24px', boxShadow: '0 8px 30px rgba(0,0,0,0.08)', border: '1px solid #e5e7eb' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#16a34a' }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#0a3318' }}>
             <UserCircle size={32} />
           </div>
           <h2 style={{ fontSize: '1.3rem', fontWeight: '700', color: '#1f2937', marginBottom: '8px' }}>Login to Complete Checkout</h2>
@@ -1204,7 +1204,7 @@ const stateSuggestions = getStateSuggestions(
           <button
             type="button"
             onClick={openLoginModal}
-            style={{ width: '100%', padding: '13px 20px', background: 'linear-gradient(135deg, #16a34a, #15803d)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(22, 163, 74, 0.3)' }}
+            style={{ width: '100%', padding: '13px 20px', background: 'linear-gradient(135deg, #0a3318, #15803d)', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 51, 24, 0.3)' }}
           >
             Login with Mobile Number
           </button>
@@ -1228,7 +1228,7 @@ const stateSuggestions = getStateSuggestions(
         <div style={{ maxWidth: '420px', width: '100%', background: '#fff', borderRadius: '16px', padding: '36px 24px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)', border: '1px solid #e5e7eb' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1f2937', marginBottom: '8px' }}>Your cart is empty</h2>
           <p style={{ fontSize: '0.92rem', color: '#6b7280', marginBottom: '24px' }}>Add your favorite herbal essentials to continue to checkout.</p>
-          <button type="button" onClick={() => navigate('/shop')} style={{ width: '100%', padding: '13px 20px', background: '#10b981', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer' }}>
+          <button type="button" onClick={() => navigate('/shop')} style={{ width: '100%', padding: '13px 20px', background: '#0a3318', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer' }}>
             Start Shopping
           </button>
         </div>
@@ -1722,8 +1722,8 @@ const stateSuggestions = getStateSuggestions(
               {activeStep === 3 && (
                 <div className="step-card-body fade-in-up" style={{ marginTop: '20px' }}>
                   <div className="payment-options">
-                    <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #16A34A', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
-                      <input type="radio" name="paymentMethod" value="payglocal" checked={true} readOnly style={{ accentColor: '#16A34A', width: '20px', height: '20px' }} />
+                    <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #0a3318', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
+                      <input type="radio" name="paymentMethod" value="payglocal" checked={true} readOnly style={{ accentColor: '#0a3318', width: '20px', height: '20px' }} />
                       <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>PayGlocal (Credit/Debit/International)</span>
                     </label>
                   </div>
@@ -1762,7 +1762,7 @@ const stateSuggestions = getStateSuggestions(
                         )}
                       </h4>
                       {item.isBundle && (
-                        <span style={{ background: '#ecfdf5', color: '#059669', border: '1px solid #a7f3d0', fontSize: '0.65rem', fontWeight: '700', padding: '1px 6px', borderRadius: '999px' }}>
+                        <span style={{ background: '#ecfdf5', color: '#0a3318', border: '1px solid #a7f3d0', fontSize: '0.65rem', fontWeight: '700', padding: '1px 6px', borderRadius: '999px' }}>
                           COMBO
                         </span>
                       )}
@@ -1787,7 +1787,7 @@ const stateSuggestions = getStateSuggestions(
 
               <div className="total-row grand-total" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: '16px', marginTop: '8px' }}>
                 <span>Total</span>
-                <span style={{ fontSize: "1.8rem", color: "#16A34A" }}>{formatCurrency(grandTotal !== null ? grandTotal : (cartTotal + (shippingCost || 0)), { showDecimals: true })}</span>
+                <span style={{ fontSize: "1.8rem", color: "#0a3318" }}>{formatCurrency(grandTotal !== null ? grandTotal : (cartTotal + (shippingCost || 0)), { showDecimals: true })}</span>
               </div>
             </div>
 
@@ -1826,10 +1826,10 @@ const stateSuggestions = getStateSuggestions(
           <div className="delete-modal fade-in-up" style={{ textAlign: 'center', padding: '40px 20px', borderRadius: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
               <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CheckCircle size={36} color="#16A34A" />
+                <CheckCircle size={36} color="#0a3318" />
               </div>
             </div>
-            <h3 style={{ color: '#16A34A', fontSize: '24px', marginBottom: '12px', fontWeight: 'bold' }}>Order Successfully Placed!</h3>
+            <h3 style={{ color: '#0a3318', fontSize: '24px', marginBottom: '12px', fontWeight: 'bold' }}>Order Successfully Placed!</h3>
             <p style={{ color: '#6B7280', fontSize: '16px', marginBottom: '10px' }}>Your order has been confirmed.</p>
             <p style={{ color: '#9CA3AF', fontSize: '14px', marginBottom: '20px' }}>Redirecting to home page in a few seconds...</p>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -1838,7 +1838,7 @@ const stateSuggestions = getStateSuggestions(
                   refreshCart();
                   navigate('/');
                 }}
-                style={{ backgroundColor: '#16A34A', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '8px', fontSize: '16px', fontWeight: '600', cursor: 'pointer' }}
+                style={{ backgroundColor: '#0a3318', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '8px', fontSize: '16px', fontWeight: '600', cursor: 'pointer' }}
               >
                 Go to Home
               </button>

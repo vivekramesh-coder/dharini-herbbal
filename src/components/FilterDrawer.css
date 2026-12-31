@@ -172,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #10b981;
+  background-color: #0a3318;
   color: white;
   border-radius: 9999px;
   font-size: 0.75rem;
@@ -199,7 +199,7 @@
 }
 
 .filter-checkbox-label.selected .filter-opt-count {
-  color: #10b981;
+  color: #0a3318;
   font-weight: 700;
 }
 
@@ -245,12 +245,12 @@
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 6px rgba(34, 197, 94, 0.2);
+  box-shadow: 0 4px 6px rgba(10, 51, 24, 0.2);
 }
 
 .btn-filter-apply:hover {
   background-color: var(--color-primary-dark);
-  box-shadow: 0 6px 12px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 6px 12px rgba(10, 51, 24, 0.3);
 }
 
 @media (max-width: 480px) {

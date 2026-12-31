@@ -36,7 +36,7 @@
 .login-modal-overlay::after {
   width: 300px;
   height: 300px;
-  background: rgba(34, 197, 94, 0.3);
+  background: rgba(10, 51, 24, 0.3);
   bottom: 10%;
   right: 15%;
   animation-delay: -4s;
@@ -94,7 +94,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to top, rgba(15, 60, 25, 0.95) 0%, rgba(34, 197, 94, 0.3) 60%, rgba(0,0,0,0.3) 100%);
+  background: linear-gradient(to top, rgba(15, 60, 25, 0.95) 0%, rgba(10, 51, 24, 0.3) 60%, rgba(0,0,0,0.3) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -214,9 +214,9 @@
 }
 
 .mobile-input-wrapper:focus-within {
-  border-color: #22c55e;
+  border-color: #0a3318;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15), 0 6px 16px rgba(0,0,0,0.06);
+  box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.15), 0 6px 16px rgba(0,0,0,0.06);
   transform: translateY(-2px);
 }
 
@@ -309,9 +309,9 @@
 
 .otp-box-input:focus,
 .otp-box-input.active-box {
-  border-color: #22c55e;
+  border-color: #0a3318;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15), 0 4px 12px rgba(0,0,0,0.06);
+  box-shadow: 0 0 0 4px rgba(10, 51, 24, 0.15), 0 4px 12px rgba(0,0,0,0.06);
   transform: translateY(-2px);
 }
 
@@ -385,7 +385,7 @@
 
 .submit-btn:active {
   transform: translateY(1px);
-  box-shadow: 0 4px 8px rgba(34, 197, 94, 0.2);
+  box-shadow: 0 4px 8px rgba(10, 51, 24, 0.2);
 }
 
 .submit-btn:disabled {
@@ -432,7 +432,7 @@
 }
 
 .edit-mobile-btn:hover {
-  color: #22c55e;
+  color: #0a3318;
 }
 
 /* Footer */
@@ -452,7 +452,7 @@
 }
 
 .terms-footer a:hover {
-  color: #22c55e;
+  color: #0a3318;
   text-decoration: underline;
 }
 
@@ -641,8 +641,8 @@
   }
   
   .otp-box-input:focus {
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
-    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(10, 51, 24, 0.2);
+    border-color: #0a3318;
   }
 
   .submit-btn {
@@ -650,8 +650,8 @@
     font-size: 1.02rem;
     font-weight: 700;
     border-radius: 12px;
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+    background: linear-gradient(135deg, #0a3318, #15803d);
+    box-shadow: 0 6px 16px rgba(10, 51, 24, 0.3);
   }
 
   .terms-footer {

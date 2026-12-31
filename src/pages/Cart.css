@@ -91,12 +91,12 @@
   transition: all 0.3s ease;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 14px rgba(10, 51, 24, 0.3);
 }
 
 .btn-cart-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 20px rgba(10, 51, 24, 0.4);
   background: var(--color-primary-dark);
 }
 
@@ -344,7 +344,7 @@
   justify-content: center;
   gap: 8px;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 14px rgba(10, 51, 24, 0.3);
   position: relative;
   z-index: 10;
   touch-action: manipulation;
@@ -355,13 +355,13 @@
 
 .btn-cart-checkout:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 20px rgba(10, 51, 24, 0.4);
   background: var(--color-primary-dark);
 }
 
 .btn-cart-checkout:active {
   transform: scale(0.98);
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 2px 8px rgba(10, 51, 24, 0.3);
 }
 
 .summary-secure-badges {
@@ -497,7 +497,7 @@
 }
 
 .cart-shipping-progress-header .truck-icon {
-  color: #16a34a;
+  color: #0a3318;
   flex-shrink: 0;
 }
 
@@ -511,7 +511,7 @@
 
 .cart-shipping-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #059669);
+  background: linear-gradient(90deg, #0a3318, #0a3318);
   border-radius: 999px;
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -567,7 +567,7 @@
 
 .cart-pincode-btn {
   padding: 8px 12px;
-  background: #10b981;
+  background: #0a3318;
   color: white;
   border: none;
   border-radius: 8px;
@@ -581,7 +581,7 @@
 }
 
 .cart-pincode-btn:hover {
-  background: #059669;
+  background: #0a3318;
 }
 
 .cart-pincode-result {

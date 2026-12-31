@@ -83,7 +83,7 @@ if (code.includes(targetEffect)) {
 const targetSpinner = `  if (cartItems.length === 0 && !showSuccessPopup && !error && !isVerifyingPayment) {
     return (
       <div className="checkout-page-wrapper" style={{ alignItems: 'center' }}>
-        <Loader2 size={40} className="spinner text-primary" style={{ color: '#16A34A' }} />
+        <Loader2 size={40} className="spinner text-primary" style={{ color: '#0a3318' }} />
       </div>
     );
   }`;

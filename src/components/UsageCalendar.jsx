@@ -63,7 +63,7 @@ export default function UsageCalendar({ orders }) {
       <div className="calendar-card">
         <div className="calendar-header">
           <div className="calendar-title">
-            <CalendarIcon size={24} color="#22c55e" />
+            <CalendarIcon size={24} color="#0a3318" />
             <h2>{MONTHS[month]} {year}</h2>
           </div>
           

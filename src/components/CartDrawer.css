@@ -176,7 +176,7 @@
 .btn-continue-shopping:focus-visible,
 .btn-view-cart:focus-visible,
 .btn-checkout:focus-visible {
-  outline: 2px solid #16a34a;
+  outline: 2px solid #0a3318;
   outline-offset: 3px;
 }
 
@@ -224,7 +224,7 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #22c55e;
+  background: #0a3318;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -253,7 +253,7 @@
 }
 
 .cart-confetti span:nth-child(1) {
-  background: #16a34a;
+  background: #0a3318;
   --x: -65px;
   --y: 65px;
   --r: 150deg;

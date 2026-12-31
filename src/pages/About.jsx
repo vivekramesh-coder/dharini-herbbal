@@ -92,7 +92,7 @@ export default function About() {
               {/* Needle head: direction and progress */}
               <path d="M38 10L28 28l-8-8z" fill="#fff" strokeWidth="2" />
               {/* Pivot */}
-              <circle cx="24" cy="24" r="2" fill="#16a34a" stroke="none" />
+              <circle cx="24" cy="24" r="2" fill="#0a3318" stroke="none" />
             </svg>
 
             </div>
@@ -141,7 +141,7 @@ export default function About() {
 
           <div className="value-card">
             <div className="value-icon-circle green-light">
-              <Shield size={24} color="#22c55e" strokeWidth={2} />
+              <Shield size={24} color="#0a3318" strokeWidth={2} />
             </div>
             <h3>{t('val2Title')}</h3>
             <p>{t('val2Desc')}</p>
@@ -197,7 +197,7 @@ export default function About() {
           
           <div className="different-card">
             <div className="different-icon-wrapper green-light">
-              <Leaf size={22} color="#22c55e" strokeWidth={2} />
+              <Leaf size={22} color="#0a3318" strokeWidth={2} />
             </div>
             <div className="different-text">
               <h3>{t('featureTitle1')}</h3>
@@ -236,7 +236,7 @@ export default function About() {
           <div className="commitment-grid">
             
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit1Title')}</h3>
                 <p>{t('commit1Desc')}</p>
@@ -244,7 +244,7 @@ export default function About() {
             </div>
 
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit2Title')}</h3>
                 <p>{t('commit2Desc')}</p>
@@ -252,7 +252,7 @@ export default function About() {
             </div>
 
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit3Title')}</h3>
                 <p>{t('commit3Desc')}</p>
@@ -260,7 +260,7 @@ export default function About() {
             </div>
 
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit4Title')}</h3>
                 <p>{t('commit4Desc')}</p>
@@ -268,7 +268,7 @@ export default function About() {
             </div>
 
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit5Title')}</h3>
                 <p>{t('commit5Desc')}</p>
@@ -276,7 +276,7 @@ export default function About() {
             </div>
 
             <div className="commitment-item">
-              <CheckCircle className="commitment-icon" size={24} color="#22c55e" strokeWidth={2} />
+              <CheckCircle className="commitment-icon" size={24} color="#0a3318" strokeWidth={2} />
               <div className="commitment-text">
                 <h3>{t('commit6Title')}</h3>
                 <p>{t('commit6Desc')}</p>

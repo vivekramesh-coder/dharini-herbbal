@@ -111,7 +111,7 @@ export default function HandpickedDeals() {
 
   return (
     <div className="deals-container">
-      <div className="reveal bento-header" style={{ background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(34,197,94,0.1) 100%)', borderColor: 'rgba(74,222,128,0.3)' }}>
+      <div className="reveal bento-header" style={{ background: 'linear-gradient(135deg, rgba(74,222,128,0.2) 0%, rgba(10, 51, 24,0.1) 100%)', borderColor: 'rgba(74,222,128,0.3)' }}>
         <div className="bento-header-blob right"></div>
         <div className="bento-title-col">
           <h2 className="bento-title-text">
