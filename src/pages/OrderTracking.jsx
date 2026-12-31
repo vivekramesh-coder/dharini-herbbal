@@ -189,7 +189,7 @@ export default function OrderTracking() {
         <div className="track-status-card">
           <div className="status-timeline">
             <div className={`status-step ${step >= 1 ? 'active' : ''}`}>
-              <div className="step-icon"><Package size={24} /></div>
+              <div className="step-icon"><Package size={18} /></div>
               <div className="step-text">
                 <h4>Order Placed</h4>
                 <p>We have received your order</p>
@@ -199,7 +199,7 @@ export default function OrderTracking() {
             <div className={`status-connector ${step >= 2 ? 'active' : ''}`}></div>
 
             <div className={`status-step ${step >= 2 ? 'active' : ''}`}>
-              <div className="step-icon"><Truck size={24} /></div>
+              <div className="step-icon"><Truck size={18} /></div>
               <div className="step-text">
                 <h4>Shipped</h4>
                 <p>Your order is on the way</p>
@@ -209,7 +209,7 @@ export default function OrderTracking() {
             <div className={`status-connector ${step >= 3 ? 'active' : ''}`}></div>
 
             <div className={`status-step ${step >= 3 ? 'active' : ''}`}>
-              <div className="step-icon"><CheckCircle size={24} /></div>
+              <div className="step-icon"><CheckCircle size={18} /></div>
               <div className="step-text">
                 <h4>Delivered</h4>
                 <p>Package arrived safely</p>

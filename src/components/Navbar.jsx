@@ -658,7 +658,7 @@ export default function Navbar() {
               aria-label="Set language to Tamil"
               aria-pressed={language === 'ta'}
             >
-              தமிழ்
+              த
             </button>
             <button
               type="button"
@@ -667,7 +667,7 @@ export default function Navbar() {
               aria-label="Set language to English"
               aria-pressed={language === 'en'}
             >
-              ENG
+              E
             </button>
             <div className="lang-slider-pill"></div>
           </div>

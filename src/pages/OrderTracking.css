@@ -6,7 +6,7 @@
 .track-page-wrapper {
   background-color: #f1f5f9;
   min-height: calc(100vh - 80px);
-  padding: 170px 20px 60px 20px;
+  padding: 110px 12px 32px 12px;
   display: flex;
   justify-content: center;
 }
@@ -69,18 +69,18 @@
   color: #64748b;
 }
 
-.back-link {
+.track-container .back-link { 
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: #64748b;
   text-decoration: none;
   font-weight: 500;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
   transition: all 0.2s;
 }
 
-.back-link:hover {
+.track-container .back-link:hover {
   color: #1E5B34;
   transform: translateX(-4px);
 }
@@ -89,11 +89,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32px;
+  margin-bottom: 12px;
 }
 
 .track-header h1 {
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   color: #0f172a;
   margin-bottom: 4px;
 }
@@ -116,10 +116,10 @@
 
 .track-status-card {
   background: white;
-  padding: 48px;
-  border-radius: 32px;
+  padding: 16px;
+  border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.03);
-  margin-bottom: 40px;
+  margin-bottom: 12px;
 }
 
 .status-timeline {
@@ -132,9 +132,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: left;
-  gap: 12px;
-  width: 120px;
+  text-align: center;
+  gap: 8px;
+  width: 140px;
   opacity: 0.4;
   transition: all 0.3s;
 }
@@ -144,8 +144,8 @@
 }
 
 .step-icon {
-  width: 72px;
-  height: 72px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #f1f5f9;
   display: flex;
@@ -159,28 +159,28 @@
   background: linear-gradient(135deg, #1E5B34 0%, #1E5B34 100%);
   color: white;
   box-shadow: 0 12px 24px rgba(10, 51, 24, 0.3);
-  transform: scale(1.1);
+  transform: none;
 }
 
 .step-text h4 {
-  font-size: 1rem;
+  font-size: 0.74rem;
   color: #0f172a;
   margin-bottom: 4px;
 }
 
 .step-text p {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   color: #64748b;
 }
 
 .status-connector {
   flex: 1;
-  height: 4px;
-  background: #f1f5f9;
+  height: 3px;
+  background: #e2e8f0;
   border-radius: 4px;
-  margin: 0 16px;
+  margin: 0 8px;
   position: relative;
-  top: -30px;
+  top: -20px;
   overflow: hidden;
 }
 
@@ -200,8 +200,8 @@
 }
 
 .tracking-number-box {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px dashed #cbd5e1;
   display: flex;
   align-items: center;
@@ -222,22 +222,22 @@
 .track-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 32px;
+  gap: 12px;
 }
 
 .track-container .section-title {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #0f172a;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   letter-spacing: -0.3px;
 }
 
 .track-items-section,
 .track-shipping-section {
   background: white;
-  padding: 40px;
-  border-radius: 32px;
+  padding: 16px;
+  border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.03);
 }
 
@@ -247,16 +247,16 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
 .ordered-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 16px;
+  padding-bottom: 10px;
   border-bottom: 1px solid #f1f5f9;
-  gap: 16px;
+  gap: 10px;
 }
 
 .ordered-item:last-child {
@@ -265,8 +265,8 @@
 }
 
 .ordered-item-image {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   border-radius: 12px;
   background: #f8fafc;
@@ -293,19 +293,19 @@
 
 .ordered-item-details h4 {
   color: #1e293b;
-  font-size: 1rem;
+  font-size: 0.9rem;
   margin-bottom: 4px;
 }
 
 .ordered-item-details p {
   color: #64748b;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .ordered-item-price {
   font-weight: 700;
   color: #0f172a;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
 .shipping-info-card {
@@ -313,8 +313,8 @@
   gap: 16px;
   align-items: flex-start;
   background: #f8fafc;
-  padding: 20px;
-  border-radius: 16px;
+  padding: 12px;
+  border-radius: 10px;
 }
 
 .shipping-icon {
@@ -324,8 +324,8 @@
 
 .shipping-address-text p {
   color: #334155;
-  margin-bottom: 4px;
-  line-height: 1.5;
+  margin-bottom: 1px;
+  line-height: 1.4;
 }
 
 @media (max-width: 768px) {
@@ -335,8 +335,17 @@
 
   .status-timeline {
     flex-direction: column;
-    gap: 32px;
+    gap: 4px;
+    align-items: flex-start;
   }
+
+  .status-connector {
+  flex: none;
+  width: 3px;
+  height: 14px;
+  top: 0;
+  margin: 0 0 0 18.5px;
+}
 
   .status-step {
     flex-direction: row;
@@ -351,7 +360,7 @@
 
 @media (max-width: 900px) {
   .track-page-wrapper {
-    padding-top: 160px;
+    padding-top: 96px;
   }
 }
 

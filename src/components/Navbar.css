@@ -1956,23 +1956,31 @@
 }
 
 .lang-switcher-capsule.mobile-lang-toggle {
-  width: 160px;
+  width: 88px;
   max-width: calc(100% - 28px);
-  height: 40px;
-  margin: 0 14px;              /* lines up with the menu icons */
+  height: 32px;
+  margin: 0 14px;  
+  min-width: 0;
+  padding: 2px;            /* lines up with the menu icons */
   align-self: flex-start;
   background: rgba(15, 23, 42, 0.06);
 }
 
 .mobile-lang-toggle .lang-option {
   align-self: stretch;
-  padding: 0 6px;
-  font-size: 0.85rem;
+  padding: 0 ;
+  font-size: 0.8rem;
   line-height: 1;
 }
 
 /* Tamil is on the left here, so the highlight positions are reversed */
-.mobile-lang-toggle .lang-slider-pill { transform: translateX(100%); }
+.mobile-lang-toggle .lang-slider-pill { 
+  transform: translateX(100%); 
+  top: 2px; 
+  bottom: 2px; 
+  left: 2px; 
+  width: calc(50% - 2px);
+}
 .mobile-lang-toggle.tamil .lang-slider-pill { transform: translateX(0); }
 
 @media (max-width: 430px) {
