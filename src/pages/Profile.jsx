@@ -1166,7 +1166,7 @@ export default function Profile() {
                             </div>
                             <p className="address-text">{addr.address}</p>
                             <p className="address-city">{addr.city}, {addr.state} - {addr.pincode}</p>
-                            <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
+                            <div style={{ display: 'flex', gap: '8px', marginTop: 0 }}>
                               <button className="btn-edit-address" onClick={() => handleEditAddress(addr)}>
                                 Edit
                               </button>
@@ -1177,7 +1177,7 @@ export default function Profile() {
                           </div>
                         );
                       })}
-                      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '24px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 0 }}>
                         <button className="btn-add-address" onClick={() => {
                           setAddressFormData({ id: null, full_name: '', phone: '', address: '', city: '', state: '', pincode: '', latitude: '11.0168', longitude: '76.9558', is_default: false });
                           setShowAddressForm(true);

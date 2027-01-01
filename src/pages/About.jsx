@@ -296,7 +296,7 @@ export default function About() {
           </p>
           <div className="about-cta-buttons">
             <button className="about-cta-btn-solid">{t('ctaBtn1')}</button>
-            <button className="about-cta-btn-outline">{t('ctaBtn2')}</button>
+
           </div>
         </div>
       </div>
