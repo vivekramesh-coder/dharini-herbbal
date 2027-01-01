@@ -25,6 +25,18 @@ const getStateSuggestions = (query) => {
   return INDIAN_STATES.filter(s => s.toLowerCase().startsWith(q));
 };
 
+const ACTIVE_PAYMENT_GATEWAY =
+  import.meta.env.VITE_ACTIVE_PAYMENT_GATEWAY === 'payglocal' ? 'payglocal' : 'paytm';
+
+const PAYTM_ENV = import.meta.env.VITE_PAYTM_ENV === 'staging' ? 'staging' : 'production';
+
+const PAYTM_HOST =
+  PAYTM_ENV === 'staging'
+    ? 'https://securestage.paytmpayments.com'
+    : 'https://secure.paytmpayments.com';
+
+const DEFAULT_PAYTM_MID = import.meta.env.VITE_PAYTM_MID || 'YyffBp11837369316995';
+
 export default function Checkout() {
   const { cartItems, cartTotal, shippingCost, taxAmount, cgst, sgst, igst, taxTotal, grandTotal, refreshCart } = useCart();
   const { language } = useLanguage();
@@ -45,7 +57,7 @@ export default function Checkout() {
     return null;
   });
   const isB2BUserUI = user?.is_store_member || ['retailer', 'reseller', 'staff'].includes(user?.role);
-  const [paymentMethod, setPaymentMethod] = useState('payglocal');
+  const [paymentMethod, setPaymentMethod] = useState(ACTIVE_PAYMENT_GATEWAY);
   const [createdOrderId, setCreatedOrderId] = useState(null);
   const [isPaytmLoaded, setIsPaytmLoaded] = useState(() => Boolean(typeof window !== 'undefined' && window.Paytm && window.Paytm.CheckoutJS));
 
@@ -81,7 +93,7 @@ export default function Checkout() {
 
   const checkinCalledRef = useRef(false);
 
-    useEffect(() => {
+  useEffect(() => {
     const searchParams = new URLSearchParams(location.search || window.location.search || '');
     let hashParams = new URLSearchParams('');
     if (window.location.hash && window.location.hash.includes('?')) {
@@ -92,8 +104,66 @@ export default function Checkout() {
 
     const getParam = (name) => searchParams.get(name) || hashParams.get(name);
 
-    const statusParam = getParam('order_status') || getParam('status') || getParam('payment_status') || getParam('txStatus') || getParam('status_code');
+    // -------- PAYTM REDIRECT RETURN VERIFICATION --------
+    const paytmOrderIdParam = (
+      getParam('paytm_order_id') ||
+      getParam('ORDERID') ||
+      ''
+    ).trim();
     const orderIdParam = getParam('order_id') || getParam('orderId') || getParam('merchantOrderId') || getParam('merchantTxnId');
+
+    if (paytmOrderIdParam && !checkinCalledRef.current) {
+      checkinCalledRef.current = true;
+      let cancelled = false;
+      setLoading(true);
+
+      fetch(`${API_BASE_URL}/paytm/status/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paytm_order_id: paytmOrderIdParam })
+      })
+        .then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          const verifiedStatus =
+            data?.paytm_response?.body?.resultInfo?.resultStatus ||
+            data?.payment_status;
+
+          if (cancelled) return;
+
+          // Only accept server-verified TXN_SUCCESS (never trust URL params alone)
+          if (res.ok && data?.success !== false && verifiedStatus === 'TXN_SUCCESS') {
+            try { localStorage.removeItem('dharani_bundle_cart_items'); } catch (e) {}
+            try { sessionStorage.removeItem('pending_paytm_order_id'); } catch (e) {}
+            if (typeof refreshCart === 'function') refreshCart();
+            setSuccessOrderId(orderIdParam || data?.order_id || paytmOrderIdParam);
+            setShowSuccessPopup(true);
+          } else {
+            const reason =
+              data?.paytm_response?.body?.resultInfo?.resultMsg ||
+              data?.message ||
+              'payment_verification_failed';
+            navigate('/payment-failed', {
+              replace: true,
+              state: { orderId: orderIdParam || null, reason }
+            });
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setError('Unable to verify payment status. Please check My Orders before retrying.');
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
+
+      return () => { cancelled = true; };
+    }
+
+    // -------- LEGACY PAYGLOCAL RETURN HANDLER (ONLY WHEN ROLLBACK FLAG IS ACTIVE) --------
+    if (ACTIVE_PAYMENT_GATEWAY !== 'payglocal') return;
+
+    const statusParam = getParam('order_status') || getParam('status') || getParam('payment_status') || getParam('txStatus') || getParam('status_code');
 
     let xGlToken = getParam('gateway_transaction_id') ||
       getParam('gatewayTransactionId') ||
@@ -105,7 +175,7 @@ export default function Checkout() {
       getParam('gl_order_id');
 
     if (!xGlToken) {
-      for (const [key, value] of [...searchParams.entries(), ...hashParams.entries()]) {
+      for (const [, value] of [...searchParams.entries(), ...hashParams.entries()]) {
         if (value && typeof value === 'string' && (value.startsWith('gl_o-') || value.startsWith('gl_'))) {
           xGlToken = value;
           break;
@@ -113,107 +183,104 @@ export default function Checkout() {
       }
     }
 
-    // Check saved gateway_transaction_id in storage if returning after gateway redirect
     let storedGid = null;
     try {
       storedGid = sessionStorage.getItem('payglocal_gateway_transaction_id') ||
         localStorage.getItem('payglocal_gateway_transaction_id') ||
         (orderIdParam ? (sessionStorage.getItem(`payglocal_gid_${orderIdParam}`) || localStorage.getItem(`payglocal_gid_${orderIdParam}`)) : null);
-    } catch (e) { }
+    } catch (e) {}
 
     const finalGatewayTxnId = xGlToken || storedGid;
-
     const isSuccess = ['success', 'SUCCESS', 'TXN_SUCCESS', 'CHARGED', 'SENT_FOR_CAPTURE', 'AUTHORISED', 'AUTHORIZED', 'COMPLETED', 'completed', 'PAID', 'paid', 'SUCCESSFUL'].includes(statusParam);
     const isFailed = ['failed', 'FAILED', 'failure', 'FAILURE', 'CANCELLED', 'cancelled', 'DECLINED', 'declined', 'TIMED_OUT'].includes(statusParam);
-
     const hasPaymentReturn = Boolean(xGlToken || statusParam || orderIdParam || (storedGid && (isSuccess || statusParam)));
 
-    if (hasPaymentReturn) {
-      setLoading(true);
+    if (!hasPaymentReturn) return;
 
-      const formData = new FormData();
-      formData.append('order_id', orderIdParam || '');
-      formData.append('order_status', statusParam || 'success');
-      if (finalGatewayTxnId) formData.append('x_gl_token', finalGatewayTxnId);
+    setLoading(true);
+    const pgFormData = new FormData();
+    pgFormData.append('order_id', orderIdParam || '');
+    pgFormData.append('order_status', statusParam || '');
+    if (finalGatewayTxnId) pgFormData.append('x_gl_token', finalGatewayTxnId);
 
-      // Hit PayGlocal callback endpoint
-      fetch(`${API_BASE_URL}/payglocal/callback/`, {
+    fetch(`${API_BASE_URL}/payglocal/callback/`, {
+      method: 'POST',
+      body: pgFormData,
+      keepalive: true
+    }).catch(e => console.error('Callback error', e));
+
+    if (finalGatewayTxnId && !checkinCalledRef.current) {
+      checkinCalledRef.current = true;
+      fetch(`${API_BASE_URL}/payglocal/checkin/`, {
         method: 'POST',
-        headers: { 'ngrok-skip-browser-warning': 'true' },
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gateway_transaction_id: finalGatewayTxnId }),
         keepalive: true
-      }).catch(e => console.error('Callback error', e));
-
-      // Hit PayGlocal checkin endpoint to update CRM
-      if (finalGatewayTxnId && !checkinCalledRef.current) {
-        checkinCalledRef.current = true;
-        fetch(`${API_BASE_URL}/payglocal/checkin/`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true'
-          },
-          body: JSON.stringify({ gateway_transaction_id: finalGatewayTxnId }),
-          keepalive: true
+      })
+        .then(async (res) => {
+          await res.text();
+          try {
+            sessionStorage.removeItem('payglocal_gateway_transaction_id');
+            localStorage.removeItem('payglocal_gateway_transaction_id');
+            if (orderIdParam) {
+              sessionStorage.removeItem(`payglocal_gid_${orderIdParam}`);
+              localStorage.removeItem(`payglocal_gid_${orderIdParam}`);
+            }
+          } catch (e) {}
         })
-          .then(async (res) => {
-            const resText = await res.text();
-            console.log('CRM checkin updated:', resText);
-            try {
-              sessionStorage.removeItem('payglocal_gateway_transaction_id');
-              localStorage.removeItem('payglocal_gateway_transaction_id');
-              if (orderIdParam) {
-                sessionStorage.removeItem(`payglocal_gid_${orderIdParam}`);
-                localStorage.removeItem(`payglocal_gid_${orderIdParam}`);
-              }
-            } catch (e) { }
-          })
-          .catch(e => console.error('Checkin error', e));
-      }
-
-      // CHANGED: a gateway failure must never reach the success branch
-      if (!isFailed && (isSuccess || xGlToken || (finalGatewayTxnId && !isFailed))) {
-        try { localStorage.removeItem('dharani_bundle_cart_items'); } catch(e){}
-        setSuccessOrderId(orderIdParam || 'Completed');
-        setShowSuccessPopup(true);
-        if (typeof refreshCart === 'function') refreshCart();
-        setLoading(false);
-      } else if (isFailed) {
-        // CHANGED: gateway reported failed/cancelled -> Payment Failed page
-        setLoading(false);
-        navigate('/payment-failed', { replace: true, state: { orderId: orderIdParam || null, reason: statusParam } });
-      } else {
-        try { localStorage.removeItem('dharani_bundle_cart_items'); } catch(e){}
-        setSuccessOrderId(orderIdParam || 'Completed');
-        setShowSuccessPopup(true);
-        if (typeof refreshCart === 'function') refreshCart();
-        setLoading(false);
-      }
+        .catch(e => console.error('Checkin error', e));
     }
-  }, [location]);
 
-  const loadPaytmScript = (mid = 'YyffBp11837369316995') => {
+    if (isSuccess && !isFailed) {
+      try { localStorage.removeItem('dharani_bundle_cart_items'); } catch (e) {}
+      setSuccessOrderId(orderIdParam || 'Completed');
+      setShowSuccessPopup(true);
+      if (typeof refreshCart === 'function') refreshCart();
+      setLoading(false);
+    } else if (isFailed) {
+      setLoading(false);
+      navigate('/payment-failed', { replace: true, state: { orderId: orderIdParam || null, reason: statusParam } });
+    } else {
+      setLoading(false);
+      setError('Payment status could not be confirmed. Please check My Orders.');
+    }
+  }, [location]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const loadPaytmScript = (mid = DEFAULT_PAYTM_MID) => {
     return new Promise((resolve) => {
-      if (window.Paytm && window.Paytm.CheckoutJS) {
-        setIsPaytmLoaded(true);
-        return resolve(true);
+      if (!mid) {
+        setIsPaytmLoaded(false);
+        return resolve(false);
       }
+
       const existingScript = document.getElementById('paytm-checkout-script');
-      if (existingScript) {
+      if (
+        existingScript &&
+        existingScript.dataset.mid === mid &&
+        window.Paytm &&
+        window.Paytm.CheckoutJS
+      ) {
         setIsPaytmLoaded(true);
         return resolve(true);
       }
 
-      const script = document.createElement("script");
+      if (existingScript) {
+        existingScript.remove();
+      }
+
+      const script = document.createElement('script');
       script.id = 'paytm-checkout-script';
-      script.src = `https://secure.paytmpayments.com/merchantpgpui/checkoutjs/merchants/${mid}.js`;
+      script.dataset.mid = mid;
+      script.src = `${PAYTM_HOST}/merchantpgpui/checkoutjs/merchants/${encodeURIComponent(mid)}.js`;
       script.async = true;
-      script.crossOrigin = "anonymous";
+      script.crossOrigin = 'anonymous';
       script.onload = () => {
-        setIsPaytmLoaded(true);
-        resolve(true);
+        const ok = Boolean(window.Paytm && window.Paytm.CheckoutJS);
+        setIsPaytmLoaded(ok);
+        resolve(ok);
       };
       script.onerror = () => {
+        script.remove();
         setIsPaytmLoaded(false);
         resolve(false);
       };
@@ -222,8 +289,10 @@ export default function Checkout() {
   };
 
   useEffect(() => {
-    loadPaytmScript();
-  }, []);
+    if (paymentMethod === 'paytm') {
+      loadPaytmScript(DEFAULT_PAYTM_MID);
+    }
+  }, [paymentMethod]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -854,6 +923,7 @@ const stateSuggestions = getStateSuggestions(
 
     try {
       let internalOrderId = createdOrderId;
+      let checkoutData = null;
 
       if (!internalOrderId) {
         // STEP 1: Create the Order in Database
@@ -927,7 +997,7 @@ const stateSuggestions = getStateSuggestions(
           })
         });
 
-        const checkoutData = await checkoutRes.json();
+        checkoutData = await checkoutRes.json();
         console.log('Step 1 (Checkout) response:', checkoutData);
 
         if (!checkoutRes.ok || !checkoutData.order_id) {
@@ -954,12 +1024,12 @@ const stateSuggestions = getStateSuggestions(
         return;
       }
 
-            // PayGlocal payment
-      if (paymentMethod === 'payglocal') {
+      // PayGlocal payment (retained ONLY for rollback until Paytm Sandbox passes)
+      if (ACTIVE_PAYMENT_GATEWAY === 'payglocal' && paymentMethod === 'payglocal') {
         try {
           const payglocalRes = await fetch(`${API_BASE_URL}/payglocal/create/`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               order_id: internalOrderId,
               amount: calculatedAmount,
@@ -971,7 +1041,7 @@ const stateSuggestions = getStateSuggestions(
           });
           const pgText = await payglocalRes.text();
           let payglocalData = {};
-          try { payglocalData = pgText ? JSON.parse(pgText) : {}; } catch (e) { }
+          try { payglocalData = pgText ? JSON.parse(pgText) : {}; } catch (e) {}
           const redirectUrl = payglocalData.payment_url || payglocalData.redirect_url || payglocalData.response?.data?.redirectUrl;
           if (payglocalRes.ok && redirectUrl) {
             const gid = payglocalData.gid || payglocalData.response?.gid || payglocalData.gateway_transaction_id || payglocalData.response?.data?.gid;
@@ -983,18 +1053,15 @@ const stateSuggestions = getStateSuggestions(
                   sessionStorage.setItem(`payglocal_gid_${internalOrderId}`, gid);
                   localStorage.setItem(`payglocal_gid_${internalOrderId}`, gid);
                 }
-              } catch (e) { }
+              } catch (e) {}
             }
             window.location.href = redirectUrl;
             return;
-          } else {
-            // CHANGED: gateway could not start the payment -> Payment Failed page
-            setLoading(false);
-            navigate('/payment-failed', { replace: true, state: { orderId: internalOrderId, reason: 'initiation_failed' } });
-            return;
           }
-        } catch (err) {
-          // CHANGED: network error while starting the payment -> Payment Failed page
+          setLoading(false);
+          navigate('/payment-failed', { replace: true, state: { orderId: internalOrderId, reason: 'initiation_failed' } });
+          return;
+        } catch {
           setLoading(false);
           navigate('/payment-failed', { replace: true, state: { orderId: internalOrderId, reason: 'network_error' } });
           return;
@@ -1002,178 +1069,133 @@ const stateSuggestions = getStateSuggestions(
       }
 
       if (paymentMethod === 'paytm') {
-        if (!isPaytmLoaded || !window.Paytm || !window.Paytm.CheckoutJS) {
-          alert("Paytm is still loading. Please wait a second and try again.");
+        const paytmRes = await fetch(`${API_BASE_URL}/create-paytm-order/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_id: internalOrderId,
+            amount: calculatedAmount,
+            user_id: currentUserId,
+            mobile: formData.phone || user?.mobile || '9999999999',
+            email: user?.email || guestInfo?.email || 'customer@dharaniherbbals.in'
+          })
+        });
+
+        let paytmData = {};
+        try {
+          paytmData = await paytmRes.json();
+        } catch {
+          paytmData = {};
+        }
+
+        const initResultStatus = paytmData?.paytm_response?.body?.resultInfo?.resultStatus;
+        const txnToken = paytmData?.paytm_response?.body?.txnToken || paytmData?.txnToken;
+        const paytmOrderId = String(
+          paytmData?.paytm_order_id || paytmData?.orderId || paytmData?.order_id || ''
+        ).trim();
+        const merchantId = String(paytmData?.MID || paytmData?.mid || DEFAULT_PAYTM_MID).trim();
+
+        if (
+          !paytmRes.ok ||
+          paytmData?.success === false ||
+          !txnToken ||
+          !paytmOrderId ||
+          (initResultStatus && initResultStatus !== 'S')
+        ) {
+          const errorMsg =
+            paytmData?.paytm_response?.body?.resultInfo?.resultMsg ||
+            paytmData?.message ||
+            'Failed to initiate Paytm payment. Please try again.';
+          setError(`Paytm Error: ${errorMsg}`);
+          setCreatedOrderId(null);
           setLoading(false);
           return;
         }
 
-        let finalPaytmData;
-
-        const calculatedAmount = grandTotal !== null ? grandTotal : parseFloat((cartTotal + (shippingCost || 0)).toFixed(2));
-
-        // Define checkoutData if we didn't go through the block
-        if (typeof checkoutData === 'undefined') {
-          var checkoutData = null;
-        }
-
-        const isB2B = user?.is_store_member || ['retailer', 'reseller', 'staff'].includes(user?.role);
-        const backendRole = checkoutData?.role || checkoutData?.customer_role || checkoutData?.customer_type;
-        const isB2BActual = isB2B || ['retailer', 'reseller', 'staff'].includes(backendRole) || checkoutData?.payment_method === 'credit';
-
-        if (isB2BActual) {
-          setSuccessOrderId(internalOrderId);
-          setShowSuccessPopup(true);
+        const sdkReady = await loadPaytmScript(merchantId);
+        if (!sdkReady || !window.Paytm || !window.Paytm.CheckoutJS) {
+          setError('Unable to load Paytm checkout. Please check your connection and try again.');
           setLoading(false);
           return;
         }
 
-        if (!finalPaytmData) {
-          // Call Paytm Initiate API
-          const paytmRes = await fetch(`${API_BASE_URL}/create-paytm-order/`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'ngrok-skip-browser-warning': 'true'
-            },
-            body: JSON.stringify({
-              order_id: internalOrderId,
-              amount: calculatedAmount,
-              user_id: currentUserId,
-              mobile: formData.phone || user?.mobile || "9999999999",
-              email: user?.email || guestInfo?.email || "customer@dharaniherbbals.in"
-            })
-          });
-
-          let paytmData;
-          try {
-            paytmData = await paytmRes.json();
-          } catch (e) {
-            paytmData = { error: 'Invalid response from server' };
-          }
-
-          const txnToken = paytmData.paytm_response?.body?.txnToken || paytmData.txnToken;
-          const orderId = paytmData.paytm_order_id || paytmData.order_id || paytmData.orderId;
-
-          if (!paytmRes.ok || !txnToken || (paytmData.paytm_response?.body?.resultInfo?.resultStatus === 'F')) {
-            const errorMsg = paytmData.paytm_response?.body?.resultInfo?.resultMsg || 'Failed to initiate Paytm payment (Missing Token).';
-            setError(`Paytm Error: ${errorMsg}`);
-            setLoading(false);
-            setCreatedOrderId(null);
-            return;
-          }
-
-          paytmData.txnToken = txnToken;
-          paytmData.orderId = orderId;
-          paytmData.amount = paytmData.amount || calculatedAmount; // Ensure amount exists
-          finalPaytmData = paytmData;
-        }
-
-        // Fallback to the production MID if the backend forgets to send it
-        const merchantId = finalPaytmData.MID || finalPaytmData.mid || "YyffBp11837369316995";
-
-        if (!merchantId) {
-          setError('Paytm Merchant ID (MID) is missing from the backend response. Cannot load payment gateway.');
-          setLoading(false);
-          return;
-        }
-
-        // Assuming the script is already loaded via index.html
-        if (!window.Paytm || !window.Paytm.CheckoutJS) {
-          setError('Paytm SDK not available. Please ensure the script is in index.html.');
-          setLoading(false);
-          return;
-        }
-
-        const safeOrderId = String(finalPaytmData.paytm_order_id || finalPaytmData.orderId || finalPaytmData.order_id).trim();
-
-        console.log("=== PAYTM DEBUG ===");
-        console.log("Backend Response:", finalPaytmData);
-        console.log("MID:", merchantId);
-        console.log("ORDER_ID:", safeOrderId);
-        console.log("TXN TOKEN:", finalPaytmData.txnToken);
-        console.log("AMOUNT:", finalPaytmData.amount);
+        try { sessionStorage.setItem('pending_paytm_order_id', paytmOrderId); } catch (e) {}
 
         const config = {
-          root: "",
-          flow: "DEFAULT",
+          root: '',
+          flow: 'DEFAULT',
           data: {
-            orderId: safeOrderId,
-            token: String(finalPaytmData.txnToken).trim(),
-            tokenType: "TXN_TOKEN",
-            amount: String(finalPaytmData.amount).trim()
+            orderId: paytmOrderId,
+            token: String(txnToken).trim(),
+            tokenType: 'TXN_TOKEN',
+            amount: Number(paytmData.amount || calculatedAmount).toFixed(2)
           },
           handler: {
-            notifyMerchant: function (eventName, data) {
-              console.log("PAYTM EVENT:", eventName, data);
-            },
-            transactionStatus: async function (paymentStatus) {
-              console.log("PAYMENT STATUS RETURNED:", paymentStatus);
-              if (window.Paytm && window.Paytm.CheckoutJS) {
-                window.Paytm.CheckoutJS.close();
+            notifyMerchant: function (eventName) {
+              if (eventName === 'APP_CLOSED') {
+                setLoading(false);
               }
+            },
+            transactionStatus: async function () {
+              try { window.Paytm?.CheckoutJS?.close(); } catch (e) {}
+              setLoading(true);
 
               try {
+                // Backend strictly requires `paytm_order_id`
                 const statusRes = await fetch(`${API_BASE_URL}/paytm/status/`, {
                   method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'ngrok-skip-browser-warning': 'true'
-                  },
-                  body: JSON.stringify({ order_id: String(internalOrderId) })
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ paytm_order_id: paytmOrderId })
                 });
-                const statusData = await statusRes.json();
+                const statusData = await statusRes.json().catch(() => ({}));
+                const verifiedStatus =
+                  statusData?.paytm_response?.body?.resultInfo?.resultStatus ||
+                  statusData?.payment_status;
 
-                if (
-                  statusData.body?.resultInfo?.resultStatus === 'TXN_SUCCESS' ||
-                  statusData.status === 'TXN_SUCCESS' ||
-                  statusData.payment_status === 'TXN_SUCCESS' ||
-                  paymentStatus?.STATUS === 'TXN_SUCCESS'
-                ) {
+                // Strictly trust backend-verified Paytm TXN_SUCCESS (never client callback)
+                if (statusRes.ok && statusData?.success !== false && verifiedStatus === 'TXN_SUCCESS') {
+                  try { localStorage.removeItem('dharani_bundle_cart_items'); } catch (e) {}
+                  try { sessionStorage.removeItem('pending_paytm_order_id'); } catch (e) {}
+                  if (typeof refreshCart === 'function') refreshCart();
                   setSuccessOrderId(internalOrderId);
                   setShowSuccessPopup(true);
                 } else {
-                  setError(statusData.message || paymentStatus?.RESPMSG || 'Payment was cancelled or failed.');
-                  setSuccessOrderId(null);
+                  const reason =
+                    statusData?.paytm_response?.body?.resultInfo?.resultMsg ||
+                    statusData?.message ||
+                    'Payment failed or was cancelled.';
+                  setCreatedOrderId(null);
+                  navigate('/payment-failed', {
+                    replace: true,
+                    state: { orderId: internalOrderId, reason }
+                  });
                 }
-              } catch (err) {
-                console.error("Paytm status check error:", err);
+              } catch {
+                setError('Could not verify payment right now. Please check My Orders before paying again.');
+              } finally {
+                setLoading(false);
               }
             }
           }
         };
 
-        console.log("Paytm Config:", config);
-        console.log("Paytm SDK:", window.Paytm);
-        console.log("CheckoutJS:", window.Paytm?.CheckoutJS);
-        console.log("Init:", typeof window.Paytm?.CheckoutJS?.init);
-
-        if (window.Paytm && window.Paytm.CheckoutJS) {
-          // Guard to prevent double execution just in case
-          if (window.__paytm_initializing) return;
-          window.__paytm_initializing = true;
-
-          window.Paytm.CheckoutJS.init(config).then(function () {
-            window.__paytm_initializing = false;
-            window.Paytm.CheckoutJS.invoke();
-          }).catch(function (error) {
-            window.__paytm_initializing = false;
-            console.error("========== PAYTM INIT ERROR ==========");
-            console.error(error);
-
-            // Show error message and stop if Paytm fails to initialize
-            alert("Paytm Initialization Failed: " + (error.message || JSON.stringify(error)));
-            setError("Paytm popup SDK failed to initialize. Please try again.");
-            setCreatedOrderId(null);
-            setLoading(false);
-          });
-          setLoading(false);
-          return; // Stop here, wait for popup
-        } else {
-          setError('Paytm SDK not available.');
+        if (window.__paytm_initializing) {
           setLoading(false);
           return;
         }
+        window.__paytm_initializing = true;
+
+        try {
+          await window.Paytm.CheckoutJS.init(config);
+          window.Paytm.CheckoutJS.invoke();
+        } catch {
+          setError('Paytm popup failed to open. Please try again.');
+          setCreatedOrderId(null);
+        } finally {
+          window.__paytm_initializing = false;
+          setLoading(false);
+        }
+        return;
       } else {
         setError('Please select a valid payment method.');
         setLoading(false);
@@ -1188,7 +1210,11 @@ const stateSuggestions = getStateSuggestions(
     }
   };
 
-  const isVerifyingPayment = new URLSearchParams(location.search).has('order_status');
+  const checkoutQuery = new URLSearchParams(location.search);
+  const isVerifyingPayment =
+    checkoutQuery.has('paytm_order_id') ||
+    checkoutQuery.has('ORDERID') ||
+    checkoutQuery.has('order_status');
 
   if (!user && !isVerifyingPayment) {
     return (
@@ -1221,7 +1247,10 @@ const stateSuggestions = getStateSuggestions(
   }
 
   // Also don't block if we have an error to show, or if we are verifying payment
-  const hasPaymentParams = new URLSearchParams(location.search).has('order_status') || new URLSearchParams(location.search).has('order_id') || new URLSearchParams(location.search).has('x_gl_token');
+  const hasPaymentParams =
+    isVerifyingPayment ||
+    checkoutQuery.has('order_id') ||
+    (ACTIVE_PAYMENT_GATEWAY === 'payglocal' && checkoutQuery.has('x_gl_token'));
   if (cartItems.length === 0 && !showSuccessPopup && !error && !isVerifyingPayment && !hasPaymentParams) {
     return (
       <div className="checkout-page-wrapper" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', padding: '50px 20px' }}>
@@ -1723,8 +1752,19 @@ const stateSuggestions = getStateSuggestions(
                 <div className="step-card-body fade-in-up" style={{ marginTop: '20px' }}>
                   <div className="payment-options">
                     <label className="payment-option selected" style={{ flex: 1, padding: '20px', border: '2px solid #1E5B34', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', background: '#F0FDF4' }}>
-                      <input type="radio" name="paymentMethod" value="payglocal" checked={true} readOnly style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }} />
-                      <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>PayGlocal (Credit/Debit/International)</span>
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value={ACTIVE_PAYMENT_GATEWAY}
+                        checked={true}
+                        readOnly
+                        style={{ accentColor: '#1E5B34', width: '20px', height: '20px' }}
+                      />
+                      <span style={{ fontWeight: '600', color: '#111827', fontSize: '1.1rem' }}>
+                        {ACTIVE_PAYMENT_GATEWAY === 'paytm'
+                          ? 'Paytm (UPI / Cards / NetBanking / Wallet)'
+                          : 'PayGlocal (Credit/Debit/International)'}
+                      </span>
                     </label>
                   </div>
                   {error && <div className="checkout-error-alert" style={{ marginTop: '20px' }}>{error}</div>}

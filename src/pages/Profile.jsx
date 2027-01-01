@@ -629,21 +629,45 @@ export default function Profile() {
     setOrderToCancel(null);
   };
 
-  // Sends the cancel / refund request. Used by "Yes, Cancel My Order" and by "Try Again".
+  // Sends the cancel / refund request. Routes Paytm orders to Paytm and legacy orders to PayGlocal.
   const runCancelOrder = async (orderId) => {
     if (!orderId || cancellingOrder) return;
     setCancellingOrder(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/payglocal/refund/`, {
+      const targetOrder = orders.find(o => String(o.order_id) === String(orderId));
+      const isPaytmOrder =
+        String(targetOrder?.payment_gateway || '').toLowerCase() === 'paytm' ||
+        Boolean(targetOrder?.paytm_order_id);
+
+      let refundUrl = `${API_BASE_URL}/payglocal/refund/`;
+      let refundPayload = { order_id: orderId };
+
+      if (isPaytmOrder) {
+        const paytmOrderId = targetOrder?.paytm_order_id;
+        const refundAmount = Number(targetOrder?.total_amount ?? targetOrder?.amount ?? 0);
+
+        if (!paytmOrderId || !(refundAmount > 0)) {
+          setCancelFailedOrder(orderId);
+          return;
+        }
+
+        refundUrl = `${API_BASE_URL}/paytm/refund/`;
+        refundPayload = {
+          order_id: orderId,
+          paytm_order_id: String(paytmOrderId).trim(),
+          refund_amount: refundAmount.toFixed(2)
+        };
+      }
+
+      const res = await fetch(refundUrl, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'ngrok-skip-browser-warning': 'true'
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ order_id: orderId })
+        body: JSON.stringify(refundPayload)
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success) {
         setCancelFailedOrder(null);
