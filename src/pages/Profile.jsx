@@ -629,43 +629,36 @@ export default function Profile() {
     setOrderToCancel(null);
   };
 
-  // Sends the cancel / refund request. Routes Paytm orders to Paytm and legacy orders to PayGlocal.
+  // Sends the cancel / refund request directly to Paytm only.
   const runCancelOrder = async (orderId) => {
     if (!orderId || cancellingOrder) return;
     setCancellingOrder(true);
 
     try {
       const targetOrder = orders.find(o => String(o.order_id) === String(orderId));
-      const isPaytmOrder =
-        String(targetOrder?.payment_gateway || '').toLowerCase() === 'paytm' ||
-        Boolean(targetOrder?.paytm_order_id);
+      const paytmOrderId = targetOrder?.paytm_order_id;
+      const refundAmount = Number(targetOrder?.total_amount ?? targetOrder?.amount ?? 0);
 
-      let refundUrl = `${API_BASE_URL}/payglocal/refund/`;
-      let refundPayload = { order_id: orderId };
-
-      if (isPaytmOrder) {
-        const paytmOrderId = targetOrder?.paytm_order_id;
-        const refundAmount = Number(targetOrder?.total_amount ?? targetOrder?.amount ?? 0);
-
-        if (!paytmOrderId || !(refundAmount > 0)) {
-          setCancelFailedOrder(orderId);
-          return;
-        }
-
-        refundUrl = `${API_BASE_URL}/paytm/refund/`;
-        refundPayload = {
+      if (!paytmOrderId || !(refundAmount > 0)) {
+        console.warn('Paytm refund missing required fields:', {
           order_id: orderId,
-          paytm_order_id: String(paytmOrderId).trim(),
-          refund_amount: refundAmount.toFixed(2)
-        };
+          has_paytm_order_id: Boolean(paytmOrderId),
+          refundAmount
+        });
+        setCancelFailedOrder(orderId);
+        return;
       }
 
-      const res = await fetch(refundUrl, {
+      const res = await fetch(`${API_BASE_URL}/paytm/refund/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(refundPayload)
+        body: JSON.stringify({
+          order_id: orderId,
+          paytm_order_id: String(paytmOrderId).trim(),
+          refund_amount: refundAmount.toFixed(2)
+        })
       });
       const data = await res.json().catch(() => ({}));
 
